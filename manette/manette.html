@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <title>Manette</title>
-    </head>
-    <body>
-        
-    </body>
+	<head>
+		<meta charset="utf-8">
+		<title> Manette Platformer </title>
+		<link rel="stylesheet" href="f_style.css">
+	</head>
+	<body>
+		<span class = "commande">
+			<span class="boutonsdeplacement">
+				<label><input id="b_gauche" type="button" onclick="envoyer('g')"></label>
+				<label><input id="b_droite" type="button" onclick="envoyer('d')"></label>
+			</span>
+			<span class="boutonsdeplacement">
+				<label><input id="b_saut" type="button" onclick="envoyer('s')"></label>
+			</span>
+		</span>
+		<script src="client.js"></script>
+	</body>
 </html>
