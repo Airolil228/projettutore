@@ -1,3 +1,4 @@
+/*___variable globale des couleurs___*/
 :root
 {
     --fond: #8BC081;
@@ -9,6 +10,7 @@
     --texte: #FEFEFA;
 }
 
+/*___intialisation___*/
 *
 {
     box-sizing: border-box;
@@ -16,13 +18,15 @@
     padding: 0;
 }
 
+/*___corp de page___*/
 body
 {
     background-color: var(--fond);
-    outline : 8px solid var(--primaire);
-    outline-offset: -8px;
+    outline : 8px solid var(--primaire); 
+    outline-offset: -8px; /*outline sort du cadre de la fenetre => on decale*/
 }
 
+/*___partie commande de la manette___*/
 .commande
 {
     display: grid;
@@ -32,28 +36,7 @@ body
     height: 100vh;
 }
 
-.b_deplacement
-{
-    grid-row: 2;
-}
-
-.b_deplacement:nth-child(1)
-{
-    grid-column: 2;
-    display : flex;
-    flex-direction: row;
-    justify-content: center;
-
-    
-    background-color: var(--accent_jaune);
-    border-color: var(--accent_jaune);
-}
-
-.b_deplacement:nth-child(2)
-{
-    grid-column: 4;
-}
-
+/*___configuration générale des boutons___*/
 button
 {
     width: 100%;
@@ -73,14 +56,23 @@ button img
     border: none;
 }
 
-#b_saut
+/*bouton pour se deplacer*/
+.b_deplacement
 {
-    border-radius: 50%;
+    grid-row: 2;
 }
 
-#b_saut img
+/*partie à gauche de l'écran (boutons gauche/droite)*/
+.b_deplacement:nth-child(1)
 {
-    border-radius: 50%;
+    grid-column: 2;
+    display : flex;
+    flex-direction: row;
+    justify-content: center;
+
+    
+    background-color: var(--accent_jaune);
+    border-color: var(--accent_jaune);
 }
 
 #b_droite
@@ -101,4 +93,20 @@ button img
 #b_gauche img
 {
     margin: auto 0 auto auto;
+}
+
+/*partie droite de l'écran (bouton de saut)*/
+.b_deplacement:nth-child(2)
+{
+    grid-column: 4;
+}
+
+#b_saut
+{
+    border-radius: 50%;
+}
+
+#b_saut img
+{
+    border-radius: 50%;
 }
