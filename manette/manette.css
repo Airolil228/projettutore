@@ -11,10 +11,13 @@
 /*___parametres globaux des boutons___*/
 button
 {
+    display: flex;
+    justify-content: center;
+    align-content: center;
     width: 100%;
     height: 100%;
-    background-color: #2C2F74;
-    border: 4px solid var(--accent_jaune);
+    background-color: var(--primaire);
+    border: 6px solid var(--accent_jaune);
 }
 
 button img
@@ -26,6 +29,11 @@ button img
     background-color: var(--ombre);
     margin: auto;   
     border: none;
+}
+
+button img:active
+{
+    background-color: var(--accent_bleu);
 }
 
 /*bouton pour se deplacer*/
@@ -41,10 +49,37 @@ button img
     display : flex;
     flex-direction: row;
     justify-content: center;
-
+    position: relative;
     
     background-color: var(--accent_jaune);
     border-color: var(--accent_jaune);
+}
+
+.b_deplacement:nth-child(1)::before
+{
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    
+    border-left: 2vw solid transparent;
+    border-right: 2vw solid transparent;
+    border-top: calc(60vh / 3) solid var(--accent_jaune);
+}
+
+.b_deplacement:nth-child(1)::after
+{
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    
+    bottom: 0;
+    transform: rotate(180deg);
+    
+    border-left: 2vw solid transparent;
+    border-right: 2vw solid transparent;
+    border-top: calc(60vh / 3) solid var(--accent_jaune);
 }
 
 #b_droite
