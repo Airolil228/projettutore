@@ -1,0 +1,84 @@
+/*___partie commande de la manette___*/
+.commande
+{
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    width: 100vw;
+    height: 100vh;
+}
+
+/*___parametres globaux des boutons___*/
+button
+{
+    width: 100%;
+    height: 100%;
+    background-color: #2C2F74;
+    border: 4px solid var(--accent_jaune);
+}
+
+button img
+{
+    content: "";
+    display: block;
+    width: 90%;
+    height: 90%;
+    background-color: var(--ombre);
+    margin: auto;   
+    border: none;
+}
+
+/*bouton pour se deplacer*/
+.b_deplacement
+{
+    grid-row: 2;
+}
+
+/*partie à gauche de l'écran (boutons gauche/droite)*/
+.b_deplacement:nth-child(1)
+{
+    grid-column: 2;
+    display : flex;
+    flex-direction: row;
+    justify-content: center;
+
+    
+    background-color: var(--accent_jaune);
+    border-color: var(--accent_jaune);
+}
+
+#b_droite
+{
+    border-left: none;
+}
+
+#b_droite img
+{
+    margin: auto auto auto 0;
+}
+
+#b_gauche
+{
+    border-right: none;
+}
+
+#b_gauche img
+{
+    margin: auto 0 auto auto;
+}
+
+/*partie droite de l'écran (bouton de saut)*/
+.b_deplacement:nth-child(2)
+{
+    grid-column: 4;
+}
+
+#b_saut
+{
+    border-radius: 50%;
+}
+
+#b_saut img
+{
+    border-radius: 50%;
+}

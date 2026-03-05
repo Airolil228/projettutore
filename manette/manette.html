@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 	<head>
 		<meta charset="utf-8">
 		<title> Manette Platformer </title>
-		<link rel="stylesheet" href="f_style.css">
+		<link rel="stylesheet" href="../style.css">
+		<link rel="stylesheet" href="manette.css">
 	</head>
 	<body>
-		<span class = "commande">
-			<span class="boutonsdeplacement">
-				<label><input id="b_gauche" type="button" onclick="envoyer('g')"></label>
-				<label><input id="b_droite" type="button" onclick="envoyer('d')"></label>
-			</span>
-			<span class="boutonsdeplacement">
-				<label><input id="b_saut" type="button" onclick="envoyer('s')"></label>
-			</span>
-		</span>
+		<div class = "commande">
+			<div class="b_deplacement">
+				<button id="b_gauche" type="button" onclick="envoyer('g')">
+					<img src="../images/icones/angle-left-solid-full.svg" alt="gauche">
+				</button>
+				<button id="b_droite" type="button" onclick="envoyer('d')">
+					<img src="../images/icones/angle-right-solid-full.svg" alt="droite">
+				</button>
+			</div>
+			<div class="b_deplacement">
+				<button id="b_saut" type="button" onclick="envoyer('s')">
+					<img src="../images/icones/arrow-up-solid-full.svg" alt="saut">
+				</button>
+			</div>
+		</div>
 		<script src="client.js"></script>
 	</body>
 </html>
