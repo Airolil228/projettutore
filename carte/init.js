@@ -1,0 +1,45 @@
+const {Engine, Render, Runner, Bodies, Composite, Body, Bounds, Constraint, Events} = Matter;
+
+let engine, render, runner;
+
+// On recupere les dimensions de la fenetre
+let hauteurFenetre = window.innerHeight;
+let largeurFenetre = window.innerWidth;
+
+const epaisseurBordure = 50;
+
+//dimension du perso
+let largeurPerso = 40;
+let hauteurPerso = 60;
+
+/*___ Initialisation de l'environnement matter.js __*/
+engine = Engine.create();
+render = Render.create({
+    element: document.body, //là où on met la zone de jeu dans le html
+    engine: engine,
+    options: {
+        width: largeurFenetre,
+        height: hauteurFenetre,
+        wireframes: false
+    }
+});
+runner = Runner.create();
+
+/*___ Bordures de la carte ___*/
+// Sol - centré en x, collé en bas de l'écran
+const sol = Bodies.rectangle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, 
+                            largeurFenetre, epaisseurBordure, {isStatic: true});
+// Plafond - centré en x, collé en haut
+const plafond = Bodies.rectangle(largeurFenetre/2, -epaisseurBordure/2, 
+                            largeurFenetre, epaisseurBordure, {isStatic: true});
+//Mur gauche - centré en y, collé à gauche
+const murGauche = Bodies.rectangle(-epaisseurBordure/2, hauteurFenetre/2,
+                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
+//Mur droit - centré en y, collé à gauche
+const murDroit = Bodies.rectangle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
+                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
+
+Composite.add(engine.world, [sol, plafond, murGauche, murDroit]);
+
+Render.run(render);
+Runner.run(runner, engine);
