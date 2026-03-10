@@ -25,3 +25,8 @@ body
     outline : 8px solid var(--primaire); 
     outline-offset: -8px; /*outline sort du cadre de la fenetre => on decale*/
 }
+
+/*______*/
+canvas {
+    display: block;
+}
