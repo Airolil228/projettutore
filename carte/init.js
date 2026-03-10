@@ -8,7 +8,9 @@ let largeurFenetre = window.innerWidth;
 
 const epaisseurBordure = 50;
 
-let perso;
+//dimension du perso
+let largeurPerso = 40;
+let hauteurPerso = 60;
 
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();
@@ -36,7 +38,6 @@ const murGauche = Bodies.rectangle(-epaisseurBordure/2, hauteurFenetre/2,
 //Mur droit - centré en y, collé à gauche
 const murDroit = Bodies.rectangle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
                                    epaisseurBordure, hauteurFenetre, {isStatic: true});
-
 
 Composite.add(engine.world, [sol, plafond, murGauche, murDroit]);
 
