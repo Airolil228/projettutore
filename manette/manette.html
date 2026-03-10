@@ -9,16 +9,26 @@
 	<body>
 	<div class="commande">
 		<div class="b_deplacement">
-			<button id="b_gauche" type="button" onclick="envoyer('g')">
+			<button id="b_gauche" type="button" 
+			onpointerdown="envoyer('g_down')"
+			onpointerup="envoyer('g_up')"
+			onpointerleave="envoyer('g_up')"
+			>
 				<img src="../images/icones/angle-left-solid-full.svg" alt="gauche">
 			</button>
-			<button id="b_droite" type="button" onclick="envoyer('d')">
+			<button id="b_droite" type="button" 
+			onpointerdown="envoyer('d_down')"
+			onpointerup="envoyer('d_up')"
+			onpointerleave="envoyer('d_up')">
 				<img src="../images/icones/angle-right-solid-full.svg" alt="droite">
 			</button>
 		</div>
 
 		<div class="b_deplacement">
-			<button id="b_saut" type="button" onclick="envoyer('s')">
+			<button id="b_saut" type="button" 
+			onpointerdown="envoyer('s_down')"
+			onpointerup="envoyer('s_up')"
+			onpointerleave="envoyer('s_up')">
 				<img src="../images/icones/arrow-up-solid-full.svg" alt="saut">
 			</button>
 		</div>
