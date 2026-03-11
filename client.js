@@ -1,4 +1,4 @@
-const socket = io("http://192.168.1.166:3001");
+const socket = io("http://localhost:3001");
 
 socket.on("connect", () => {
     console.log("Connecté au serveur !");
