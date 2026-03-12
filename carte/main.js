@@ -2,12 +2,13 @@
 const joueur = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
 const Base = new Obstacle(largeurFenetre, hauteurFenetre, largeurFenetre*2, hauteurFenetre/4, 0);
 const obTest = new Obstacle(largeurFenetre/5, hauteurFenetre - hauteurFenetre/4, largeurFenetre/4, hauteurFenetre/5, 0);
-
+let joueurs = [];
 const socket = io("http://localhost:3001");
 let gauche = false;
 let droite = false;
 let saut = false;
 let connecte_serveur = true;
+let nb_joueurs = 0;
 socket.on("connect", () => {
     console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);
@@ -36,7 +37,11 @@ socket.on("jeu_mouv", (data) => {
     if(data === "s_up") {
         saut = false; 
     }
-});
+    if(data === "nouveau_joueur") {
+        joueurs[nb_joueurs] = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
+        nb_joueurs++;
+    }
+    });
 
 socket.on("disconnect", () => {
     console.log("Déconnecté du serveur");
