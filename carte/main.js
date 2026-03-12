@@ -1,7 +1,10 @@
 //Création du personnage
 const joueur = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
 const socket = io("http://localhost:3001");
-
+let gauche = false;
+let droite = false;
+let saut = false;
+let connecte_serveur = true;
 socket.on("connect", () => {
     console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);
@@ -11,23 +14,45 @@ socket.on("connect", () => {
 
 socket.on("jeu_mouv", (data) => {
     if(data === "g_down") {
+        gauche = true;
     joueur.deplacerAGauche();
     }
     if(data === "d_down") {
+        droite = true;
     joueur.deplacerADroite();
+    }
+    if(data === "g_up") {
+        gauche = false;
+    }
+    if(data === "d_up") {
+        droite = false; 
+    }
+    if(data === "s_down") {
+        saut = true;
+    }
+    if(data === "s_up") {
+        saut = false; 
     }
 });
 
 socket.on("disconnect", () => {
     console.log("Déconnecté du serveur");
 });
-document.onkeydown = function(e) {
-    switch(e.key) {
-        case "ArrowLeft": //flèche gauche
-            joueur.deplacerAGauche();
-            break;
-        case "ArrowRight": // flèche droite
-            joueur.deplacerADroite();
-            break;
+function boucleJeu() {
+
+    if (gauche) {
+        joueur.deplacerAGauche();
     }
-};
+
+    if (droite) {
+        joueur.deplacerADroite();
+    }
+
+    if(saut){
+        joueur.deplacerSaut();
+    }
+
+    requestAnimationFrame(boucleJeu);
+}
+
+boucleJeu();
