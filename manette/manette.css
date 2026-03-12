@@ -49,6 +49,7 @@ button img:active
     display : flex;
     flex-direction: row;
     justify-content: center;
+
     position: relative;
     
     background-color: var(--accent_jaune);

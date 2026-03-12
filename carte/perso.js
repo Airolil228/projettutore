@@ -3,6 +3,7 @@ class Perso {
     {
         this.largeur = largeur;
         this.hauteur = hauteur;
+        this.vitesse = 5;
         
         // Corp physique Matter.js
         this.corp = Bodies.rectangle(
@@ -16,5 +17,35 @@ class Perso {
         
         Composite.add(engine.world, this.corp);
     }
-}
 
+    deplacerAGauche()
+    {
+        Body.setVelocity(this.corp, {
+            x: -this.vitesse,
+            y: this.corp.velocity.y
+        });
+    }
+
+    deplacerADroite()
+    {
+        Body.setVelocity(this.corp, {
+            x: this.vitesse,
+            y: this.corp.velocity.y
+        });
+    }
+
+    deplacerSaut(){
+        Body.setVelocity(this.corp, {
+            x: this.corp.velocity.x,
+            y: -this.vitesse * 2
+        });
+    }
+
+    arreterDeplacementHorizontal()
+    {
+        Body.setVelocity(this.corp, {
+            x: 0,
+            y: this.corp.velocity.y
+        });
+    }
+}
