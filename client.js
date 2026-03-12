@@ -4,7 +4,7 @@ socket.on("connect", () => {
     console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);
 
-    socket.emit("test-message", "Salut le serveur !!!");
+    socket.emit("connexion", "connecte");
 });
 
 socket.on("test-response", (data) => {
@@ -17,7 +17,7 @@ socket.on("disconnect", () => {
 
 function envoyer(direction){
     console.log("Commande envoyée :", direction);
-    socket.emit("test-message", direction);
+    socket.emit("mouvement", direction);
 }
 
 window.envoyer = envoyer;
