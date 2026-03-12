@@ -34,6 +34,13 @@ class Perso {
         });
     }
 
+    deplacerSaut(){
+        Body.setVelocity(this.corp, {
+            x: this.corp.velocity.x,
+            y: -this.vitesse * 2
+        });
+    }
+
     arreterDeplacementHorizontal()
     {
         Body.setVelocity(this.corp, {
