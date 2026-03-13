@@ -3,8 +3,7 @@ const { Server } = require('socket.io'); // idem
 
 const hostname = '0.0.0.0';  // Accepter toutes les IP
 const port = 3001;           // Port différent du client
-let nb_connection = 0;     // Compteur de connexions
-let socketjeu = null;
+let nb_connection = 0;  
 // Créer serveur HTTP
 const server = createServer((req, res) => {
   res.statusCode = 200;
@@ -24,17 +23,17 @@ const io = new Server(server, {
 // Gestion des connexions
 io.on('connection', (socket) => {
   console.log(`Joueur connecté: ${socket.id}`);
-  socket.on("connexion", (data) => {
+  
+    socket.emit("id", nb_connection);
+    socket.broadcast.emit("jeu_mouv", "nouveau_joueur"+";"+nb_connection);
+    console.log("socket id en cour"); 
     nb_connection += 1;
-  });
-  socket.on("co_jeux", (data) => {
-    socketjeu = socket;
-  });
+  
 
   // Test: écho des messages
   socket.on('mouvement', (data) => {
     console.log('Message reçu:', data);
-    socketjeu.emit('jeu_mouv',(data));
+    socket.broadcast.emit('jeu_mouv', (data));
   });
   
   socket.on('disconnect', () => {

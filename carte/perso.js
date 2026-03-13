@@ -1,5 +1,5 @@
 class Perso {
-    constructor(x, y, largeur, hauteur)
+    constructor(x, y, largeur, hauteur,id)
     {
         this.largeur = largeur;
         this.hauteur = hauteur;

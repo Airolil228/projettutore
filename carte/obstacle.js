@@ -21,7 +21,7 @@ class Obstacle {
             {
                 restitution: res, 
                 inertia: inert,
-                IsStatic: estStatic
+                isStatic: estStatic
             }
         );
         
