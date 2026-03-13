@@ -5,6 +5,7 @@ const hostname = '0.0.0.0';  // Accepter toutes les IP
 const port = 3001;           // Port différent du client
 let nb_connection = 0;     // Compteur de connexions
 let socketjeu = null;
+
 // Créer serveur HTTP
 const server = createServer((req, res) => {
   res.statusCode = 200;

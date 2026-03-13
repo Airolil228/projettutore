@@ -9,56 +9,93 @@ let droite = false;
 let saut = false;
 let connecte_serveur = true;
 let nb_joueurs = 0;
-socket.on("connect", () => {
-    console.log("Connecté au serveur !");
-    console.log("Mon ID:", socket.id);
 
+socket.on("connect", () => {
+    console.log("Serveur est connecté au UII !");
+    console.log("Mon ID:", socket.id);
+    
     socket.emit("co_jeux", "connecte");
 });
+
+
+Events.on(engine,'collisionStart',function(event){
+    const pairs = event.pairs; // on stocke une liste des toutes les collisions localement  
+
+    // on récupère une collision individuel : pair = une collission qui vient de se terminer
+    for(let pair of pairs){
+        const bodyA = pair.bodyA; // le corps du joueur OU le corps du sol 
+        const bodyB = pair.bodyB; //   idem 
+
+        if((bodyA === joueur.corp && bodyB === Base.corp) || 
+           (bodyB === joueur.corp && bodyA === Base.corp)){
+            joueur.auSol = true;
+        }
+
+    }
+});
+
+
+Events.on(engine, 'collisionEnd', function(event){
+    const pairs = event.pairs;
+
+    for(let pair of pairs){
+        const bodyA = pair.bodyA;
+        const bodyB = pair.bodyB;
+
+        // Joueur quitte un sol
+        if( (bodyA === joueur.corp && bodyB === Base.corp) || 
+            (bodyB === joueur.corp && bodyA === Base.corp)){
+            joueur.auSol = false;        
+        }
+    }
+});
+
+
+
 
 socket.on("jeu_mouv", (data) => {
     if(data === "g_down") {
         gauche = true;
-    joueur.deplacerAGauche();
     }
+
     if(data === "d_down") {
         droite = true;
-    joueur.deplacerADroite();
     }
+
     if(data === "g_up") {
         gauche = false;
     }
+
     if(data === "d_up") {
         droite = false; 
     }
+
     if(data === "s_down") {
-        saut = true;
+        if(joueur.auSol){
+            joueur.deplacerSaut();
+        }
     }
-    if(data === "s_up") {
-        saut = false; 
-    }
+    
     if(data === "nouveau_joueur") {
         joueurs[nb_joueurs] = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
         nb_joueurs++;
     }
-    });
+});
+
 
 socket.on("disconnect", () => {
     console.log("Déconnecté du serveur");
 });
-function boucleJeu() {
 
+function boucleJeu() {
+    
+    
     if (gauche) {
         joueur.deplacerAGauche();
-    }
-
-    if (droite) {
+    }else if (droite) {
         joueur.deplacerADroite();
     }
 
-    if(saut){
-        joueur.deplacerSaut();
-    }
 
     requestAnimationFrame(boucleJeu);
 }
