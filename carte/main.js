@@ -1,6 +1,9 @@
 //Création du personnage
-const Base = new Obstacle(largeurFenetre, hauteurFenetre, largeurFenetre*2, hauteurFenetre/4, 0);
-const obTest = new Obstacle(largeurFenetre/5, hauteurFenetre - hauteurFenetre/4, largeurFenetre/4, hauteurFenetre/5, 0);
+const Base = new Obstacle(largeurFenetre, hauteurFenetre, largeurFenetre*2, hauteurFenetre/4, SOL);
+const platformeTest = new Obstacle(largeurFenetre/5, hauteurFenetre - hauteurFenetre/4, largeurFenetre/4, hauteurFenetre/5, BASE);
+const obTest = new Obstacle(90, hauteurFenetre/3, hauteurObstacle, largeurObstacle, POINTES);
+
+
 let joueurs = [];
 const socket = io("http://localhost:3001");
 let gauche = [];
