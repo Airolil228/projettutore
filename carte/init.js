@@ -1,5 +1,7 @@
 const {Engine, Render, Runner, Bodies, Composite, Body, Bounds, Constraint, Events} = Matter;
 
+Matter.Common.setDecomp(window.decomp);
+
 let engine, render, runner;
 
 // On recupere les dimensions de la fenetre

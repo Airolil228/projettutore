@@ -33,11 +33,11 @@ class Obstacle {
                 [
                     {x: x, y: y+hauteur},
                     {x: x + largeur/6, y: y},
-                    {x: x + largeur/3, y: y+hauteur},
+                    {x: x + largeur/3, y: y+hauteur-5},
                     {x: x+ largeur/2, y: y},
-                    {x: x+largeur*2/3, y: y+hauteur},
+                    {x: x+largeur*2/3, y: y+hauteur-5},
                     {x: x+largeur*5/6, y: y},
-                    {x: x+largeur, y: y}
+                    {x: x+largeur, y: y+hauteur}
                 ]
             );
         }
@@ -52,7 +52,9 @@ class Obstacle {
         this.corp.inertia = inert;
         this.corp.isStatic = estStatic;
         this.corp.render.fillStyle = couleur;
-
+        this.corp.parts.forEach(element => {
+            element.render.fillStyle = couleur;
+        });
         Composite.add(engine.world, this.corp);
     }
 }
