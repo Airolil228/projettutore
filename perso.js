@@ -1,20 +1,24 @@
 class Perso {
-    constructor(x, y, largeur, hauteur)
+    constructor(x, y, largeur, hauteur, id)
     {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.vitesse = 5;
-        
+
         // Corp physique Matter.js
         this.corp = Bodies.rectangle(
-            x, y, 
-            largeur, hauteur, 
+            x, y,
+            largeur, hauteur,
             {
-                restitution: 0, //pas de rebond
-                inertia: Infinity //empêche la rotation
+                restitution: 0,
+                inertia: Infinity,
+                collisionFilter: {
+                    category: 0x0002,  // catégorie "joueur"
+                    mask: 0x0001       // ne collisionne qu'avec la catégorie "sol/obstacles" (0x0001)
+                }
             }
         );
-        
+
         Composite.add(engine.world, this.corp);
     }
 
@@ -34,11 +38,23 @@ class Perso {
         });
     }
 
+    deplacerSaut(){
+        Body.setVelocity(this.corp, {
+            x: this.corp.velocity.x,
+            y: -this.vitesse * 2
+        });
+    }
+
     arreterDeplacementHorizontal()
     {
         Body.setVelocity(this.corp, {
             x: 0,
             y: this.corp.velocity.y
         });
+    }
+
+    mort()
+    {
+        console.log("Le joueur est mort");
     }
 }
