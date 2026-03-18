@@ -9,7 +9,7 @@ let hauteurFenetre = window.innerHeight;
 let largeurFenetre = window.innerWidth;
 
 const epaisseurBordure = 50;
-
+const hauteurSol = hauteurFenetre-epaisseurBordure;
 //dimension du perso
 let largeurPerso = 40;
 let hauteurPerso = 60;

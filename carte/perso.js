@@ -48,4 +48,9 @@ class Perso {
             y: this.corp.velocity.y
         });
     }
+
+    mort()
+    {
+        console.log("Le joueur est mort");
+    }
 }

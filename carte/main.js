@@ -1,8 +1,8 @@
 //Création du personnage
-const Base = new Obstacle(largeurFenetre, hauteurFenetre, largeurFenetre*2, hauteurFenetre/4, SOL);
-const platformeTest = new Obstacle(largeurFenetre/5, hauteurFenetre - hauteurFenetre/4, largeurFenetre/4, hauteurFenetre/5, BASE);
-const obTest = new Obstacle(90, hauteurFenetre/3, hauteurObstacle, largeurObstacle, POINTES);
-
+const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre*2, hauteurFenetre/4, SOL);
+const platformeTest = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const platformeTest2 = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur- platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const obTest = new Obstacle(largeurFenetre/5+platformeTest2.largeur, hauteurSol + hauteurObstacle/8*7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
 
 let joueurs = [];
 const socket = io("http://localhost:3001");
@@ -49,6 +49,9 @@ socket.on("jeu_mouv", (data) => {
 socket.on("disconnect", () => {
     console.log("Déconnecté du serveur");
 });
+
+
+
 function boucleJeu() {
     for(let i in joueurs){
         if(!joueurs[i]){
