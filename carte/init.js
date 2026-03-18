@@ -1,5 +1,7 @@
 const {Engine, Render, Runner, Bodies, Composite, Body, Bounds, Constraint, Events} = Matter;
 
+Matter.Common.setDecomp(window.decomp);
+
 let engine, render, runner;
 
 // On recupere les dimensions de la fenetre
@@ -7,10 +9,20 @@ let hauteurFenetre = window.innerHeight;
 let largeurFenetre = window.innerWidth;
 
 const epaisseurBordure = 50;
-
+const hauteurSol = hauteurFenetre-epaisseurBordure;
 //dimension du perso
 let largeurPerso = 40;
 let hauteurPerso = 60;
+
+/*___ Obstacle ___*/
+
+//dimension standar d'un obstacle
+let largeurObstacle = 60;
+let hauteurObstacle = 80;
+//Types de obstacle
+let SOL = 0;
+let BASE = 1;
+let POINTES = -1;
 
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();

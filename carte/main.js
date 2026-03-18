@@ -1,59 +1,73 @@
 //Création du personnage
-const joueur = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
-const Base = new Obstacle(largeurFenetre, hauteurFenetre, largeurFenetre*2, hauteurFenetre/4, 0);
-const obTest = new Obstacle(largeurFenetre/5, hauteurFenetre - hauteurFenetre/4, largeurFenetre/4, hauteurFenetre/5, 0);
+const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre*2, hauteurFenetre/4, SOL);
+const platformeTest = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const platformeTest2 = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur- platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const obTest = new Obstacle(largeurFenetre/5+platformeTest2.largeur, hauteurSol + hauteurObstacle/8*7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
 
+let joueurs = [];
 const socket = io("http://localhost:3001");
-let gauche = false;
-let droite = false;
-let saut = false;
+let gauche = [];
+let droite = [];
+let saut = [];
 let connecte_serveur = true;
+let nb_joueurs = 0;
 socket.on("connect", () => {
     console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);
-
-    socket.emit("co_jeux", "connecte");
 });
 
 socket.on("jeu_mouv", (data) => {
+    console.log(data);
+    let partie = data.split(";");
+    let id = partie[1];
+    data = partie[0];
+    
     if(data === "g_down") {
-        gauche = true;
-    joueur.deplacerAGauche();
+        gauche[id] = true;
     }
     if(data === "d_down") {
-        droite = true;
-    joueur.deplacerADroite();
+        droite[id] = true;
     }
     if(data === "g_up") {
-        gauche = false;
+        gauche[id] = false;
     }
     if(data === "d_up") {
-        droite = false; 
+        droite[id]  = false; 
     }
     if(data === "s_down") {
-        saut = true;
+        saut[id] = true;
     }
     if(data === "s_up") {
-        saut = false; 
+        saut[id] = false; 
     }
-});
+    if(data === "nouveau_joueur") {
+        joueurs[id] = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso,id);
+        nb_joueurs++;
+    }
+    });
 
 socket.on("disconnect", () => {
     console.log("Déconnecté du serveur");
 });
+
+
+
 function boucleJeu() {
-
-    if (gauche) {
-        joueur.deplacerAGauche();
+    for(let i in joueurs){
+        if(!joueurs[i]){
+            continue;
+        }
+        if(gauche[i]){
+            joueurs[i].deplacerAGauche();
+        }
+        if(droite[i]){
+            joueurs[i].deplacerADroite();
+        }
+        if(saut[i]){
+            joueurs[i].deplacerSaut();
+        }
     }
 
-    if (droite) {
-        joueur.deplacerADroite();
-    }
-
-    if(saut){
-        joueur.deplacerSaut();
-    }
 
     requestAnimationFrame(boucleJeu);
 }
