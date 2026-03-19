@@ -12,12 +12,13 @@ class Perso {
             largeur, hauteur, 
             {
                 restitution: 0, //pas de rebond
-                inertia: Infinity //empêche la rotation
+                inertia: Infinity, //empêche la rotation
                 friction: 0,
                 frictionAir: 0,
                 collisionFilter: {
                     category: 0x0002,
                     mask: 0x0001
+                }
             }
         );
         
