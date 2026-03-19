@@ -1,12 +1,17 @@
 const socket = io("http://localhost:3001", {});
 
-socket.on("connect", () => {
+let num = null;
+
+socket.on("connecte", (data) => {
     console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);
-
-    socket.emit("connexion", "connecte");
+    num = data;
+    socket.emit("connexion", "connecte"+socket.id);
 });
-
+socket.on("id", (data) => {
+    console.log("Mon ID:", data);
+    num = data;
+});
 socket.on("test-response", (data) => {
     console.log(data);
 });
@@ -17,7 +22,7 @@ socket.on("disconnect", () => {
 
 function envoyer(direction){
     console.log("Commande envoyée :", direction);
-    socket.emit("mouvement", direction);
+    socket.emit("mouvement", direction+";"+num);
 }
 
 window.envoyer = envoyer;

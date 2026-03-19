@@ -1,83 +1,91 @@
 //Création du personnage
-const joueur = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
-const Base = new Obstacle(largeurFenetre, hauteurFenetre, largeurFenetre*2, hauteurFenetre/4, 0);
-const obTest = new Obstacle(largeurFenetre/5, hauteurFenetre - hauteurFenetre/4, largeurFenetre/4, hauteurFenetre/5, 0);
+const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre * 2, hauteurFenetre / 4, SOL);
+const platformeTest = new Obstacle(largeurFenetre / 5, hauteurSol + hauteurObstacle / 4 * 3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const platformeTest2 = new Obstacle(largeurFenetre / 5, hauteurSol + hauteurObstacle / 4 * 3 - Base.hauteur - platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const obTest = new Obstacle(largeurFenetre / 5 + platformeTest2.largeur, hauteurSol + hauteurObstacle / 8 * 7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
+
 let joueurs = [];
 const socket = io("http://localhost:3001");
-let gauche = false;
-let droite = false;
-let saut = false;
+let gauche = [];
+let droite = [];
+let saut = [];
 let connecte_serveur = true;
 let nb_joueurs = 0;
 
 socket.on("connect", () => {
-    console.log("Serveur est connecté au UII !");
+    console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);
+});
+
+//se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
+Events.on(engine, 'collisionStart', function (event) {
+    const pairs = event.pairs; // on stocke une liste des toutes les collisions qui se termine
+
     
-    socket.emit("co_jeux", "connecte");
-});
+    for (let pair of pairs) { // On récupère une collision individuel : pair = une collission qui vient de se terminer
+        for(const i in joueurs){ // on parcourt tous les joueurs pour vérifier s'il y a une collision entre le joueur et le sol 
+            if(joueurs[i]){
+                const bodyA = pair.bodyA; // le corps du joueur OU le corps du sol 
+                const bodyB = pair.bodyB; // idem 
 
-
-Events.on(engine,'collisionStart',function(event){
-    const pairs = event.pairs; // on stocke une liste des toutes les collisions localement  
-
-    // on récupère une collision individuel : pair = une collission qui vient de se terminer
-    for(let pair of pairs){
-        const bodyA = pair.bodyA; // le corps du joueur OU le corps du sol 
-        const bodyB = pair.bodyB; //   idem 
-
-        if((bodyA === joueur.corp && bodyB === Base.corp) || 
-           (bodyB === joueur.corp && bodyA === Base.corp)){
-            joueur.auSol = true;
-        }
-
-    }
-});
-
-
-Events.on(engine, 'collisionEnd', function(event){
-    const pairs = event.pairs;
-
-    for(let pair of pairs){
-        const bodyA = pair.bodyA;
-        const bodyB = pair.bodyB;
-
-        // Joueur quitte un sol
-        if( (bodyA === joueur.corp && bodyB === Base.corp) || 
-            (bodyB === joueur.corp && bodyA === Base.corp)){
-            joueur.auSol = false;        
+                if ((bodyA === joueurs[i].corp && bodyB === Base.corp) ||
+                    (bodyB === joueurs[i].corp && bodyA === Base.corp)) {
+                    joueurs[i].auSol = true;
+                }
+            }
         }
     }
 });
 
+Events.on(engine, 'collisionEnd', function (event) {
+     const pairs = event.pairs; // on stocke une liste des toutes les collisions localement  
 
-
+    for (let pair of pairs) {
+        for(const i in joueurs){
+            if(joueurs[i]){
+                const bodyA = pair.bodyA; 
+                const bodyB = pair.bodyB; 
+        
+                if ((bodyA === joueurs[i].corp && bodyB === Base.corp) ||
+                    (bodyB === joueurs[i].corp && bodyA === Base.corp)) {
+                    joueurs[i].auSol = false;
+                }
+            }
+        }
+    }
+});
 
 socket.on("jeu_mouv", (data) => {
-    if(data === "g_down") {
-        gauche = true;
+    console.log(data);
+    let partie = data.split(";");
+    let id = partie[1];
+    data = partie[0];
+
+    if (data === "g_down") {
+        gauche[id] = true;
     }
 
-    if(data === "d_down") {
-        droite = true;
+    if (data === "d_down") {
+        droite[id] = true;
     }
 
-    if(data === "g_up") {
-        gauche = false;
+    if (data === "g_up") {
+        gauche[id] = false;
     }
 
-    if(data === "d_up") {
-        droite = false; 
+    if (data === "d_up") {
+        droite[id] = false;
     }
 
-    if(data === "s_down") {
-        if(joueur.auSol){
-            joueur.deplacerSaut();
+    if (data === "s_down") {
+        if (joueurs[id].auSol) {
+            joueurs[id].deplacerSaut();
+            joueurs[id].auSol = false;
         }
     }
-    
-    if(data === "nouveau_joueur") {
-        joueurs[nb_joueurs] = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso);
+
+    if (data === "nouveau_joueur") {
+        joueurs[id] = new Perso(largeurFenetre / 2, hauteurFenetre / 2, largeurPerso, hauteurPerso, id);
         nb_joueurs++;
     }
 });
@@ -87,13 +95,19 @@ socket.on("disconnect", () => {
     console.log("Déconnecté du serveur");
 });
 
+
+
 function boucleJeu() {
-    
-    
-    if (gauche) {
-        joueur.deplacerAGauche();
-    }else if (droite) {
-        joueur.deplacerADroite();
+    for (let i in joueurs) {
+        if (!joueurs[i]) {
+            continue;
+        }
+        if (gauche[i]) {
+            joueurs[i].deplacerAGauche();
+        }
+        if (droite[i]) {
+            joueurs[i].deplacerADroite();
+        }
     }
 
 

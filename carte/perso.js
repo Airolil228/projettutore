@@ -1,5 +1,5 @@
 class Perso {
-    constructor(x, y, largeur, hauteur)
+    constructor(x, y, largeur, hauteur,id)
     {
         this.largeur = largeur;
         this.hauteur = hauteur;
@@ -47,5 +47,10 @@ class Perso {
             x: 0,
             y: this.corp.velocity.y
         });
+    }
+
+    mort()
+    {
+        console.log("Le joueur est mort");
     }
 }

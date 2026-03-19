@@ -5,26 +5,56 @@ class Obstacle {
         t le type d'obstacle (si map, si c'est slide, un pique etc) 
     */
 
-    constructor(x, y, largeur, hauteur, t)
+    constructor(x, y, largeur, hauteur, type)
     {
         var estStatic = true; // s'il est static
         var res = 0; //le rebondissement
         var inert = Infinity; //empêche la rotation
-        
+        var couleur = '#362875';
+
         this.largeur = largeur;
         this.hauteur = hauteur;
-        
+        this.type = type;
+
+        if (type>0)
+        {
+            couleur = '#3fcc3f';
+        }
+        else if (type < 0)
+        {
+            couleur = '#ee3434';
+        }
+
         // Corps physique Matter.js
-        this.corp = Bodies.rectangle(
-            x, y, 
-            largeur, hauteur, 
-            {
-                restitution: res, 
-                inertia: inert,
-                IsStatic: estStatic
-            }
-        );
-        
+        if(type == POINTES)
+        {
+            this.corp = Bodies.fromVertices(
+                x, y, 
+                [
+                    {x: x, y: y+hauteur},
+                    {x: x + largeur/6, y: y},
+                    {x: x + largeur/3, y: y+hauteur-5},
+                    {x: x+ largeur/2, y: y},
+                    {x: x+largeur*2/3, y: y+hauteur-5},
+                    {x: x+largeur*5/6, y: y},
+                    {x: x+largeur, y: y+hauteur}
+                ]
+            );
+        }
+        else{
+            this.corp = Bodies.rectangle(
+                x, y, 
+                largeur, hauteur
+            );
+        }
+
+        this.corp.restitution = res;
+        this.corp.inertia = inert;
+        this.corp.isStatic = estStatic;
+        this.corp.render.fillStyle = couleur;
+        this.corp.parts.forEach(element => {
+            element.render.fillStyle = couleur;
+        });
         Composite.add(engine.world, this.corp);
     }
 }
