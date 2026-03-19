@@ -38,13 +38,32 @@ class Obstacle {
                     {x: x+largeur*2/3, y: y+hauteur-5},
                     {x: x+largeur*5/6, y: y},
                     {x: x+largeur, y: y+hauteur}
-                ]
+                ],
+                {
+                    friction: 0,
+                    frictionStatic: 0,
+                },
+                true,
+                {
+                    collisionFilter: {
+                    category: 0x0001,
+                    mask: 0x0001 | 0x0002
+                    }
+                }
             );
         }
         else{
             this.corp = Bodies.rectangle(
                 x, y, 
-                largeur, hauteur
+                largeur, hauteur,
+                {
+                    friction: 0, 
+                    frictionStatic: 0,
+                    collisionFilter: {
+                        category: 0x0001,
+                        mask: 0x0001 | 0x0002
+                    }
+                }
             );
         }
 
