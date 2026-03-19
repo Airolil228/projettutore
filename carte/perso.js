@@ -1,5 +1,5 @@
 class Perso {
-    constructor(x, y, largeur, hauteur,id)
+    constructor(x, y, largeur, hauteur)
     {
         this.largeur = largeur;
         this.hauteur = hauteur;
@@ -52,5 +52,10 @@ class Perso {
     mort()
     {
         console.log("Le joueur est mort");
+    }
+
+    supprimer()
+    {
+        Composite.remove(engine.world, this.corp);
     }
 }

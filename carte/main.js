@@ -3,6 +3,8 @@ const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre*2, hauteurF
 const platformeTest = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
 const platformeTest2 = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur- platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
 const obTest = new Obstacle(largeurFenetre/5+platformeTest2.largeur, hauteurSol + hauteurObstacle/8*7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
+const obTest2 = new Obstacle(largeurFenetre/3+platformeTest2.largeur, hauteurSol + hauteurObstacle/7*7 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
+
 
 let joueurs = [];
 const socket = io("http://localhost:3001");
@@ -12,8 +14,7 @@ let saut = [];
 let connecte_serveur = true;
 let nb_joueurs = 0;
 socket.on("connect", () => {
-    console.log("Connecté au serveur !");
-    console.log("Mon ID:", socket.id);
+    console.log("Jeu:Connecté au serveur !");
 });
 
 socket.on("jeu_mouv", (data) => {
@@ -44,19 +45,31 @@ socket.on("jeu_mouv", (data) => {
         joueurs[id] = new Perso(largeurFenetre/2, hauteurFenetre/2, largeurPerso, hauteurPerso,id);
         nb_joueurs++;
     }
-    });
+    if(data === "joueur_deconnecte") {
+        if(!joueurs[id]) return;
+
+        joueurs[id].supprimer();
+        console.log("Jeu: Joueur déconnecté et supprimé " + id);
+
+        delete joueurs[id];
+        delete gauche[id];
+        delete droite[id];
+        delete saut[id];
+
+        nb_joueurs--;
+    }
+});
 
 socket.on("disconnect", () => {
-    console.log("Déconnecté du serveur");
+    console.log("Jeu: Déconnecté du serveur");
 });
 
 
 
 function boucleJeu() {
     for(let i in joueurs){
-        if(!joueurs[i]){
-            continue;
-        }
+        if(!joueurs[i]) continue;
+
         if(gauche[i]){
             joueurs[i].deplacerAGauche();
         }
