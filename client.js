@@ -1,5 +1,7 @@
 const socket = io("http://localhost:3001", {});
+
 let num = null;
+
 socket.on("connecte", (data) => {
     console.log("Connecté au serveur !");
     console.log("Mon ID:", socket.id);

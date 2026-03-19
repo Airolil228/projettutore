@@ -4,6 +4,7 @@ class Perso {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.vitesse = 5;
+        this.auSol = true; 
         
         // Corp physique Matter.js
         this.corp = Bodies.rectangle(
@@ -26,8 +27,7 @@ class Perso {
         });
     }
 
-    deplacerADroite()
-    {
+    deplacerADroite(){
         Body.setVelocity(this.corp, {
             x: this.vitesse,
             y: this.corp.velocity.y
@@ -36,9 +36,9 @@ class Perso {
 
     deplacerSaut(){
         Body.setVelocity(this.corp, {
-            x: this.corp.velocity.x,
-            y: -this.vitesse * 2
-        });
+                x: this.corp.velocity.x,
+                y: -this.vitesse * 2
+            });
     }
 
     arreterDeplacementHorizontal()
