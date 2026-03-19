@@ -48,7 +48,6 @@ io.on('connection', (socket) => {
   });
 });
 
-// ✅ Lancer le serveur (tu l’avais oublié aussi ici)
 server.listen(port, hostname, () => {
   console.log(`Serveur: http://${hostname}:${port}`);
 });
