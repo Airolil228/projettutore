@@ -34,6 +34,14 @@ io.on('connection', (socket) => {
     socket.broadcast.emit('jeu_mouv', data);
   });
 
+  socket.on('jeu_connecte', () => {
+    for (let id in map) {
+      if (map[id] !== map[socket.id]) {
+        socket.emit("jeu_mouv", "nouveau_joueur;" + map[id]);
+      }
+    }
+  });
+
   socket.on('disconnect', () => {
     let id = map[socket.id];
 

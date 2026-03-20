@@ -14,6 +14,7 @@ let nb_joueurs = 0;
 
 socket.on("connect", () => {
     console.log("Jeu:Connecté au serveur !");
+    socket.emit("jeu_connecte");
 });
 
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
@@ -110,7 +111,7 @@ socket.on("disconnect", () => {
 
 function boucleJeu() {
     for(let i in joueurs){
-        if(!joueurs[i]) continue;
+        if(!joueurs[i]) joueurs[i] = new Perso(largeurFenetre / 2, hauteurFenetre / 2, largeurPerso, hauteurPerso, i);
 
         if(gauche[i]){
             joueurs[i].deplacerAGauche();
