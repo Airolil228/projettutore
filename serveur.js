@@ -1,13 +1,49 @@
 const { createServer } = require('node:http');
 const { Server } = require('socket.io');
+const fs = require('fs');
+const path = require('path');
 
 const hostname = '0.0.0.0';
 const port = 3001;
 
-const server = createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Serveur de jeu multijoueur actif!');
+const server = createServer((req, res) => {  
+  if (req.url === "/manette") {
+    res.setHeader("Content-Type", "text/html");
+    res.end(fs.readFileSync("./manette/manette.html"));
+  }
+  else if (req.url === "/style.css") {
+      res.setHeader("Content-Type", "text/css");
+      res.end(fs.readFileSync("./style.css"));
+  }
+  else if (req.url == "/client.js") {
+    res.setHeader("Content-Type", "application/javascript");
+    res.end(fs.readFileSync("./client.js"));
+  }
+  else if (req.url.startsWith("/images/") ||
+           req.url.startsWith("/manette/") ||
+           req.url.startsWith("/node_modules/")) {
+    const chemin = "." + req.url;
+    const extension = path.extname(chemin);
+    
+    if (extension === ".css") {
+      res.setHeader("Content-Type", "text/css");
+    }
+    else if (extension === ".js") {
+      res.setHeader("Content-Type", "application/javascript");
+    }
+    else if (extension === ".svg") {
+      res.setHeader("Content-Type", "image/svg+xml");
+    }
+    else if (extension === ".html") {
+      res.setHeader("Content-Type", "text/html");
+    }
+    res.end(fs.readFileSync(chemin));
+  }
+  else {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
+    res.end('Serveur de jeu multijoueur actif!');
+  }
 });
 
 const io = new Server(server, {
