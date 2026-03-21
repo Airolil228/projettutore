@@ -3,8 +3,8 @@
 	<head>
 		<meta charset="utf-8">
 		<title> Manette Platformer </title>
-		<link rel="stylesheet" href="../style.css">
-		<link rel="stylesheet" href="manette.css">
+		<link rel="stylesheet" href="/style.css">
+		<link rel="stylesheet" href="/manette/manette.css">
 	</head>
 	<body>
 	<div class="commande">
@@ -14,13 +14,13 @@
 			onpointerup="envoyer('g_up')"
 			onpointerleave="envoyer('g_up')"
 			>
-				<img src="../images/icones/angle-left-solid-full.svg" alt="gauche">
+				<img src="/images/icones/angle-left-solid-full.svg" alt="gauche">
 			</button>
 			<button id="b_droite" type="button" 
 			onpointerdown="envoyer('d_down')"
 			onpointerup="envoyer('d_up')"
 			onpointerleave="envoyer('d_up')">
-				<img src="../images/icones/angle-right-solid-full.svg" alt="droite">
+				<img src="/images/icones/angle-right-solid-full.svg" alt="droite">
 			</button>
 		</div>
 
@@ -29,11 +29,11 @@
 			onpointerdown="envoyer('s_down')"
 			onpointerup="envoyer('s_up')"
 			onpointerleave="envoyer('s_up')">
-				<img src="../images/icones/arrow-up-solid-full.svg" alt="saut">
+				<img src="/images/icones/arrow-up-solid-full.svg" alt="saut">
 			</button>
 		</div>
 	</div>
-	<script src="../node_modules/socket.io/client-dist/socket.io.js"></script>
-	<script src="../client.js" ></script>
+	<script src="/node_modules/socket.io/client-dist/socket.io.js"></script>
+	<script src="/client.js" ></script>
 </body>
 </html>
