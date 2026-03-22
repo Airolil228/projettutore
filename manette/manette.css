@@ -37,7 +37,6 @@ button
 
 button img
 {
-    content: "";
     display: block;
     width: 90%;
     height: 90%;
