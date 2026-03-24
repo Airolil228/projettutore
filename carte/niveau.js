@@ -23,23 +23,50 @@ class Niveau {
         };
     }
 
-    /*le pourcentage maximal que peut prendre le sol (limité entre 5 et 50)*/
-    genererSol(pourcentageHauteur)
+    /*pourcentageHauteur : pourcentage maximal que peut prendre le sol (limité entre 5 et 50)
+      pourcentageTrou :  pourcentage max que peut avoir l'apparition des trous (limité entre 10 et 20)
+      */
+    genererSol(pourcentageHauteur, pourcentageTrou)
     {
-        var min = 5; var max = 50;
-        var decalage = 3; //hauteur max du décalage
-        pourcentageHauteur = ((pourcentageHauteur- min) % (max-min+1)) + min;
+        /*calcule hauteur et les changements*/
+        var pMinH = 5; var pMaxH = 50;
+        pourcentageHauteur = ((pourcentageHauteur- pMinH) % (pMaxH-pMinH+1)) + pMinH;
         var hMax = this.hauteur*((pourcentageHauteur)/100); // On fait la conversion du pourcentage sur la hauteur
         var hMin = Math.floor(hMax/2);
         var h = Math.floor(Math.random()*hMax+1);
+        var lPlateau = 3; // pour éviter de faire des piques et faire un gradient plus harmonieux
 
-        for(var i = 0; i<this.longueur; i++)
+        var decalageMax = 3; //hauteur max du décalage
+        var decalage;
+
+        /*calcul trous*/
+        pourcentageTrou = pourcentageTrou/100;
+        var lMinTrou = 2;
+        var lMaxTrou = 5;
+
+        for(var i = 0; i<this.longueur; i+= lPlateau)
         {
-            this.carte[i].fill(SOL, (this.hauteur-h), this.hauteur); //on replit du max jusque en bas  
+            if(Math.random()< pourcentageTrou)
+            {
+                /*on calcul si on met un trou*/
+                i += Math.floor(Math.random()*(lMaxTrou-lMinTrou) + lMinTrou);
+                if(i>= this.longueur)
+                {
+                    i = this.longueur -lPlateau;
+                }
+            }
             
-            h += Math.floor(Math.random()*decalage*2 - decalage);
+            /*on ajoute plateau*/
+            for(var j=i; j<(i+lPlateau)%this.longueur; j++)
+            {
+                this.carte[j].fill(SOL, (this.hauteur-(h-decalage)), this.hauteur);//on replit du max jusque en bas 
+            } 
+            
+            decalage = Math.floor(Math.random()*decalageMax*2 - decalageMax);
+            h += decalage;
             if( h < hMin ) { h = hMin; }
             if( h > hMax ) { h = hMax; }
+
         }
     }
 

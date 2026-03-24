@@ -54,8 +54,8 @@ class Obstacle {
         this.corp.render.fillStyle = couleur;
         this.corp.parts.forEach(element => {
             element.render.fillStyle = couleur;
-            element.render.strokeStill = "#ffffff";
-            element.render.lineWidth = 5;
+            element.render.strokeStill = couleur;
+            element.render.lineWidth = 2;
         });
         Composite.add(engine.world, this.corp);
     }

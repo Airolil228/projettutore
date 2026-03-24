@@ -7,7 +7,7 @@ const obTest = new Obstacle(largeurFenetre/5+platformeTest2.largeur, hauteurSol 
 */
 
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
-niveau.genererSol(45);
+niveau.genererSol(10);
 niveau.afficherCarte(0);
 
 let joueurs = [];
