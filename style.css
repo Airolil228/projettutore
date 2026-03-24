@@ -19,11 +19,18 @@
 }
 
 /*___corp de page___*/
+html, body
+{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
 body
 {
     background-color: var(--fond);
     outline : 8px solid var(--primaire); 
     outline-offset: -8px; /*outline sort du cadre de la fenetre => on decale*/
+    touch-action: none; /*Désactivation du zoom, scolling*/
 }
 
 /*______*/
