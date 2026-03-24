@@ -1,0 +1,24 @@
+const boutonFullscreen = document.getElementById("fullscreen");
+const imageFullscreen = boutonFullscreen.querySelector("img");
+
+function majIconeFullscreen() {
+    if (document.fullscreenElement) {
+        imageFullscreen.src = "/images/icones/compress-solid-full.svg";
+        imageFullscreen.alt = "quitter plein écran";
+    }
+    else {
+        imageFullscreen.src = "/images/icones/expand-solid-full.svg";
+        imageFullscreen.alt = "plein écran";
+    }
+}
+
+boutonFullscreen.addEventListener("click", async () => {
+   if (!document.fullscreenElement) {
+       await document.documentElement.requestFullscreen();
+    } 
+    else {
+        await document.exitFullscreen();
+    }
+});
+
+document.addEventListener("fullscreenchange", majIconeFullscreen);

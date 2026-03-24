@@ -132,3 +132,14 @@ button img:active
 {
     border-radius: 50%;
 }
+
+/*__NavBar__*/
+.nav 
+{
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 8px 12px;
+    background-color: var(--primaire);
+}

@@ -8,10 +8,11 @@
 		<link rel="stylesheet" href="/manette/manette.css">
 	</head>
 	<body>
-		<button id="fullscreen" type="button"
-				onpointerleave="envoyer('fullscreen')">
-			<img src = "/images/icones/expand-solid-full.svg" alt="fullscreen" draggable="false">
-		</button>
+		<div class="nav">
+			<button id="fullscreen" type="button">
+				<img src = "/images/icones/expand-solid-full.svg" alt="fullscreen" draggable="false">
+			</button>
+		</div>
 		<div class="commande">
 			<div class="b_deplacement">
 				<button id="b_gauche" type="button" 
@@ -39,6 +40,7 @@
 			</div>
 		</div>
 		<script src="/node_modules/socket.io/client-dist/socket.io.js"></script>
+		<script src="/manette/manette.js"></script>
 		<script src="/client.js"></script>
 	</body>
 </html>

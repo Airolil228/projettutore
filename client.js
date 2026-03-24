@@ -19,5 +19,4 @@ function envoyer(direction){
     console.log("Client: Commande envoyée :", direction);
     socket.emit("mouvement", direction+";"+num);
 }
-
 window.envoyer = envoyer;
