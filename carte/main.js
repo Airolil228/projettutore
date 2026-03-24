@@ -1,8 +1,14 @@
 //Création du personnage
-const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre * 2, hauteurFenetre / 4, SOL);
-const platformeTest = new Obstacle(largeurFenetre / 5, hauteurSol + hauteurObstacle / 4 * 3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
-const platformeTest2 = new Obstacle(largeurFenetre / 5, hauteurSol + hauteurObstacle / 4 * 3 - Base.hauteur - platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
-const obTest = new Obstacle(largeurFenetre / 5 + platformeTest2.largeur, hauteurSol + hauteurObstacle / 8 * 7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
+/*
+const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre*2, hauteurFenetre/4, SOL);
+const platformeTest = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const platformeTest2 = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur- platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const obTest = new Obstacle(largeurFenetre/5+platformeTest2.largeur, hauteurSol + hauteurObstacle/8*7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
+*/
+
+const niveau = new Niveau(longeurNiveau, hauteurNiveau);
+niveau.genererSol(10);
+niveau.afficherCarte(0);
 
 let joueurs = [];
 const socket = io("http://localhost:3001");
