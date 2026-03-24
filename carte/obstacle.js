@@ -16,7 +16,7 @@ class Obstacle {
         this.hauteur = hauteur;
         this.type = type;
 
-        if (type>0)
+        if (type>1)
         {
             couleur = '#3fcc3f';
         }
@@ -73,6 +73,8 @@ class Obstacle {
         this.corp.render.fillStyle = couleur;
         this.corp.parts.forEach(element => {
             element.render.fillStyle = couleur;
+            element.render.strokeStill = couleur;
+            element.render.lineWidth = 2;
         });
         Composite.add(engine.world, this.corp);
     }

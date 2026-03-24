@@ -1,8 +1,14 @@
 //Création du personnage
-const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre * 2, hauteurFenetre / 4, SOL);
-const platformeTest = new Obstacle(largeurFenetre / 5, hauteurSol + hauteurObstacle / 4 * 3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
-const platformeTest2 = new Obstacle(largeurFenetre / 5, hauteurSol + hauteurObstacle / 4 * 3 - Base.hauteur - platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
-const obTest = new Obstacle(largeurFenetre / 5 + platformeTest2.largeur, hauteurSol + hauteurObstacle / 8 * 7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
+/*
+const Base = new Obstacle(largeurFenetre, hauteurSol, largeurFenetre*2, hauteurFenetre/4, SOL);
+const platformeTest = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const platformeTest2 = new Obstacle(largeurFenetre/5, hauteurSol + hauteurObstacle/4*3 - Base.hauteur- platformeTest.hauteur, hauteurObstacle, largeurObstacle, BASE);
+const obTest = new Obstacle(largeurFenetre/5+platformeTest2.largeur, hauteurSol + hauteurObstacle/8*7 - Base.hauteur, hauteurObstacle, largeurObstacle, POINTES);
+*/
+
+const niveau = new Niveau(longeurNiveau, hauteurNiveau);
+niveau.genererSol(10);
+niveau.afficherCarte(0);
 
 let joueurs = [];
 const socket = io("http://localhost:3001");
@@ -14,6 +20,7 @@ let nb_joueurs = 0;
 
 socket.on("connect", () => {
     console.log("Jeu:Connecté au serveur !");
+    socket.emit("jeu_connecte");
 });
 
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
@@ -110,7 +117,7 @@ socket.on("disconnect", () => {
 
 function boucleJeu() {
     for(let i in joueurs){
-        if(!joueurs[i]) continue;
+        if(!joueurs[i]) joueurs[i] = new Perso(largeurFenetre / 2, hauteurFenetre / 2, largeurPerso, hauteurPerso, i);
 
         if(gauche[i]){
             joueurs[i].deplacerAGauche();

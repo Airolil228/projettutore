@@ -10,18 +10,24 @@ let largeurFenetre = window.innerWidth;
 
 const epaisseurBordure = 50;
 const hauteurSol = hauteurFenetre-epaisseurBordure;
+
+/*___Niveau___*/
+
+let hauteurNiveau = 20;
+let longeurNiveau = 100;
+
 //dimension du perso
 let largeurPerso = 40;
 let hauteurPerso = 60;
 
-/*___ Obstacle ___*/
+// Obstacle
 
-//dimension standar d'un obstacle
-let largeurObstacle = 60;
-let hauteurObstacle = 80;
+//dimension standard d'un obstacle
+let hauteurObstacle = Math.floor(hauteurFenetre/hauteurNiveau);
+let largeurObstacle = hauteurObstacle;
 //Types de obstacle
-let SOL = 0;
-let BASE = 1;
+let SOL = 1;
+let BASE = 2;
 let POINTES = -1;
 
 /*___ Initialisation de l'environnement matter.js __*/
