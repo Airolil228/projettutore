@@ -33,7 +33,19 @@ body
     touch-action: none; /*Désactivation du zoom, scolling*/
 }
 
-/*______*/
-canvas {
+/*___matter_js___*/
+canvas 
+{
     display: block;
+}
+
+/*___qrCode___*/
+#qrcode 
+{
+    position: fixed;
+    top: clamp(16px, 2vw, 40px);
+    left: clamp(16px, 2vw, 40px);
+    width: clamp(120px, 12vw, 260px);
+    height: auto;
+    z-index: 1000;
 }
