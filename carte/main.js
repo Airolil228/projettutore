@@ -193,7 +193,6 @@ function boucleJeu() {
 
         if (!joueur.estMort && joueur.corp.position.y > SEUIL_MORT_CHUTE) {
             joueur.mort();
-            socket.emit("mouvement", `mort;${i}`);
             continue;
         }
 
