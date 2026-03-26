@@ -1,4 +1,4 @@
-const boutonFullscreen = document.getElementById("fullscreen");
+const boutonFullscreen = document.getElementById("plein_ecran");
 const imageFullscreen = boutonFullscreen.querySelector("img");
 
 function majIconeFullscreen() {
