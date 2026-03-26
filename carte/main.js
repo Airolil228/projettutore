@@ -14,7 +14,7 @@ function estCollisionAvec(body, obstacle) {
 }
 
 function estObstacleSol(obstacle) {
-    return obstacle && (obstacle.type === SOL || obstacle.type === BASE);
+    return obstacle && obstacle.type === SOL;
 }
 
 function estObstacleMortel(obstacle) {
