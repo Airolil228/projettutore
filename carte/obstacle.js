@@ -16,7 +16,7 @@ class Obstacle {
         this.hauteur = hauteur;
         this.type = type;
 
-        if (type > 0)
+        if (type > 1)
         {
             couleur = '#3fcc3f';
         }
