@@ -5,7 +5,7 @@ niveau.afficherCarte(0);
 const joueurs = [];
 const gauche = [];
 const droite = [];
-const socket = io("http://192.168.1.22:3001");
+const socket = io("http://localhost:3001");
 
 function estCollisionAvec(body, obstacle) {
     return obstacle && body === obstacle.corp;
