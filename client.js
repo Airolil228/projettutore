@@ -8,6 +8,7 @@ socket.on("connecte", (data) => {
     num = data;
     socket.emit("connexion", "connecte"+socket.id);
 });
+
 socket.on("id", (data) => {
     console.log("Mon ID:", data);
     num = data;
