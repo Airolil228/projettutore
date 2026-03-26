@@ -1,22 +1,25 @@
 const socket = io("http://10.86.172.1:3001", {});
 
 let num = null;
-socket.on("connect", (data) => {
-    console.log("Client:Connecté au serveur !");
-    console.log("Client: Mon ID:", socket.id);
-    num = data;
-    socket.emit("connexion", "connecte"+socket.id);
-});
-socket.on("id", (data) => {
-    console.log("Client: Mon ID:", data);
-    num = data;
-});
-socket.on("test-response", (data) => {
-    console.log("Client: Réponse du test:", data);
+
+socket.on("connect", () => {
+    console.log("Client : connecté au serveur !");
+    console.log("Client : socket ID :", socket.id);
 });
 
-function envoyer(direction){
-    console.log("Client: Commande envoyée :", direction);
-    socket.emit("mouvement", direction+";"+num);
+socket.on("id", (data) => {
+    console.log("Client : mon ID joueur :", data);
+    num = data;
+});
+
+function envoyer(direction) {
+    if (num === null) {
+        console.warn("Client : ID joueur non reçu, commande ignorée :", direction);
+        return;
+    }
+
+    console.log("Client : commande envoyée :", direction, "pour", num);
+    socket.emit("mouvement", `${direction};${num}`);
 }
+
 window.envoyer = envoyer;
