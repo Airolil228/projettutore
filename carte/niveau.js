@@ -70,6 +70,43 @@ class Niveau {
         }
     }
 
+    creerLobby(){
+        //carte de 20 de haut et de 100 de largeur
+        for(let i = 12 ; i >= 6 ; i-=2){
+            this.carte[i][24-i] = BASE;
+            this.carte[i+1][24-i] = BASE;
+        }
+        let y = 12;
+        for(let i = 23 ; i < 35 ; i+=2){
+            this.carte[i][y] = BASE;
+            this.carte[i+1][y] = BASE; 
+            y += 2;
+        }
+        for(let i = 12 ; i >= 6 ; i-=2){
+            this.carte[i][24-i] = BASE;
+            this.carte[i+1][24-i] = BASE;
+        }
+        y = 1;
+        for(let i = 2 ; i <= 10 ; i+=2){
+            this.carte[i][y] = BASE;
+            this.carte[i+1][y] = BASE; 
+            y += 2;
+        }
+        for(let i = 12 ; i < 20 ; i++){
+            this.carte[i][12] = BASE;
+        }
+        this.carte[20][12] = POINTES;
+        this.carte[21][12] = POINTES;
+        this.carte[22][12] = BASE;
+
+        this.carte[37][18] = POINTES;
+        this.carte[36][18] = POINTES;
+        for(let i = 0 ; i < 39 ; i++){
+            this.carte[i][19] = SOL;
+        }
+        
+    }
+
     afficherCarte(x)
     {
         var debut = Math.floor(x/largeurObstacle);
@@ -77,7 +114,7 @@ class Niveau {
         var decalage = x%largeurObstacle+epaisseurBordure/2;
         var nb_obstacles = 0;
         this.vue = []; /*on reset la vue (à améliorer)*/
-
+        
         for(var i = debut; i<fin; i++)/*on parcours en longueur*/
         {
             for(var j = 0; j<this.hauteur; j++)
