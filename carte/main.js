@@ -5,10 +5,10 @@ niveau.afficherCarte(0);
 const joueurs = [];
 const gauche = [];
 const droite = [];
-const socket = io();
+const socket = io("http://192.168.1.22:3001");
 
 function estCollisionAvec(body, obstacle) {
-    return body === obstacle.corp;
+    return obstacle && body === obstacle.corp;
 }
 
 function estObstacleSol(obstacle) {
@@ -61,6 +61,7 @@ Events.on(engine, "collisionStart", (event) => {
 
             const toucheA = bodyA === joueur.corp;
             const toucheB = bodyB === joueur.corp;
+
             if (!toucheA && !toucheB) {
                 continue;
             }
@@ -111,6 +112,7 @@ Events.on(engine, "collisionEnd", (event) => {
 
             const toucheA = bodyA === joueur.corp;
             const toucheB = bodyB === joueur.corp;
+
             if (!toucheA && !toucheB) {
                 continue;
             }
@@ -136,7 +138,7 @@ Events.on(engine, "collisionEnd", (event) => {
 });
 
 socket.on("jeu_mouv", (message) => {
-    console.log(message);
+    console.log("Message reçu :", message);
 
     const [data, id] = message.split(";");
 
