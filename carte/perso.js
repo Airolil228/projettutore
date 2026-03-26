@@ -1,68 +1,67 @@
 class Perso {
-    constructor(x, y, largeur, hauteur, id)
-    {
+    constructor(x, y, largeur, hauteur, id) {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.vitesse = 5;
         this.auSol = true;
-        this.estMort = false; // état de vie du joueur
+        this.contactsSol = 0;
+        this.estMort = false;
         this.id = id;
-        
-        this.corp = Bodies.rectangle(
-            x, y,
-            largeur, hauteur,
-            {
-                restitution: 0,       // pas de rebond
-                inertia: Infinity,    // empêche la rotation
-                friction: 0,
-                frictionAir: 0,
-                collisionFilter: {
-                    category: 0x0002,
-                    mask: 0x0001
-                }
+
+        this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
+            restitution: 0,
+            inertia: Infinity,
+            friction: 0,
+            frictionAir: 0,
+            collisionFilter: {
+                category: 0x0002,
+                mask: 0x0001
             }
-        );
-        
+        });
+
         Composite.add(engine.world, this.corp);
     }
 
-    deplacerAGauche()
-    {
+    deplacerAGauche() {
         if (this.estMort) return;
+
         Body.setVelocity(this.corp, {
             x: -this.vitesse,
             y: this.corp.velocity.y
         });
     }
 
-    deplacerADroite(){
+    deplacerADroite() {
         if (this.estMort) return;
+
         Body.setVelocity(this.corp, {
             x: this.vitesse,
             y: this.corp.velocity.y
         });
     }
 
-    deplacerSaut(){
+    deplacerSaut() {
         if (this.estMort) return;
+
         Body.setVelocity(this.corp, {
-                x: this.corp.velocity.x,
-                y: -this.vitesse * 2
-            });
+            x: this.corp.velocity.x,
+            y: -this.vitesse * 2
+        });
     }
 
-    arreterDeplacementHorizontal()
-    {
+    arreterDeplacementHorizontal() {
         Body.setVelocity(this.corp, {
             x: 0,
             y: this.corp.velocity.y
         });
     }
 
-    mort()
-    {
+    mort() {
         if (this.estMort) return;
+
         this.estMort = true;
+        this.auSol = false;
+        this.contactsSol = 0;
         console.log("Le joueur " + this.id + " est mort");
 
         Body.setVelocity(this.corp, { x: 0, y: 0 });
@@ -72,22 +71,23 @@ class Perso {
         }, 1500);
     }
 
-    respawn()
-    {
+    respawn() {
         this.estMort = false;
         this.auSol = false;
+        this.contactsSol = 0;
 
         Body.setPosition(this.corp, {
             x: largeurFenetre / 2,
             y: hauteurFenetre / 4
         });
         Body.setVelocity(this.corp, { x: 0, y: 0 });
+        Body.setAngle(this.corp, 0);
+        Body.setAngularVelocity(this.corp, 0);
 
         console.log("Le joueur " + this.id + " réapparaît");
     }
 
-    supprimer()
-    {
+    supprimer() {
         Composite.remove(engine.world, this.corp);
     }
 }
