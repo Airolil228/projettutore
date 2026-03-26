@@ -1,137 +1,210 @@
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
-niveau.genererSol(10);
+niveau.genererSol(10, 15);
 niveau.afficherCarte(0);
 
-let joueurs = [];
-const socket = io("http://localhost:3001");
-let gauche = [];
-let droite = [];
-let saut = [];
-let connecte_serveur = true;
-let nb_joueurs = 0;
+const joueurs = [];
+const gauche = [];
+const droite = [];
+const socket = io();
+
+function estCollisionAvec(body, obstacle) {
+    return body === obstacle.corp;
+}
+
+function estObstacleSol(obstacle) {
+    return obstacle && (obstacle.type === SOL || obstacle.type === BASE);
+}
+
+function estObstacleMortel(obstacle) {
+    return obstacle && obstacle.type === POINTES;
+}
+
+function creerJoueurSiAbsent(id) {
+    if (joueurs[id]) {
+        return joueurs[id];
+    }
+
+    joueurs[id] = new Perso(
+        largeurFenetre / 2,
+        hauteurFenetre / 4,
+        largeurPerso,
+        hauteurPerso,
+        id
+    );
+
+    gauche[id] = false;
+    droite[id] = false;
+
+    return joueurs[id];
+}
 
 socket.on("connect", () => {
-    console.log("Jeu:ConnectÃ© au serveur !");
+    console.log("Jeu : connecté au serveur !");
     socket.emit("jeu_connecte");
 });
 
-Events.on(engine, 'collisionStart', function (event) {
-    const pairs = event.pairs;
+socket.on("id", (id) => {
+    console.log("Jeu : mon ID =", id);
+    creerJoueurSiAbsent(id);
+});
 
-    for (let pair of pairs) {
-        for(const i in joueurs){
-            if(joueurs[i]){
-                const bodyA = pair.bodyA;
-                const bodyB = pair.bodyB;
+Events.on(engine, "collisionStart", (event) => {
+    for (const pair of event.pairs) {
+        const bodyA = pair.bodyA;
+        const bodyB = pair.bodyB;
 
-                // DÃ©tection atterrissage sur le sol
-                if ((bodyA === joueurs[i].corp && bodyB === Base.corp) ||
-                    (bodyB === joueurs[i].corp && bodyA === Base.corp)) {
-                    joueurs[i].auSol = true;
+        for (const i in joueurs) {
+            const joueur = joueurs[i];
+            if (!joueur || joueur.estMort) {
+                continue;
+            }
+
+            const toucheA = bodyA === joueur.corp;
+            const toucheB = bodyB === joueur.corp;
+            if (!toucheA && !toucheB) {
+                continue;
+            }
+
+            const autreBody = toucheA ? bodyB : bodyA;
+
+            if (autreBody === sol) {
+                joueur.contactsSol += 1;
+                joueur.auSol = true;
+                continue;
+            }
+
+            for (const obs of niveau.vue) {
+                if (!obs) {
+                    continue;
                 }
 
-                // DÃ©tection collision avec les pointes
-                for (let obs of niveau.vue) {
-                    if (obs && obs.type === POINTES) {
-                        if ((bodyA === joueurs[i].corp && bodyB === obs.corp) ||
-                            (bodyB === joueurs[i].corp && bodyA === obs.corp)) {
-                            joueurs[i].mort();
-                            socket.emit("mouvement", "mort;" + i);
-                        }
+                if (!estCollisionAvec(autreBody, obs)) {
+                    continue;
+                }
+
+                if (estObstacleSol(obs)) {
+                    joueur.contactsSol += 1;
+                    joueur.auSol = true;
+                }
+
+                if (estObstacleMortel(obs)) {
+                    joueur.mort();
+                    socket.emit("mouvement", `mort;${i}`);
+                }
+
+                break;
+            }
+        }
+    }
+});
+
+Events.on(engine, "collisionEnd", (event) => {
+    for (const pair of event.pairs) {
+        const bodyA = pair.bodyA;
+        const bodyB = pair.bodyB;
+
+        for (const i in joueurs) {
+            const joueur = joueurs[i];
+            if (!joueur) {
+                continue;
+            }
+
+            const toucheA = bodyA === joueur.corp;
+            const toucheB = bodyB === joueur.corp;
+            if (!toucheA && !toucheB) {
+                continue;
+            }
+
+            const autreBody = toucheA ? bodyB : bodyA;
+            let quitteLeSol = autreBody === sol;
+
+            if (!quitteLeSol) {
+                for (const obs of niveau.vue) {
+                    if (obs && estObstacleSol(obs) && estCollisionAvec(autreBody, obs)) {
+                        quitteLeSol = true;
+                        break;
                     }
                 }
             }
-        }
-    }
-});
 
-Events.on(engine, 'collisionEnd', function (event) {
-    const pairs = event.pairs;
-
-    for (let pair of pairs) {
-        for(const i in joueurs){
-            if(joueurs[i]){
-                const bodyA = pair.bodyA;
-                const bodyB = pair.bodyB;
-
-                // Le joueur quitte le sol
-                if ((bodyA === joueurs[i].corp && bodyB === Base.corp) ||
-                    (bodyB === joueurs[i].corp && bodyA === Base.corp)) {
-                    joueurs[i].auSol = false;
-                }
+            if (quitteLeSol) {
+                joueur.contactsSol = Math.max(0, joueur.contactsSol - 1);
+                joueur.auSol = joueur.contactsSol > 0;
             }
         }
     }
 });
 
-socket.on("jeu_mouv", (data) => {
-    console.log(data);
-    let partie = data.split(";");
-    let id = partie[1];
-    data = partie[0];
+socket.on("jeu_mouv", (message) => {
+    console.log(message);
 
-    if (data === "g_down") { gauche[id] = true; }
-    if (data === "d_down") { droite[id] = true; }
-    if (data === "g_up")   { gauche[id] = false; }
-    if (data === "d_up")   { droite[id] = false; }
-
-    if (data === "s_down") {
-        if (joueurs[id] && joueurs[id].auSol) {
-            joueurs[id].deplacerSaut();
-            joueurs[id].auSol = false;
-        }
-    }
-
-    // Mort reÃ§ue d'un autre client
-    if (data === "mort") {
-        if (joueurs[id] && !joueurs[id].estMort) {
-            joueurs[id].mort();
-        }
-    }
+    const [data, id] = message.split(";");
 
     if (data === "nouveau_joueur") {
-        joueurs[id] = new Perso(largeurFenetre / 2, hauteurFenetre / 2, largeurPerso, hauteurPerso, id);
-        nb_joueurs++;
+        creerJoueurSiAbsent(id);
+        return;
     }
 
-    if(data === "joueur_deconnecte") {
-        if(!joueurs[id]) return;
+    if (data === "joueur_deconnecte") {
+        if (!joueurs[id]) {
+            return;
+        }
 
         joueurs[id].supprimer();
-        console.log("Jeu: Joueur dÃ©connectÃ© et supprimÃ© " + id);
-
         delete joueurs[id];
         delete gauche[id];
         delete droite[id];
-        delete saut[id];
+        console.log("Jeu : joueur déconnecté et supprimé", id);
+        return;
+    }
 
-        nb_joueurs--;
+    const joueur = creerJoueurSiAbsent(id);
+
+    if (data === "g_down") gauche[id] = true;
+    if (data === "d_down") droite[id] = true;
+    if (data === "g_up") gauche[id] = false;
+    if (data === "d_up") droite[id] = false;
+
+    if (data === "s_down" && joueur.auSol && !joueur.estMort) {
+        joueur.deplacerSaut();
+        joueur.contactsSol = 0;
+        joueur.auSol = false;
+    }
+
+    if (data === "mort" && !joueur.estMort) {
+        joueur.mort();
     }
 });
 
 socket.on("disconnect", () => {
-    console.log("Jeu: DÃ©connectÃ© du serveur");
+    console.log("Jeu : déconnecté du serveur");
 });
 
-// Seuil en dessous duquel le joueur est considÃ©rÃ© tombÃ© dans un trou
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
 
 function boucleJeu() {
-    for(let i in joueurs){
-        if(!joueurs[i]) joueurs[i] = new Perso(largeurFenetre / 2, hauteurFenetre / 2, largeurPerso, hauteurPerso, i);
-
-        // Mort par chute dans un trou
-        if (!joueurs[i].estMort && joueurs[i].corp.position.y > SEUIL_MORT_CHUTE) {
-            joueurs[i].mort();
-            socket.emit("mouvement", "mort;" + i);
+    for (const i in joueurs) {
+        const joueur = joueurs[i];
+        if (!joueur) {
+            continue;
         }
 
-        // DÃ©placement bloquÃ© si mort
-        if(gauche[i] && !joueurs[i].estMort){
-            joueurs[i].deplacerAGauche();
+        if (!joueur.estMort && joueur.corp.position.y > SEUIL_MORT_CHUTE) {
+            joueur.mort();
+            socket.emit("mouvement", `mort;${i}`);
+            continue;
         }
-        if (droite[i] && !joueurs[i].estMort) {
-            joueurs[i].deplacerADroite();
+
+        if (joueur.estMort) {
+            continue;
+        }
+
+        if (gauche[i]) {
+            joueur.deplacerAGauche();
+        } else if (droite[i]) {
+            joueur.deplacerADroite();
+        } else {
+            joueur.arreterDeplacementHorizontal();
         }
     }
 
