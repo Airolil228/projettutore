@@ -1,8 +1,8 @@
 class Niveau {
-    /* 
-        hauteur, longueur le découpage de la carte
+    /*
+        hauteur, longueur le decoupage de la carte
         carte [longeur] [hauteur] (+ simple pour le balayage et la manipulation sur des entiers)
-        vue [nb_obstacles] (créer le tableau d'obstacles qui est visible par la caméra)
+        vue [nb_obstacles] (creer le tableau d'obstacles qui est visible par la camera)
     */
     constructor(l, h)
     {
@@ -12,83 +12,89 @@ class Niveau {
 
         var ligne;
 
-        for(var i = 0; i<this.longueur; i++)
+        for(var i = 0; i < this.longueur; i++)
         {
             ligne = [];
-            for(var j = 0; j<this.hauteur; j++)
+            for(var j = 0; j < this.hauteur; j++)
             {
                 ligne.push(0);
             }
             this.carte.push(ligne);
-        };
+        }
     }
 
-    /*pourcentageHauteur : pourcentage maximal que peut prendre le sol (limité entre 5 et 50)
-      pourcentageTrou :  pourcentage max que peut avoir l'apparition des trous (limité entre 10 et 20)
-      */
+    /* pourcentageHauteur : pourcentage maximal que peut prendre le sol (limite entre 5 et 50)
+       pourcentageTrou : pourcentage max que peut avoir l'apparition des trous */
     genererSol(pourcentageHauteur, pourcentageTrou)
     {
-        /*calcule hauteur et les changements*/
-        var pMinH = 5; var pMaxH = 50;
-        pourcentageHauteur = ((pourcentageHauteur- pMinH) % (pMaxH-pMinH+1)) + pMinH;
-        var hMax = this.hauteur*((pourcentageHauteur)/100); // On fait la conversion du pourcentage sur la hauteur
-        var hMin = Math.floor(hMax/2);
-        var h = Math.floor(Math.random()*hMax+1);
-        var lPlateau = 3; // pour éviter de faire des piques et faire un gradient plus harmonieux
+        var pMinH = 5;
+        var pMaxH = 50;
+        pourcentageHauteur = ((pourcentageHauteur - pMinH) % (pMaxH - pMinH + 1)) + pMinH;
 
-        var decalageMax = 3; //hauteur max du décalage
-        var decalage;
+        var hMax = this.hauteur * (pourcentageHauteur / 100);
+        var hMin = Math.floor(hMax / 2);
+        var h = Math.floor(Math.random() * hMax + 1);
+        var lPlateau = 3;
 
-        /*calcul trous*/
-        pourcentageTrou = pourcentageTrou/100;
+        var decalageMax = 3;
+        var pourcentageTrouNormalise = pourcentageTrou / 100;
         var lMinTrou = 2;
         var lMaxTrou = 5;
 
-        for(var i = 0; i<this.longueur; i+= lPlateau)
+        for (var i = 0; i < this.longueur; i += lPlateau)
         {
-            if(Math.random()< pourcentageTrou)
+            if (Math.random() < pourcentageTrouNormalise)
             {
-                /*on calcul si on met un trou*/
-                i += Math.floor(Math.random()*(lMaxTrou-lMinTrou) + lMinTrou);
-                if(i>= this.longueur)
-                {
-                    i = this.longueur -lPlateau;
-                }
+                i += Math.floor(Math.random() * (lMaxTrou - lMinTrou + 1)) + lMinTrou - 1;
+                continue;
             }
-            
-            /*on ajoute plateau*/
-            for(var j=i; j<(i+lPlateau)%this.longueur; j++)
-            {
-                this.carte[j].fill(SOL, (this.hauteur-(h-decalage)), this.hauteur);//on replit du max jusque en bas 
-            } 
-            
-            decalage = Math.floor(Math.random()*decalageMax*2 - decalageMax);
-            h += decalage;
-            if( h < hMin ) { h = hMin; }
-            if( h > hMax ) { h = hMax; }
 
+            var finPlateau = Math.min(i + lPlateau, this.longueur);
+
+            for (var j = i; j < finPlateau; j++)
+            {
+                this.carte[j].fill(SOL, this.hauteur - h, this.hauteur);
+            }
+
+            h += Math.floor(Math.random() * decalageMax * 2 - decalageMax);
+            if (h < hMin) { h = hMin; }
+            if (h > hMax) { h = hMax; }
         }
     }
 
     afficherCarte(x)
     {
-        var debut = Math.floor(x/largeurObstacle);
-        var fin = debut + Math.floor(largeurFenetre/largeurObstacle);
-        var decalage = x%largeurObstacle+epaisseurBordure/2;
+        var debut = Math.floor(x / largeurObstacle);
+        var fin = debut + Math.floor(largeurFenetre / largeurObstacle);
+        var decalage = x % largeurObstacle + epaisseurBordure / 2;
         var nb_obstacles = 0;
-        this.vue = []; /*on reset la vue (à améliorer)*/
+        this.vue = [];
 
-        for(var i = debut; i<fin; i++)/*on parcours en longueur*/
+        for (var i = debut; i < fin; i++)
         {
-            for(var j = 0; j<this.hauteur; j++)
+            for (var j = 0; j < this.hauteur; j++)
             {
-                if(this.carte[i][j] != 0)
+                if (this.carte[i][j] == 0)
                 {
-                    this.vue[nb_obstacles] = new Obstacle((i*largeurObstacle) +decalage, j*hauteurObstacle+epaisseurBordure/2, largeurObstacle, hauteurObstacle, this.carte[i][j]);
-                    nb_obstacles++;
+                    continue;
                 }
+
+                this.vue[nb_obstacles] = new Obstacle(
+                    (i * largeurObstacle) + decalage,
+                    j * hauteurObstacle + epaisseurBordure / 2,
+                    largeurObstacle,
+                    hauteurObstacle,
+                    this.carte[i][j]
+                );
+
+                const obs = this.vue[nb_obstacles];
+                if (this.carte[i][j] === SOL) {
+                    obs.corp.label = "sol";
+                    obs.corp.isGround = true;
+                }
+
+                nb_obstacles++;
             }
         }
-        //console.log(this.hauteur*hauteurObstacle+epaisseurBordure/2, hauteurFenetre-epaisseurBordure/2);
     }
 }

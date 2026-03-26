@@ -7,6 +7,8 @@ class Perso {
         this.contactsSol = 0;
         this.estMort = false;
         this.id = id;
+        this.sautMax = 1;
+        this.sautsRestants = this.sautMax;
 
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
@@ -40,13 +42,16 @@ class Perso {
         });
     }
 
-    deplacerSaut() {
-        if (this.estMort) return;
+    Sauter() {
+        if (this.estMort || this.sautsRestants <= 0) {
+            return;
+        }
 
         Body.setVelocity(this.corp, {
             x: this.corp.velocity.x,
             y: -this.vitesse * 2
         });
+        this.sautsRestants -= 1;
     }
 
     arreterDeplacementHorizontal() {
@@ -56,12 +61,21 @@ class Perso {
         });
     }
 
+    ReinitialiserSaut() {
+        this.sautsRestants = this.sautMax;
+    }
+
+    dansAir() {
+        this.auSol = false;
+    }
+
     mort() {
         if (this.estMort) return;
 
         this.estMort = true;
         this.auSol = false;
         this.contactsSol = 0;
+        this.sautsRestants = 0;
         console.log("Le joueur " + this.id + " est mort");
 
         Body.setVelocity(this.corp, { x: 0, y: 0 });
@@ -75,6 +89,7 @@ class Perso {
         this.estMort = false;
         this.auSol = false;
         this.contactsSol = 0;
+        this.ReinitialiserSaut();
 
         Body.setPosition(this.corp, {
             x: largeurFenetre / 2,
@@ -84,7 +99,7 @@ class Perso {
         Body.setAngle(this.corp, 0);
         Body.setAngularVelocity(this.corp, 0);
 
-        console.log("Le joueur " + this.id + " réapparaît");
+        console.log("Le joueur " + this.id + " reapparait");
     }
 
     supprimer() {

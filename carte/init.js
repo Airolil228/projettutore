@@ -25,6 +25,7 @@ let hauteurPerso = 60;
 //dimension standard d'un obstacle
 let hauteurObstacle = Math.floor(hauteurFenetre/hauteurNiveau);
 let largeurObstacle = hauteurObstacle;
+
 //Types de obstacle
 let SOL = 1;
 let BASE = 2;
