@@ -50,12 +50,13 @@ socket.on("id", (id) => {
     creerJoueurSiAbsent(id);
 });
 
+//se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
 Events.on(engine, "collisionStart", (event) => {
-    for (const pair of event.pairs) {
-        const bodyA = pair.bodyA;
-        const bodyB = pair.bodyB;
+    for (const pair of event.pairs) { // On récupère une collision individuel : pair = une collission qui vient de se terminer
+        const bodyA = pair.bodyA; // le corps du joueur OU le corps du sol 
+        const bodyB = pair.bodyB; // idem
 
-        for (const i in joueurs) {
+        for (const i in joueurs) { // on parcourt tous les joueurs pour vérifier s'il y a une collision entre le joueur et le sol 
             const joueur = joueurs[i];
             if (!joueur || joueur.estMort) {
                 continue;
@@ -129,7 +130,7 @@ Events.on(engine, "collisionEnd", (event) => {
                 }
             }
 
-            if (quitteLeSol) {
+            if (quitteLeSol) { // Le joueur quitte le sol
                 joueur.contactsSol = Math.max(0, joueur.contactsSol - 1);
                 joueur.auSol = joueur.contactsSol > 0;
 
@@ -177,6 +178,7 @@ socket.on("jeu_mouv", (message) => {
         joueur.auSol = false;
     }
 
+    // Mort recue d'un autre client
     if (data === "mort" && !joueur.estMort) {
         joueur.mort();
     }
@@ -186,6 +188,7 @@ socket.on("disconnect", () => {
     console.log("Jeu : deconnecte du serveur");
 });
 
+// Seuil en dessous duquel le joueur est considere tombe dans un trou
 function boucleJeu() {
     for (const i in joueurs) {
         const joueur = joueurs[i];
@@ -193,11 +196,13 @@ function boucleJeu() {
             continue;
         }
 
+        // Mort par chute dans un trou
         if (!joueur.estMort && joueur.corp.position.y > SEUIL_MORT_CHUTE) {
             joueur.mort();
             continue;
         }
 
+        // Deplacement bloque si mort
         if (joueur.estMort) {
             continue;
         }
