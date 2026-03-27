@@ -45,11 +45,6 @@ socket.on("connect", () => {
     socket.emit("jeu_connecte");
 });
 
-socket.on("id", (id) => {
-    console.log("Jeu : mon ID =", id);
-    creerJoueurSiAbsent(id);
-});
-
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
 Events.on(engine, "collisionStart", (event) => {
     for (const pair of event.pairs) { // On récupère une collision individuel : pair = une collission qui vient de se terminer
