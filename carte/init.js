@@ -16,10 +16,6 @@ const hauteurSol = hauteurFenetre-epaisseurBordure;
 let hauteurNiveau = 20;
 let longeurNiveau = 100;
 
-//dimension du perso
-let largeurPerso = 40;
-let hauteurPerso = 60;
-
 // Obstacle
 
 //dimension standard d'un obstacle
@@ -30,6 +26,10 @@ let largeurObstacle = hauteurObstacle;
 let SOL = 1;
 let BASE = 2;
 let POINTES = -1;
+
+// Perso
+let hauteurPerso = hauteurObstacle + hauteurObstacle/10;
+let largeurPerso = largeurObstacle;
 
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();
