@@ -1,7 +1,8 @@
 // Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 niveau.genererSol(10, 15);
-niveau.afficherCarte(0);
+niveau.chargerCarte();
+var positionCamera = 0;
 
 const joueurs = [];
 const gauche = [];
@@ -210,7 +211,9 @@ function boucleJeu() {
             joueur.arreterDeplacementHorizontal();
         }
     }
-
+    niveau.afficherCarte(positionCamera);
+    positionCamera += vitesseScrolling;
+    vitesseScrolling *= acceleration;
     requestAnimationFrame(boucleJeu);
 }
 

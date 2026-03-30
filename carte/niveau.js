@@ -69,11 +69,11 @@ class Niveau {
         }
     }
 
-    afficherCarte(x)
+    chargerCarte()
     {
-        var debut = Math.floor(x / largeurObstacle);
-        var fin = debut + Math.floor(largeurFenetre / largeurObstacle);
-        var decalage = x % largeurObstacle + epaisseurBordure / 2;
+        var debut = 0;
+        var fin = this.longueur;
+        var decalage = 0;
         var nb_obstacles = 0;
         this.vue = []; /*on reset la vue (à améliorer)*/
 
@@ -103,5 +103,21 @@ class Niveau {
                 nb_obstacles++;
             }
         }
+    }
+    
+    afficherCarte(x)
+    {
+        Events.on(engine, "beforeUpdate", () => {
+            if(x <= largeurObstacle*this.longueur - largeurFenetre)
+            {
+                render.bounds.min.x = x;
+                render.bounds.max.x = x + largeurFenetre;
+                Matter.Body.setPosition(murDroit, { x: x + largeurFenetre + epaisseurBordure/2, y: hauteurFenetre/2 });
+                Matter.Body.setPosition(murGauche, { x: x - epaisseurBordure/2, y: hauteurFenetre/2 });
+                Matter.Body.setPosition(sol, { x: x + largeurFenetre/2, y: hauteurFenetre + epaisseurBordure/2 });
+                Matter.Body.setPosition(plafond, { x: x + largeurFenetre/2, y: -epaisseurBordure/2});
+            }
+        });
+        
     }
 }
