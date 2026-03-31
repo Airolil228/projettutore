@@ -81,19 +81,16 @@ class Niveau {
             this.carte[i+1][y] = BASE; 
             y += 2;
         }
-        for(let i = 12 ; i >= 6 ; i-=2){
-            this.carte[i][24-i] = BASE;
-            this.carte[i+1][24-i] = BASE;
-        }
-        y = 1;
-        for(let i = 2 ; i <= 10 ; i+=2){
-            this.carte[i][y] = BASE;
-            this.carte[i+1][y] = BASE; 
-            y += 2;
-        }
         for(let i = 12 ; i < 20 ; i++){
             this.carte[i][12] = BASE;
         }
+        for(let i = 12 ; i < 19 ; i++){
+            this.carte[i][9] = BASE;
+        }
+
+        this.carte[26][10] = BASE;
+        this.carte[25][11] = BASE;
+        
         this.carte[20][12] = POINTES;
         this.carte[21][12] = POINTES;
         this.carte[22][12] = BASE;
@@ -133,6 +130,11 @@ class Niveau {
 
                 const obs = this.vue[nb_obstacles];
                 if (this.carte[i][j] === SOL) {
+                    obs.corp.label = "sol";
+                    obs.corp.isGround = true;
+                }
+
+                if (this.carte[i][j] === BASE) {
                     obs.corp.label = "sol";
                     obs.corp.isGround = true;
                 }

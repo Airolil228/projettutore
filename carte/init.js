@@ -13,6 +13,10 @@ const hauteurSol = hauteurFenetre-epaisseurBordure;
 
 /*___Niveau___*/
 
+let START = 0;
+let LOBBY = 1;
+let END = 2;
+
 let vitesseScrolling = 1;
 let acceleration = 1.0012;
 

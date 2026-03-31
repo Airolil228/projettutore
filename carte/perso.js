@@ -79,6 +79,7 @@ class Perso {
         console.log("Le joueur " + this.id + " est mort");
 
         Body.setVelocity(this.corp, { x: 0, y: 0 });
+        this.supprimer();
 
         setTimeout(() => {
             this.respawn();

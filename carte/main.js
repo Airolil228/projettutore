@@ -1,6 +1,8 @@
 // Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
-niveau.genererSol(10, 15);
+niveau.creerLobby();
+let jeu = LOBBY;
+//niveau.genererSol(10, 15);
 niveau.chargerCarte();
 var positionCamera = 0;
 
@@ -15,7 +17,7 @@ function estCollisionAvec(body, obstacle) {
 }
 
 function estObstacleSol(obstacle) {
-    return obstacle && obstacle.type === SOL;
+    return obstacle && (obstacle.type === SOL || obstacle.type === BASE);
 }
 
 function estObstacleMortel(obstacle) {
@@ -87,7 +89,6 @@ Events.on(engine, "collisionStart", (event) => {
 
                 if (estObstacleMortel(obs)) {
                     joueur.mort();
-                    socket.emit("mouvement", `mort;${i}`);
                 }
 
                 break;
@@ -212,8 +213,10 @@ function boucleJeu() {
         }
     }
     niveau.afficherCarte(positionCamera);
-    positionCamera += vitesseScrolling;
-    vitesseScrolling *= acceleration;
+    if(jeu == START){
+        positionCamera += vitesseScrolling;
+        vitesseScrolling *= acceleration;
+    }
     requestAnimationFrame(boucleJeu);
 }
 
