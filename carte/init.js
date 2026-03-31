@@ -13,22 +13,26 @@ const hauteurSol = hauteurFenetre-epaisseurBordure;
 
 /*___Niveau___*/
 
+let vitesseScrolling = 1;
+let acceleration = 1.0012;
+
 let hauteurNiveau = 20;
 let longeurNiveau = 100;
-
-//dimension du perso
-let largeurPerso = 40;
-let hauteurPerso = 60;
 
 // Obstacle
 
 //dimension standard d'un obstacle
 let hauteurObstacle = Math.floor(hauteurFenetre/hauteurNiveau);
 let largeurObstacle = hauteurObstacle;
+
 //Types de obstacle
 let SOL = 1;
 let BASE = 2;
 let POINTES = -1;
+
+// Perso
+let hauteurPerso = hauteurObstacle + hauteurObstacle/10;
+let largeurPerso = largeurObstacle;
 
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();
@@ -38,9 +42,12 @@ render = Render.create({
     options: {
         width: largeurFenetre,
         height: hauteurFenetre,
+        hasBounds: true,
         wireframes: false
     }
 });
+render.bounds.min = {x:0, y:0};
+render.bounds.max = {x:largeurFenetre, y:hauteurFenetre};
 runner = Runner.create();
 
 /*___ Bordures de la carte ___*/

@@ -2,8 +2,8 @@
 .commande
 {
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-columns: 0.5fr 3fr 1fr 2fr 0.5fr;
+    grid-template-rows: 1fr 2fr 3fr;
     width: 100vw;
     height: 100vh;
 }
@@ -131,4 +131,35 @@ button img:active
 #b_saut img
 {
     border-radius: 50%;
+}
+
+/*__NavBar__*/
+.nav 
+{
+    top: 0;
+    left: 0;
+    height: 64px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/*plein ecran*/
+#plein_ecran
+{
+    width: clamp(70px, 8vw, 96px);
+    height: clamp(70px, 8vw, 96px);
+    border-top : 0;
+    margin-top: 0;
+    margin-right: 0;
+    border-radius: 0 0 0 clamp(70px, 4vw, 90px);
+}
+
+#plein_ecran img
+{
+    margin: auto;
+    padding-left: clamp(10px, 1vw, 12px);
+    padding-bottom: clamp(10px, 1vw, 12px);
+    height: 60%;
+    width: 60%;
+    border-radius: 0 0 0 clamp(70px, 4vw, 90px);
 }

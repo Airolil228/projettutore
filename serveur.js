@@ -19,6 +19,7 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", "application/javascript");
     res.end(fs.readFileSync("./client.js"));
   }
+
   else if (req.url.startsWith("/images/") ||
            req.url.startsWith("/manette/") ||
            req.url.startsWith("/node_modules/")) {
