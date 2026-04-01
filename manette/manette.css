@@ -1,11 +1,16 @@
+body 
+{
+    display: grid;
+     grid-template-rows: 20vh 80vh;
+}
+
 /*___partie commande de la manette___*/
 .commande
 {
+    height : 100%;
     display: grid;
     grid-template-columns: 0.5fr 3fr 1fr 2fr 0.5fr;
     grid-template-rows: 1fr 2fr 3fr;
-    width: 100vw;
-    height: 100vh;
 }
 
 /*___parametres globaux des boutons___*/
@@ -20,12 +25,9 @@ img {
     pointer-events: none;
 }
 
-button {
-    touch-action: manipulation;
-}
-
 button
 {
+    touch-action: manipulation;
     display: flex;
     justify-content: center;
     align-content: center;
@@ -136,16 +138,70 @@ button img:active
 /*__NavBar__*/
 .nav 
 {
+    background-color: red;
     top: 0;
     left: 0;
-    height: 64px;
-    display: flex;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: 15vw 50vw 15vw;
+    grid-column-gap: 10vw;  
+    align-items: start;
+}
+/*aide*/
+#aide 
+{
+    width: auto;
+    height: auto;
+    border-top: 0;
+    border-left: 0;
+    border-radius: 0 0 50% 0;
+    margin-top: 0;
 }
 
+#aide img
+{
+    border-radius: 0 0 50% 0;
+    margin-bottom: 5%;
+    padding : 1%;
+}
+
+/*avatar central*/
+#avatar
+{
+    justify-self: center;
+    align-self: start;
+
+    width: auto;
+    height: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--primaire);
+    border: 6px solid var(--accent_jaune);
+    border-top: 0;
+    border-radius: 0 0 26px 26px;
+}
+
+#avatar img
+{
+    display: block;
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    background-color: var(--ombre);
+}
+
+
+/*Bloc de droite de nav*/
+#bloc_droite
+{
+    display: flex;
+}
 /*plein ecran*/
 #plein_ecran
 {
+    grid-column: 3;
     width: clamp(70px, 8vw, 96px);
     height: clamp(70px, 8vw, 96px);
     border-top : 0;
@@ -162,4 +218,21 @@ button img:active
     height: 60%;
     width: 60%;
     border-radius: 0 0 0 clamp(70px, 4vw, 90px);
+}
+
+/*parametre*/
+#parametre
+{
+    grid-column: 3;
+    border-top: 0;
+    border-left: 0;
+    border-radius: 0 0 0 50%;
+    margin-top: 0;
+}
+
+#parametre img 
+{
+    border-radius: 0 0 0 50%;
+    margin-bottom: 5%;
+    padding : 1%;
 }
