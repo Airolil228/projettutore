@@ -18,10 +18,13 @@
 			<button id="plein_ecran" type="button">
 				<img src="/images/icones/expand-solid-full.svg" alt="fullscreen" draggable="false">
 			</button>
+			<p class="texte-aide" style="display: none">Plein écran</p>
 			<button id="parametre" type="button">
 				<img src="/images/icones/gear-solid-full.svg" alt="parametre" draggable="false">
 			</button>
+			<p class="texte-aide" style="display: none">Paramétrage des touches</p>
 		</div>
+		<p class="texte-aide" style="display: none">Se déplacer</p>
 		<div class="commande">
 			<div class="b_deplacement">
 				<button id="b_gauche" type="button" 
@@ -38,7 +41,6 @@
 					<img src="/images/icones/angle-right-solid-full.svg" alt="droite" draggable="false">
 				</button>
 			</div>
-
 			<div class="b_deplacement">
 				<button id="b_saut" type="button" 
 				onpointerdown="envoyer('s_down')"
@@ -47,6 +49,7 @@
 					<img src="/images/icones/arrow-up-solid-full.svg" alt="saut" draggable="false">
 				</button>
 			</div>
+			<p class="texte-aide" style="display: none">Sauter</p>
 		</div>
 		<script src="/node_modules/socket.io/client-dist/socket.io.js"></script>
 		<script src="/manette/manette.js"></script>
