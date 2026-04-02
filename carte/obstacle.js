@@ -44,12 +44,9 @@ class Obstacle {
                 {
                     friction: 0,
                     frictionStatic: 0,
-                },
-                true,
-                {
                     collisionFilter: {
-                    category: 0x0001,
-                    mask: 0x0001 | 0x0002
+                        category: 0x0001,
+                        mask: 0x0001 | 0x0002
                     }
                 }
             );

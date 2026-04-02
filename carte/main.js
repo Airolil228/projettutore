@@ -10,7 +10,7 @@ const socket = io("http://localhost:3001");
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
 
 function estCollisionAvec(body, obstacle) {
-    return obstacle && body === obstacle.corp;
+    return obstacle && (body === obstacle.corp || body.parent === obstacle.corp);
 }
 
 function estObstacleSol(obstacle) {
