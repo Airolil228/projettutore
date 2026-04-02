@@ -1,9 +1,6 @@
 // Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
-niveau.creerLobby();
 let jeu = LOBBY;
-//niveau.genererSol(10, 15);
-niveau.chargerCarte();
 var positionCamera = 0;
 
 const joueurs = [];
@@ -47,6 +44,10 @@ socket.on("connect", () => {
     console.log("Jeu : connecte au serveur !");
     socket.emit("jeu_connecte");
 });
+
+function demaragedujeu(){
+    jeu = START;
+}
 
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
 Events.on(engine, "collisionStart", (event) => {
@@ -213,9 +214,28 @@ function boucleJeu() {
         }
     }
     niveau.afficherCarte(positionCamera);
+    if(jeu == LOBBY){
+        positionCamera = 0;
+        niveau.creerLobby();
+        niveau.chargerCarte();
+        jeu = LOBBY_ENCOUR;
+    }
     if(jeu == START){
+        positionCamera = 0;
+        jeu = ENCOUR;
+        niveau.genererSol(10, 15);
+        niveau.chargerCarte();
+    }
+    if(jeu == ENCOUR){
         positionCamera += vitesseScrolling;
-        vitesseScrolling *= acceleration;
+
+        const maxCameraX = Math.max(0, largeurObstacle * niveau.longueur - largeurFenetre);
+        if (positionCamera >= maxCameraX) {
+            positionCamera = maxCameraX;
+            jeu = LOBBY;
+        } else {
+            vitesseScrolling *= acceleration;
+        }
     }
     requestAnimationFrame(boucleJeu);
 }

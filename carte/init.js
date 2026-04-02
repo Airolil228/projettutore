@@ -16,6 +16,8 @@ const hauteurSol = hauteurFenetre-epaisseurBordure;
 let START = 0;
 let LOBBY = 1;
 let END = 2;
+let ENCOUR = 3;
+let LOBBY_ENCOUR = 4;
 
 let vitesseScrolling = 1;
 let acceleration = 1.0012;
@@ -41,7 +43,7 @@ let largeurPerso = largeurObstacle;
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();
 render = Render.create({
-    element: document.body, //là où on met la zone de jeu dans le html
+    element: document.getElementById("game"), //là où on met la zone de jeu dans le html
     engine: engine,
     options: {
         width: largeurFenetre,

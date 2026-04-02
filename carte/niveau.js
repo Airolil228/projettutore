@@ -23,10 +23,23 @@ class Niveau {
         }
     }
 
+    reinitialiserCarte()
+    {
+        for (var i = 0; i < this.longueur; i++)
+        {
+            for (var j = 0; j < this.hauteur; j++)
+            {
+                this.carte[i][j] = 0;
+            }
+        }
+    }
+
     /*pourcentageHauteur : pourcentage maximal que peut prendre le sol (limite entre 5 et 50)
       pourcentageTrou : pourcentage max que peut avoir l'apparition des trous */
     genererSol(pourcentageHauteur, pourcentageTrou)
     {
+        this.reinitialiserCarte();
+
         /*calcule hauteur et les changements*/
         var pMinH = 5; var pMaxH = 50;
         pourcentageHauteur = ((pourcentageHauteur - pMinH) % (pMaxH - pMinH + 1)) + pMinH;
@@ -71,6 +84,7 @@ class Niveau {
 
     creerLobby(){
         //carte de 20 de haut et de 100 de largeur
+        this.reinitialiserCarte();
         for(let i = 12 ; i >= 6 ; i-=2){
             this.carte[i][24-i] = BASE;
             this.carte[i+1][24-i] = BASE;
@@ -109,6 +123,15 @@ class Niveau {
         var fin = this.longueur;
         var decalage = 0;
         var nb_obstacles = 0;
+
+        if (this.vue && this.vue.length) {
+            for (const obs of this.vue) {
+                if (obs && obs.corp) {
+                    Composite.remove(engine.world, obs.corp);
+                }
+            }
+        }
+
         this.vue = []; /*on reset la vue (à améliorer)*/
 
         for (var i = debut; i < fin; i++) /*on parcours en longueur*/
