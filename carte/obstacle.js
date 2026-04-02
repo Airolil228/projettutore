@@ -29,25 +29,22 @@ class Obstacle {
         if(type == POINTES)
         {
             this.corp = Bodies.fromVertices(
-                x, y, 
+                x, y,
                 [
-                    {x: x, y: y+hauteur},
-                    {x: x + largeur/6, y: y},
-                    {x: x + largeur/3, y: y+hauteur-5},
-                    {x: x+ largeur/2, y: y},
-                    {x: x+largeur*2/3, y: y+hauteur-5},
-                    {x: x+largeur*5/6, y: y},
-                    {x: x+largeur, y: y+hauteur}
+                    {x: -largeur/2, y:  hauteur/2},
+                    {x: -largeur/3, y: -hauteur/2},
+                    {x: -largeur/6, y:  hauteur/4},
+                    {x:  0,         y: -hauteur/2},
+                    {x:  largeur/6, y:  hauteur/4},
+                    {x:  largeur/3, y: -hauteur/2},
+                    {x:  largeur/2, y:  hauteur/2}
                 ],
                 {
                     friction: 0,
                     frictionStatic: 0,
-                },
-                true,
-                {
                     collisionFilter: {
-                    category: 0x0001,
-                    mask: 0x0001 | 0x0002
+                        category: 0x0001,
+                        mask: 0x0001 | 0x0002
                     }
                 }
             );
