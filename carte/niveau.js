@@ -114,6 +114,7 @@ class Niveau {
         for(let i = 0 ; i < 39 ; i++){
             this.carte[i][19] = SOL;
         }
+    }
         
     ajouterPointes(pourcentage)
     {

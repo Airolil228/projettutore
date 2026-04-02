@@ -224,6 +224,7 @@ function boucleJeu() {
         positionCamera = 0;
         jeu = ENCOUR;
         niveau.genererSol(10, 15);
+        niveau.ajouterPointes(20);
         niveau.chargerCarte();
     }
     if(jeu == ENCOUR){
