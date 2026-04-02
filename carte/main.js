@@ -1,6 +1,7 @@
 // Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 niveau.genererSol(10, 15);
+niveau.ajouterPointes(20);
 niveau.chargerCarte();
 var positionCamera = 0;
 
@@ -11,7 +12,7 @@ const socket = io("http://localhost:3001");
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
 
 function estCollisionAvec(body, obstacle) {
-    return obstacle && body === obstacle.corp;
+    return obstacle && (body === obstacle.corp || body.parent === obstacle.corp);
 }
 
 function estObstacleSol(obstacle) {

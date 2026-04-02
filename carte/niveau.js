@@ -69,6 +69,24 @@ class Niveau {
         }
     }
 
+    ajouterPointes(pourcentage)
+    {
+        pourcentage = pourcentage / 100;
+        for (var i = 0; i < this.longueur; i++)
+        {
+            for (var j = 1; j < this.hauteur; j++)
+            {
+                if (this.carte[i][j] === SOL && this.carte[i][j-1] === 0)
+                {
+                    if (Math.random() < pourcentage)
+                    {
+                        this.carte[i][j-1] = POINTES;
+                    }
+                }
+            }
+        }
+    }
+
     chargerCarte()
     {
         var debut = 0;
