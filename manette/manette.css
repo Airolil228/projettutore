@@ -54,10 +54,6 @@ button img:active
 }
 
 /*bouton pour se deplacer*/
-.b_deplacement
-{
-    grid-row: 2;
-}
 
 /*partie à gauche de l'écran (boutons gauche/droite)*/
 .b_deplacement:nth-child(1)
