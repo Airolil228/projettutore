@@ -1,4 +1,17 @@
 class Perso {
+
+    genererApparence(){
+        
+        mergeImages(
+            [
+                {src: "../images/sprites/personnage/humain.png"}, 
+                {src: "../images/sprites/accessoires/toque.png"}
+            ], 
+            {crossOrigin : 'anonymous'}
+        ).then(b64 => document.querySelector('img').src = b64);
+        
+    }
+
     constructor(x, y, largeur, hauteur, id) {
         this.largeur = largeur;
         this.hauteur = hauteur;
@@ -10,6 +23,7 @@ class Perso {
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
 
+        this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
@@ -18,11 +32,17 @@ class Perso {
             collisionFilter: {
                 category: 0x0002,
                 mask: 0x0001
+            },
+            render: {
+                sprite: {
+                    texture: "../images/sprites/personnage/humain.png"
+                }
             }
         });
 
         Composite.add(engine.world, this.corp);
     }
+
 
     deplacerAGauche() {
         if (this.estMort) return;

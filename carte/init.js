@@ -20,7 +20,7 @@ let ENCOUR = 3;
 let LOBBY_ENCOUR = 4;
 
 let vitesseScrolling = 1;
-let acceleration = 1.0012;
+let acceleration = 1.0002;
 
 let hauteurNiveau = 20;
 let longeurNiveau = 100;
