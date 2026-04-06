@@ -8,8 +8,10 @@ class Perso {
                 {src: "../images/sprites/accessoires/toque.png"}
             ], 
             {crossOrigin : 'anonymous'}
-        ).then(b64 => document.querySelector('img').src = b64);
-        
+        ).then(b64 => {
+            this.sprite = b64;
+            this.corp.render.sprite.texture = this.sprite;
+        });
     }
 
     constructor(x, y, largeur, hauteur, id) {
@@ -32,11 +34,6 @@ class Perso {
             collisionFilter: {
                 category: 0x0002,
                 mask: 0x0001
-            },
-            render: {
-                sprite: {
-                    texture: "../images/sprites/personnage/humain.png"
-                }
             }
         });
 
