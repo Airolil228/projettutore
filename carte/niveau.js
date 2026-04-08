@@ -111,7 +111,7 @@ class Niveau {
 
         this.carte[35][18] = POINTES;
         this.carte[34][18] = POINTES;
-        for(let i = 0 ; i < 39 ; i++){
+        for(let i = 4 ; i < 39 ; i++){
             this.carte[i][19] = SOL;
         }
     }
