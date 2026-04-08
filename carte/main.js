@@ -2,7 +2,21 @@
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
 var positionCamera = 0;
+/*___ Bordures de la carte ___*/
+// Plafond - centré en x, collé en haut
+const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2, 
+                            largeurFenetre, epaisseurBordure, {isStatic: true});
+//Mur gauche - centré en y, collé à gauche
+const murGauche = new Obstacle(-epaisseurBordure/2, hauteurFenetre/2,
+                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
+murGauche.type = POINTES;
+//Mur droit - centré en y, collé à gauche
+const murDroit = new Obstacle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
+                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
 
+const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, 
+                            largeurFenetre, epaisseurBordure, {isStatic: true});
+sol.type = POINTES;
 const joueurs = [];
 const gauche = [];
 const droite = [];
@@ -70,10 +84,15 @@ Events.on(engine, "collisionStart", (event) => {
 
             const autreBody = toucheA ? bodyB : bodyA;
 
-            if (autreBody === sol) {
+            if (estCollisionAvec(autreBody, sol)) {
                 joueur.contactsSol += 1;
                 joueur.auSol = true;
                 joueur.ReinitialiserSaut();
+                continue;
+            }
+
+            if (estCollisionAvec(autreBody, murGauche) && estObstacleMortel(murGauche) && !joueur.invulnerable) {
+                joueur.mort();
                 continue;
             }
 
@@ -88,7 +107,7 @@ Events.on(engine, "collisionStart", (event) => {
                     joueur.ReinitialiserSaut();
                 }
 
-                if (estObstacleMortel(obs)) {
+                if (estObstacleMortel(obs) && !joueur.invulnerable) {
                     joueur.mort();
                 }
 
@@ -117,7 +136,7 @@ Events.on(engine, "collisionEnd", (event) => {
             }
 
             const autreBody = toucheA ? bodyB : bodyA;
-            let quitteLeSol = autreBody === sol;
+            let quitteLeSol = estCollisionAvec(autreBody, sol);
 
             if (!quitteLeSol) {
                 for (const obs of niveau.vue) {
