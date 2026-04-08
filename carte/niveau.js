@@ -105,12 +105,12 @@ class Niveau {
         this.carte[26][10] = BASE;
         this.carte[25][11] = BASE;
         
-        this.carte[20][12] = POINTES;
-        this.carte[21][12] = POINTES;
+        this.carte[20][12] = BASE;
+        this.carte[21][12] = BASE;
         this.carte[22][12] = BASE;
 
-        this.carte[37][18] = POINTES;
-        this.carte[36][18] = POINTES;
+        this.carte[35][18] = POINTES;
+        this.carte[34][18] = POINTES;
         for(let i = 0 ; i < 39 ; i++){
             this.carte[i][19] = SOL;
         }
@@ -186,17 +186,33 @@ class Niveau {
     
     afficherCarte(x)
     {
-        Events.on(engine, "beforeUpdate", () => {
-            if(x <= largeurObstacle*this.longueur - largeurFenetre)
-            {
-                render.bounds.min.x = x;
-                render.bounds.max.x = x + largeurFenetre;
-                Matter.Body.setPosition(murDroit, { x: x + largeurFenetre + epaisseurBordure/2, y: hauteurFenetre/2 });
-                Matter.Body.setPosition(murGauche, { x: x - epaisseurBordure/2, y: hauteurFenetre/2 });
-                Matter.Body.setPosition(sol, { x: x + largeurFenetre/2, y: hauteurFenetre + epaisseurBordure/2 });
-                Matter.Body.setPosition(plafond, { x: x + largeurFenetre/2, y: -epaisseurBordure/2});
-            }
-        });
-        
+        if (!render) {
+            return;
+        }
+
+        if (!render.bounds) {
+            render.bounds = {
+                min: { x: 0, y: 0 },
+                max: { x: largeurFenetre, y: hauteurFenetre }
+            };
+        }
+
+        if (!render.bounds.min) {
+            render.bounds.min = { x: 0, y: 0 };
+        }
+
+        if (!render.bounds.max) {
+            render.bounds.max = { x: largeurFenetre, y: hauteurFenetre };
+        }
+
+        if (x <= largeurObstacle * this.longueur - largeurFenetre)
+        {
+            render.bounds.min.x = x;
+            render.bounds.max.x = x + largeurFenetre;
+            Matter.Body.setPosition(murDroit.corp, { x: x + largeurFenetre + epaisseurBordure/2, y: hauteurFenetre/2 });
+            Matter.Body.setPosition(murGauche.corp, { x: x - epaisseurBordure/2, y: hauteurFenetre/2 });
+            Matter.Body.setPosition(sol.corp, { x: x + largeurFenetre/2, y: hauteurFenetre + epaisseurBordure/2 });
+            Matter.Body.setPosition(plafond.corp, { x: x + largeurFenetre/2, y: -epaisseurBordure/2});
+        }
     }
 }

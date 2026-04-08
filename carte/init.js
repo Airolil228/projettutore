@@ -56,21 +56,6 @@ render.bounds.min = {x:0, y:0};
 render.bounds.max = {x:largeurFenetre, y:hauteurFenetre};
 runner = Runner.create();
 
-/*___ Bordures de la carte ___*/
-// Sol - centré en x, collé en bas de l'écran
-const sol = Bodies.rectangle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, 
-                            largeurFenetre, epaisseurBordure, {isStatic: true});
-// Plafond - centré en x, collé en haut
-const plafond = Bodies.rectangle(largeurFenetre/2, -epaisseurBordure/2, 
-                            largeurFenetre, epaisseurBordure, {isStatic: true});
-//Mur gauche - centré en y, collé à gauche
-const murGauche = Bodies.rectangle(-epaisseurBordure/2, hauteurFenetre/2,
-                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
-//Mur droit - centré en y, collé à gauche
-const murDroit = Bodies.rectangle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
-                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
-
-Composite.add(engine.world, [sol, plafond, murGauche, murDroit]);
 
 Render.run(render);
 Runner.run(runner, engine);

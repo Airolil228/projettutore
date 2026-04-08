@@ -51,6 +51,7 @@ class Perso {
         this.auSol = true;
         this.contactsSol = 0;
         this.estMort = false;
+        this.invulnerable = false;
         this.id = id;
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
@@ -78,8 +79,6 @@ class Perso {
             x: -this.vitesse,
             y: this.corp.velocity.y
         });
-
-        Body.scale(this.body, 1, 1);
     }
 
     deplacerADroite() {
@@ -89,8 +88,6 @@ class Perso {
             x: this.vitesse,
             y: this.corp.velocity.y
         });
-
-        Body.scale(this.body, -1, 1);
     }
 
     Sauter() {
@@ -139,17 +136,33 @@ class Perso {
 
     respawn() {
         this.estMort = false;
+        this.invulnerable = true;
         this.auSol = false;
         this.contactsSol = 0;
         this.ReinitialiserSaut();
 
-        Body.setPosition(this.corp, {
+        if (!engine.world.bodies.includes(this.corp)) {
+            Composite.add(engine.world, this.corp);
+        }
+
+        const respawnPosition = {
             x: largeurFenetre / 2,
             y: hauteurFenetre / 4
-        });
-        Body.setVelocity(this.corp, { x: 0, y: 0 });
+        };
+
+        Body.setPosition(this.corp, respawnPosition);
+        this.corp.positionPrev.x = this.corp.position.x;
+        this.corp.positionPrev.y = this.corp.position.y;
+        this.corp.velocity.x = 0;
+        this.corp.velocity.y = 0;
+        this.corp.speed = 0;
+
         Body.setAngle(this.corp, 0);
         Body.setAngularVelocity(this.corp, 0);
+
+        setTimeout(() => {
+            this.invulnerable = false;
+        }, 1000);
 
         console.log("Le joueur " + this.id + " reapparait");
     }
