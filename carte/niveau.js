@@ -23,10 +23,27 @@ class Niveau {
         }
     }
 
+    reinitialiserCarte()
+    {
+        for (var i = 0; i < this.longueur; i++)
+        {
+            for (var j = 0; j < this.hauteur; j++)
+            {
+                this.carte[i][j] = 0;
+            }
+        }
+    }
+
     /*pourcentageHauteur : pourcentage maximal que peut prendre le sol (limite entre 5 et 50)
       pourcentageTrou : pourcentage max que peut avoir l'apparition des trous */
     genererSol(pourcentageHauteur, pourcentageTrou)
     {
+        this.reinitialiserCarte();
+
+        // Safe zone couvre au moins la position de spawn (largeurFenetre/2) + marge
+        const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
+        const HAUTEUR_SAFE = 3;    // hauteur du sol dans les zones sécurisées (en cases)
+
         /*calcule hauteur et les changements*/
         var pMinH = 5; var pMaxH = 50;
         pourcentageHauteur = ((pourcentageHauteur - pMinH) % (pMaxH - pMinH + 1)) + pMinH;
@@ -34,7 +51,7 @@ class Niveau {
         var hMin = Math.floor(hMax/2);
 
         var hMin = Math.floor(hMax / 2);
-        var h = Math.floor(Math.random() * hMax + 1); 
+        var h = Math.floor(Math.random() * hMax + 1);
         var lPlateau = 3; // pour éviter de faire des piques et faire un gradient plus harmonieux
 
         var decalageMax = 3; //hauteur max du décalage
@@ -59,7 +76,7 @@ class Niveau {
 
             for (var j = i; j < (i + lPlateau) % this.longueur; j++)
             {
-                this.carte[j].fill(SOL, (this.hauteur - (h - decalage)), this.hauteur); //on replit du max jusque en bas 
+                this.carte[j].fill(SOL, (this.hauteur - (h - decalage)), this.hauteur); //on replit du max jusque en bas
             }
 
             decalage = Math.floor(Math.random() * decalageMax * 2 - decalageMax);
@@ -67,12 +84,59 @@ class Niveau {
             if (h < hMin) { h = hMin; }
             if (h > hMax) { h = hMax; }
         }
+
+        // Forcer une safe zone (sol plat, sans trou) au début et à la fin
+        for (var i = 0; i < TAILLE_SAFE_ZONE; i++)
+        {
+            this.carte[i].fill(0);
+            this.carte[i].fill(SOL, this.hauteur - HAUTEUR_SAFE, this.hauteur);
+        }
+        for (var i = this.longueur - TAILLE_SAFE_ZONE; i < this.longueur; i++)
+        {
+            this.carte[i].fill(0);
+            this.carte[i].fill(SOL, this.hauteur - HAUTEUR_SAFE, this.hauteur);
+        }
     }
 
+    creerLobby(){
+        //carte de 20 de haut et de 100 de largeur
+        this.reinitialiserCarte();
+        for(let i = 12 ; i >= 6 ; i-=2){
+            this.carte[i][24-i] = BASE;
+            this.carte[i+1][24-i] = BASE;
+        }
+        let y = 12;
+        for(let i = 23 ; i < 35 ; i+=2){
+            this.carte[i][y] = BASE;
+            this.carte[i+1][y] = BASE; 
+            y += 2;
+        }
+        for(let i = 12 ; i < 20 ; i++){
+            this.carte[i][12] = BASE;
+        }
+        for(let i = 12 ; i < 19 ; i++){
+            this.carte[i][9] = BASE;
+        }
+
+        this.carte[26][10] = BASE;
+        this.carte[25][11] = BASE;
+        
+        this.carte[20][12] = BASE;
+        this.carte[21][12] = BASE;
+        this.carte[22][12] = BASE;
+
+        this.carte[35][18] = POINTES;
+        this.carte[34][18] = POINTES;
+        for(let i = 0 ; i < 39 ; i++){
+            this.carte[i][19] = SOL;
+        }
+    }
+        
     ajouterPointes(pourcentage)
     {
+        const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
         pourcentage = pourcentage / 100;
-        for (var i = 0; i < this.longueur; i++)
+        for (var i = TAILLE_SAFE_ZONE; i < this.longueur - TAILLE_SAFE_ZONE; i++)
         {
             for (var j = 1; j < this.hauteur; j++)
             {
@@ -93,6 +157,15 @@ class Niveau {
         var fin = this.longueur;
         var decalage = 0;
         var nb_obstacles = 0;
+
+        if (this.vue && this.vue.length) {
+            for (const obs of this.vue) {
+                if (obs && obs.corp) {
+                    Composite.remove(engine.world, obs.corp);
+                }
+            }
+        }
+
         this.vue = []; /*on reset la vue (à améliorer)*/
 
         for (var i = debut; i < fin; i++) /*on parcours en longueur*/
@@ -118,6 +191,11 @@ class Niveau {
                     obs.corp.isGround = true;
                 }
 
+                if (this.carte[i][j] === BASE) {
+                    obs.corp.label = "sol";
+                    obs.corp.isGround = true;
+                }
+
                 nb_obstacles++;
             }
         }
@@ -125,17 +203,33 @@ class Niveau {
     
     afficherCarte(x)
     {
-        Events.on(engine, "beforeUpdate", () => {
-            if(x <= largeurObstacle*this.longueur - largeurFenetre)
-            {
-                render.bounds.min.x = x;
-                render.bounds.max.x = x + largeurFenetre;
-                Matter.Body.setPosition(murDroit, { x: x + largeurFenetre + epaisseurBordure/2, y: hauteurFenetre/2 });
-                Matter.Body.setPosition(murGauche, { x: x - epaisseurBordure/2, y: hauteurFenetre/2 });
-                Matter.Body.setPosition(sol, { x: x + largeurFenetre/2, y: hauteurFenetre + epaisseurBordure/2 });
-                Matter.Body.setPosition(plafond, { x: x + largeurFenetre/2, y: -epaisseurBordure/2});
-            }
-        });
-        
+        if (!render) {
+            return;
+        }
+
+        if (!render.bounds) {
+            render.bounds = {
+                min: { x: 0, y: 0 },
+                max: { x: largeurFenetre, y: hauteurFenetre }
+            };
+        }
+
+        if (!render.bounds.min) {
+            render.bounds.min = { x: 0, y: 0 };
+        }
+
+        if (!render.bounds.max) {
+            render.bounds.max = { x: largeurFenetre, y: hauteurFenetre };
+        }
+
+        if (x <= largeurObstacle * this.longueur - largeurFenetre)
+        {
+            render.bounds.min.x = x;
+            render.bounds.max.x = x + largeurFenetre;
+            Matter.Body.setPosition(murDroit.corp, { x: x + largeurFenetre + epaisseurBordure/2, y: hauteurFenetre/2 });
+            Matter.Body.setPosition(murGauche.corp, { x: x - epaisseurBordure/2, y: hauteurFenetre/2 });
+            Matter.Body.setPosition(sol.corp, { x: x + largeurFenetre/2, y: hauteurFenetre + epaisseurBordure/2 });
+            Matter.Body.setPosition(plafond.corp, { x: x + largeurFenetre/2, y: -epaisseurBordure/2});
+        }
     }
 }

@@ -1,10 +1,24 @@
 // Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
-niveau.genererSol(10, 15);
-niveau.ajouterPointes(20);
-niveau.chargerCarte();
+let jeu = LOBBY;
 var positionCamera = 0;
+let tempsDebutJeu = 0;
+const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
+/*___ Bordures de la carte ___*/
+// Plafond - centré en x, collé en haut
+const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2, 
+                            largeurFenetre, epaisseurBordure, {isStatic: true});
+//Mur gauche - centré en y, collé à gauche
+const murGauche = new Obstacle(-epaisseurBordure/2, hauteurFenetre/2,
+                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
+murGauche.type = POINTES;
+//Mur droit - centré en y, collé à gauche
+const murDroit = new Obstacle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
+                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
 
+const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, 
+                            largeurFenetre, epaisseurBordure, {isStatic: true});
+sol.type = POINTES;
 const joueurs = [];
 const gauche = [];
 const droite = [];
@@ -16,7 +30,7 @@ function estCollisionAvec(body, obstacle) {
 }
 
 function estObstacleSol(obstacle) {
-    return obstacle && obstacle.type === SOL;
+    return obstacle && (obstacle.type === SOL || obstacle.type === BASE);
 }
 
 function estObstacleMortel(obstacle) {
@@ -47,6 +61,10 @@ socket.on("connect", () => {
     socket.emit("jeu_connecte");
 });
 
+function demaragedujeu(){
+    jeu = START;
+}
+
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
 Events.on(engine, "collisionStart", (event) => {
     for (const pair of event.pairs) { // On récupère une collision individuel : pair = une collission qui vient de se terminer
@@ -68,10 +86,15 @@ Events.on(engine, "collisionStart", (event) => {
 
             const autreBody = toucheA ? bodyB : bodyA;
 
-            if (autreBody === sol) {
+            if (estCollisionAvec(autreBody, sol)) {
                 joueur.contactsSol += 1;
                 joueur.auSol = true;
                 joueur.ReinitialiserSaut();
+                continue;
+            }
+
+            if (estCollisionAvec(autreBody, murGauche) && estObstacleMortel(murGauche) && !joueur.invulnerable) {
+                joueur.mort();
                 continue;
             }
 
@@ -86,9 +109,8 @@ Events.on(engine, "collisionStart", (event) => {
                     joueur.ReinitialiserSaut();
                 }
 
-                if (estObstacleMortel(obs)) {
+                if (estObstacleMortel(obs) && !joueur.invulnerable) {
                     joueur.mort();
-                    socket.emit("mouvement", `mort;${i}`);
                 }
 
                 break;
@@ -116,7 +138,7 @@ Events.on(engine, "collisionEnd", (event) => {
             }
 
             const autreBody = toucheA ? bodyB : bodyA;
-            let quitteLeSol = autreBody === sol;
+            let quitteLeSol = estCollisionAvec(autreBody, sol);
 
             if (!quitteLeSol) {
                 for (const obs of niveau.vue) {
@@ -213,8 +235,37 @@ function boucleJeu() {
         }
     }
     niveau.afficherCarte(positionCamera);
-    positionCamera += vitesseScrolling;
-    vitesseScrolling *= acceleration;
+    if(jeu == LOBBY){
+        positionCamera = 0;
+        niveau.creerLobby();
+        niveau.chargerCarte();
+        jeu = LOBBY_ENCOUR;
+    }
+    if(jeu == START){
+        positionCamera = 0;
+        vitesseScrolling = 1;
+        tempsDebutJeu = Date.now();
+        jeu = ENCOUR;
+
+        niveau.genererSol(10, 15);
+        niveau.ajouterPointes(20);
+        niveau.ajouterPlateformes(5);
+        niveau.chargerCarte();
+    }
+    if(jeu == ENCOUR){
+        const maxCameraX = Math.max(0, largeurObstacle * niveau.longueur - largeurFenetre);
+
+        if (Date.now() - tempsDebutJeu >= COOLDOWN_SCROLLING) {
+            positionCamera += vitesseScrolling;
+
+            if (positionCamera >= maxCameraX) {
+                positionCamera = maxCameraX;
+                jeu = LOBBY;
+            } else {
+                vitesseScrolling *= acceleration;
+            }
+        }
+    }
     requestAnimationFrame(boucleJeu);
 }
 

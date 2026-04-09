@@ -12,9 +12,14 @@ const epaisseurBordure = 50;
 const hauteurSol = hauteurFenetre-epaisseurBordure;
 
 /*___Niveau___*/
+let START = 0;
+let LOBBY = 1;
+let END   = 2;
+let ENCOUR      = 3;
+let LOBBY_ENCOUR = 4;
 
 let vitesseScrolling = 1;
-let acceleration = 1.0012;
+let acceleration = 1.0002;
 
 let hauteurNiveau = 20;
 let longeurNiveau = 100;
@@ -37,7 +42,7 @@ let largeurPerso = largeurObstacle;
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();
 render = Render.create({
-    element: document.body, //là où on met la zone de jeu dans le html
+    element: document.getElementById("game"), //là où on met la zone de jeu dans le html
     engine: engine,
     options: {
         width: largeurFenetre,
@@ -47,24 +52,9 @@ render = Render.create({
     }
 });
 render.bounds.min = {x:0, y:0};
-render.bounds.max = {x:largeurFenetre, y:hauteurFenetre};
+render.bounds.max = {x:largeurFenetre,y:hauteurFenetre};
 runner = Runner.create();
 
-/*___ Bordures de la carte ___*/
-// Sol - centré en x, collé en bas de l'écran
-const sol = Bodies.rectangle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, 
-                            largeurFenetre, epaisseurBordure, {isStatic: true});
-// Plafond - centré en x, collé en haut
-const plafond = Bodies.rectangle(largeurFenetre/2, -epaisseurBordure/2, 
-                            largeurFenetre, epaisseurBordure, {isStatic: true});
-//Mur gauche - centré en y, collé à gauche
-const murGauche = Bodies.rectangle(-epaisseurBordure/2, hauteurFenetre/2,
-                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
-//Mur droit - centré en y, collé à gauche
-const murDroit = Bodies.rectangle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
-                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
-
-Composite.add(engine.world, [sol, plafond, murGauche, murDroit]);
 
 Render.run(render);
 Runner.run(runner, engine);

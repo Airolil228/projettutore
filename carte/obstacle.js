@@ -28,16 +28,18 @@ class Obstacle {
         // Corps physique Matter.js
         if(type == POINTES)
         {
+            let a = 2;
             this.corp = Bodies.fromVertices(
-                x, y,
+                
+                x, y+8, 
                 [
-                    {x: -largeur/2, y:  hauteur/2},
-                    {x: -largeur/3, y: -hauteur/2},
-                    {x: -largeur/6, y:  hauteur/4},
-                    {x:  0,         y: -hauteur/2},
-                    {x:  largeur/6, y:  hauteur/4},
-                    {x:  largeur/3, y: -hauteur/2},
-                    {x:  largeur/2, y:  hauteur/2}
+                    {x: x, y: y+hauteur},
+                    {x: x + (largeur-a)/6, y: y},
+                    {x: x + (largeur-a)/3, y: y+hauteur-5},
+                    {x: x+ (largeur-a)/2, y: y},
+                    {x: x+(largeur-a)*2/3, y: y+hauteur-5},
+                    {x: x+(largeur-a)*5/6, y: y},
+                    {x: x+(largeur-a), y: y+hauteur}
                 ],
                 {
                     friction: 0,
