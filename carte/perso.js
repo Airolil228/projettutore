@@ -56,11 +56,15 @@ class Perso {
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
 <<<<<<< HEAD
+<<<<<<< HEAD
         
 =======
 
         this.genererApparence();
 >>>>>>> db115c22d621b3a532f50f9641d58e44e504bf02
+=======
+        
+>>>>>>> vasily
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
