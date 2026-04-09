@@ -2,6 +2,8 @@
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
 var positionCamera = 0;
+let tempsDebutJeu = 0;
+const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
 /*___ Bordures de la carte ___*/
 // Plafond - centré en x, collé en haut
 const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2, 
@@ -241,20 +243,25 @@ function boucleJeu() {
     }
     if(jeu == START){
         positionCamera = 0;
+        vitesseScrolling = 1;
+        tempsDebutJeu = Date.now();
         jeu = ENCOUR;
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
         niveau.chargerCarte();
     }
     if(jeu == ENCOUR){
-        positionCamera += vitesseScrolling;
-
         const maxCameraX = Math.max(0, largeurObstacle * niveau.longueur - largeurFenetre);
-        if (positionCamera >= maxCameraX) {
-            positionCamera = maxCameraX;
-            jeu = LOBBY;
-        } else {
-            vitesseScrolling *= acceleration;
+
+        if (Date.now() - tempsDebutJeu >= COOLDOWN_SCROLLING) {
+            positionCamera += vitesseScrolling;
+
+            if (positionCamera >= maxCameraX) {
+                positionCamera = maxCameraX;
+                jeu = LOBBY;
+            } else {
+                vitesseScrolling *= acceleration;
+            }
         }
     }
     requestAnimationFrame(boucleJeu);

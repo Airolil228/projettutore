@@ -146,7 +146,7 @@ class Perso {
         }
 
         const respawnPosition = {
-            x: largeurFenetre / 2,
+            x: positionCamera + largeurFenetre / 2,
             y: hauteurFenetre / 4
         };
 

@@ -40,6 +40,10 @@ class Niveau {
     {
         this.reinitialiserCarte();
 
+        // Safe zone couvre au moins la position de spawn (largeurFenetre/2) + marge
+        const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
+        const HAUTEUR_SAFE = 3;    // hauteur du sol dans les zones sécurisées (en cases)
+
         /*calcule hauteur et les changements*/
         var pMinH = 5; var pMaxH = 50;
         pourcentageHauteur = ((pourcentageHauteur - pMinH) % (pMaxH - pMinH + 1)) + pMinH;
@@ -47,7 +51,7 @@ class Niveau {
         var hMin = Math.floor(hMax/2);
 
         var hMin = Math.floor(hMax / 2);
-        var h = Math.floor(Math.random() * hMax + 1); 
+        var h = Math.floor(Math.random() * hMax + 1);
         var lPlateau = 3; // pour éviter de faire des piques et faire un gradient plus harmonieux
 
         var decalageMax = 3; //hauteur max du décalage
@@ -72,13 +76,25 @@ class Niveau {
 
             for (var j = i; j < (i + lPlateau) % this.longueur; j++)
             {
-                this.carte[j].fill(SOL, (this.hauteur - (h - decalage)), this.hauteur); //on replit du max jusque en bas 
+                this.carte[j].fill(SOL, (this.hauteur - (h - decalage)), this.hauteur); //on replit du max jusque en bas
             }
 
             decalage = Math.floor(Math.random() * decalageMax * 2 - decalageMax);
             h += decalage;
             if (h < hMin) { h = hMin; }
             if (h > hMax) { h = hMax; }
+        }
+
+        // Forcer une safe zone (sol plat, sans trou) au début et à la fin
+        for (var i = 0; i < TAILLE_SAFE_ZONE; i++)
+        {
+            this.carte[i].fill(0);
+            this.carte[i].fill(SOL, this.hauteur - HAUTEUR_SAFE, this.hauteur);
+        }
+        for (var i = this.longueur - TAILLE_SAFE_ZONE; i < this.longueur; i++)
+        {
+            this.carte[i].fill(0);
+            this.carte[i].fill(SOL, this.hauteur - HAUTEUR_SAFE, this.hauteur);
         }
     }
 
@@ -118,8 +134,9 @@ class Niveau {
         
     ajouterPointes(pourcentage)
     {
+        const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
         pourcentage = pourcentage / 100;
-        for (var i = 0; i < this.longueur; i++)
+        for (var i = TAILLE_SAFE_ZONE; i < this.longueur - TAILLE_SAFE_ZONE; i++)
         {
             for (var j = 1; j < this.hauteur; j++)
             {
