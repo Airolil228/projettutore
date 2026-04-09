@@ -9,7 +9,7 @@ class Perso {
         this.id = id;
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
-
+        
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,

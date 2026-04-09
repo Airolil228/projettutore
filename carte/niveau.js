@@ -4,31 +4,25 @@ class Niveau {
         carte [longeur] [hauteur] (+ simple pour le balayage et la manipulation sur des entiers)
         vue [nb_obstacles] (creer le tableau d'obstacles qui est visible par la camera)
     */
-    constructor(l, h)
-    {
+    constructor(l, h) {
         this.hauteur = h;
         this.longueur = l;
-        this.carte = [] ;
+        this.carte = [];
 
         var ligne;
 
-        for(var i = 0; i < this.longueur; i++)
-        {
+        for (var i = 0; i < this.longueur; i++) {
             ligne = [];
-            for(var j = 0; j < this.hauteur; j++)
-            {
+            for (var j = 0; j < this.hauteur; j++) {
                 ligne.push(0);
             }
             this.carte.push(ligne);
         }
     }
 
-    reinitialiserCarte()
-    {
-        for (var i = 0; i < this.longueur; i++)
-        {
-            for (var j = 0; j < this.hauteur; j++)
-            {
+    reinitialiserCarte() {
+        for (var i = 0; i < this.longueur; i++) {
+            for (var j = 0; j < this.hauteur; j++) {
                 this.carte[i][j] = 0;
             }
         }
@@ -36,18 +30,17 @@ class Niveau {
 
     /*pourcentageHauteur : pourcentage maximal que peut prendre le sol (limite entre 5 et 50)
       pourcentageTrou : pourcentage max que peut avoir l'apparition des trous */
-    genererSol(pourcentageHauteur, pourcentageTrou)
-    {
+    genererSol(pourcentageHauteur, pourcentageTrou) {
         this.reinitialiserCarte();
 
         /*calcule hauteur et les changements*/
         var pMinH = 5; var pMaxH = 50;
         pourcentageHauteur = ((pourcentageHauteur - pMinH) % (pMaxH - pMinH + 1)) + pMinH;
         var hMax = this.hauteur * (pourcentageHauteur / 100); // On fait la conversion du pourcentage sur la hauteur
-        var hMin = Math.floor(hMax/2);
+        var hMin = Math.floor(hMax / 2);
 
         var hMin = Math.floor(hMax / 2);
-        var h = Math.floor(Math.random() * hMax + 1); 
+        var h = Math.floor(Math.random() * hMax + 1);
         var lPlateau = 3; // pour éviter de faire des piques et faire un gradient plus harmonieux
 
         var decalageMax = 3; //hauteur max du décalage
@@ -58,20 +51,16 @@ class Niveau {
         var lMinTrou = 2;
         var lMaxTrou = 5;
 
-        for (var i = 0; i < this.longueur; i += lPlateau)
-        {
-            if (Math.random() < pourcentageTrou)
-            {
+        for (var i = 0; i < this.longueur; i += lPlateau) {
+            if (Math.random() < pourcentageTrou) {
                 /*on calcul si on met un trou*/
                 i += Math.floor(Math.random() * (lMaxTrou - lMinTrou) + lMinTrou);
-                if (i >= this.longueur)
-                {
+                if (i >= this.longueur) {
                     i = this.longueur - lPlateau;
                 }
             }
 
-            for (var j = i; j < (i + lPlateau) % this.longueur; j++)
-            {
+            for (var j = i; j < (i + lPlateau) % this.longueur; j++) {
                 this.carte[j].fill(SOL, (this.hauteur - (h - decalage)), this.hauteur); //on replit du max jusque en bas 
             }
 
@@ -82,60 +71,81 @@ class Niveau {
         }
     }
 
-    creerLobby(){
+    creerLobby() {
         //carte de 20 de haut et de 100 de largeur
         this.reinitialiserCarte();
-        for(let i = 12 ; i >= 6 ; i-=2){
-            this.carte[i][24-i] = BASE;
-            this.carte[i+1][24-i] = BASE;
+        for (let i = 12; i >= 6; i -= 2) {
+            this.carte[i][24 - i] = BASE;
+            this.carte[i + 1][24 - i] = BASE;
         }
+
         let y = 12;
-        for(let i = 23 ; i < 35 ; i+=2){
+        for (let i = 23; i < 35; i += 2) {
             this.carte[i][y] = BASE;
-            this.carte[i+1][y] = BASE; 
+            this.carte[i + 1][y] = BASE;
             y += 2;
         }
-        for(let i = 12 ; i < 20 ; i++){
+
+        for (let i = 12; i < 20; i++) {
             this.carte[i][12] = BASE;
         }
-        for(let i = 12 ; i < 19 ; i++){
+
+        for (let i = 12; i < 19; i++) {
             this.carte[i][9] = BASE;
         }
 
         this.carte[26][10] = BASE;
         this.carte[25][11] = BASE;
-        
+
         this.carte[20][12] = POINTES;
         this.carte[21][12] = POINTES;
         this.carte[22][12] = BASE;
 
         this.carte[37][18] = POINTES;
         this.carte[36][18] = POINTES;
-        for(let i = 0 ; i < 39 ; i++){
+        for (let i = 0; i < 39; i++) {
             this.carte[i][19] = SOL;
         }
     }
-        
-    ajouterPointes(pourcentage)
-    {
+
+    ajouterPointes(pourcentage) {
         pourcentage = pourcentage / 100;
-        for (var i = 0; i < this.longueur; i++)
-        {
-            for (var j = 1; j < this.hauteur; j++)
-            {
-                if (this.carte[i][j] === SOL && this.carte[i][j-1] === 0)
-                {
-                    if (Math.random() < pourcentage)
-                    {
-                        this.carte[i][j-1] = POINTES;
+
+        for (var i = 0; i < this.longueur; i++) {
+            for (var j = 1; j < this.hauteur; j++) {
+                if (this.carte[i][j] === SOL && this.carte[i][j - 1] === 0) {
+                    if (Math.random() < pourcentage) {
+                        this.carte[i][j - 1] = POINTES;
                     }
                 }
             }
         }
     }
 
-    chargerCarte()
-    {
+
+    ajouterPlateformes(pourcentage) {
+        pourcentage = pourcentage / 100;
+        var borneSup = 15
+        var borneInf =  5
+
+        for (var i = 0; i < this.longueur-2;i++) {
+            for (var j = 0; j < this.hauteur; j++) {
+                if(this.hauteur-borneSup < j && this.hauteur-borneInf > j){
+                    if ( (this.carte[i][j] === 0) &&  (this.carte[i+1][j] === 0)
+                        && (this.carte[i+2][j] === 0)){
+                        if( Math.random() < pourcentage ){
+                            this.carte[i][j] = BASE;
+                            this.carte[i+1][j] = BASE;
+                            this.carte[i+2][j] = BASE;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    chargerCarte() {
         var debut = 0;
         var fin = this.longueur;
         var decalage = 0;
@@ -151,12 +161,9 @@ class Niveau {
 
         this.vue = []; /*on reset la vue (à améliorer)*/
 
-        for (var i = debut; i < fin; i++) /*on parcours en longueur*/
-        {
-            for (var j = 0; j < this.hauteur; j++)
-            {
-                if (this.carte[i][j] == 0)
-                {
+        for (var i = debut; i < fin; i++) /*on parcours en longueur*/ {
+            for (var j = 0; j < this.hauteur; j++) {
+                if (this.carte[i][j] == 0) {
                     continue;
                 }
 
@@ -183,20 +190,18 @@ class Niveau {
             }
         }
     }
-    
-    afficherCarte(x)
-    {
+
+    afficherCarte(x) {
         Events.on(engine, "beforeUpdate", () => {
-            if(x <= largeurObstacle*this.longueur - largeurFenetre)
-            {
+            if (x <= largeurObstacle * this.longueur - largeurFenetre) {
                 render.bounds.min.x = x;
                 render.bounds.max.x = x + largeurFenetre;
-                Matter.Body.setPosition(murDroit, { x: x + largeurFenetre + epaisseurBordure/2, y: hauteurFenetre/2 });
-                Matter.Body.setPosition(murGauche, { x: x - epaisseurBordure/2, y: hauteurFenetre/2 });
-                Matter.Body.setPosition(sol, { x: x + largeurFenetre/2, y: hauteurFenetre + epaisseurBordure/2 });
-                Matter.Body.setPosition(plafond, { x: x + largeurFenetre/2, y: -epaisseurBordure/2});
+                Matter.Body.setPosition(murDroit, { x: x + largeurFenetre + epaisseurBordure / 2, y: hauteurFenetre / 2 });
+                Matter.Body.setPosition(murGauche, { x: x - epaisseurBordure / 2, y: hauteurFenetre / 2 });
+                Matter.Body.setPosition(sol, { x: x + largeurFenetre / 2, y: hauteurFenetre + epaisseurBordure / 2 });
+                Matter.Body.setPosition(plafond, { x: x + largeurFenetre / 2, y: -epaisseurBordure / 2 });
             }
         });
-        
+
     }
 }

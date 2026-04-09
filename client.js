@@ -17,7 +17,7 @@ function envoyer(direction) {
         console.warn("Client : ID joueur non reçu, commande ignorée :", direction);
         return;
     }
-
+    
     console.log("Client : commande envoyée :", direction, "pour", num);
     socket.emit("mouvement", `${direction};${num}`);
 }

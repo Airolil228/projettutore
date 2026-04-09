@@ -223,8 +223,10 @@ function boucleJeu() {
     if(jeu == START){
         positionCamera = 0;
         jeu = ENCOUR;
+
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
+        niveau.ajouterPlateformes(5);
         niveau.chargerCarte();
     }
     if(jeu == ENCOUR){
