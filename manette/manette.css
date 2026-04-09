@@ -131,14 +131,14 @@ button img:active
     left: 0;
     display: grid;
     padding-bottom: 50px;
-    grid-template-columns: 1fr 0.5fr 0.5fr 4fr 0.5fr 0.5fr 1fr;
+    grid-template-columns: 2fr 1fr 4fr 1fr 2fr;
+    grid-template-rows: 3fr 6fr;
     align-items: start;
 }
 
 .nav > .aide-bas:nth-child(1) { grid-column: 1; }
-.nav > #avatar { grid-column: 4; }
-.nav > .aide-bas:nth-child(3) { grid-column: 6; }
-.nav > .aide-bas:nth-child(4) { grid-column: 7; }
+.nav > #avatar { grid-column: 3; }
+.nav > .aide-bas:nth-child(3) { grid-column: 5; }
 
 /*aide*/
 #aide 
