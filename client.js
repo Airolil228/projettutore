@@ -1,4 +1,4 @@
-const socket = io("http://192.168.222.246:3001", {});
+const socket = io("http://172.17.36.155:3001", {});
 
 let num = null;
 
@@ -17,7 +17,7 @@ function envoyer(direction) {
         console.warn("Client : ID joueur non reçu, commande ignorée :", direction);
         return;
     }
-
+    
     console.log("Client : commande envoyée :", direction, "pour", num);
     socket.emit("mouvement", `${direction};${num}`);
 }
