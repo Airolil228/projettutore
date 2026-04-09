@@ -130,9 +130,7 @@ class Perso {
         Body.setVelocity(this.corp, { x: 0, y: 0 });
         this.supprimer();
 
-        setTimeout(() => {
-            this.respawn();
-        }, 1500);
+        
     }
 
     respawn() {

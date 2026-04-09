@@ -177,7 +177,6 @@ Events.on(engine, "collisionEnd", (event) => {
 });
 
 socket.on("jeu_mouv", (message) => {
-    console.log("Message recu :", message);
 
     const [data, id] = message.split(";");
 
@@ -238,6 +237,9 @@ function boucleJeu() {
 
         // Deplacement bloque si mort
         if (joueur.estMort) {
+            if(jeu == LOBBY_ENCOUR){
+                joueur.respawn();
+            }
             continue;
         }
 

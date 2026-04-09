@@ -1,4 +1,4 @@
-const socket = io("http://10.13.96.127:3001", {});
+const socket = io("http://192.168.222.246:3001", {});
 
 let num = null;
 
