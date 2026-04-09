@@ -1,4 +1,49 @@
 class Perso {
+
+    genererApparence(){
+
+        this.sprite = [];
+
+        const personnage = [
+            "humain.png",
+            "golem.png",
+            "kiwi.png"
+        ]
+
+        const accessoires = [
+            "casque_viking.png",
+            "champignon.png",
+            "chapeau_melon.png",
+            "couronne_fleurs.png",
+            "feuille.png",
+            "fleur.png",
+            "haut_de_forme.png",
+            "magicien.png",
+            "oeuf.png",
+            "papillon.png",
+            "plone.png",
+            "toque.png"
+        ];
+
+
+        const index_personnage = Math.floor(Math.random() * personnage.length);
+        const index_accessoires = Math.floor(Math.random() * accessoires.length);
+
+        /*Création du sprite de base*/ 
+        mergeImages(
+            [
+                {src: "../images/sprites/personnage/"+personnage[index_personnage]}, 
+                {src: "../images/sprites/accessoires/"+accessoires[Math.floor(index_accessoires)]}
+            ], 
+            {crossOrigin : 'anonymous'}
+        ).then(b64 => {
+            this.sprite[0] = b64;
+            this.corp.render.sprite.texture = this.sprite[0];
+        });
+
+
+    }
+
     constructor(x, y, largeur, hauteur, id) {
         this.largeur = largeur;
         this.hauteur = hauteur;
@@ -11,6 +56,7 @@ class Perso {
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
 
+        this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
@@ -24,6 +70,7 @@ class Perso {
 
         Composite.add(engine.world, this.corp);
     }
+
 
     deplacerAGauche() {
         if (this.estMort) return;
