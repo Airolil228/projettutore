@@ -9,6 +9,7 @@ class Perso {
             "golem.png",
             "kiwi.png"
         ];
+        ];
 
         const accessoires = [
             "casque_viking.png",
@@ -55,8 +56,8 @@ class Perso {
         this.id = id;
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
-
         this.genererApparence();
+        
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
