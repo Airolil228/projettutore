@@ -20,9 +20,19 @@ const server = createServer((req, res) => {
     res.end(fs.readFileSync("./client.js"));
   }
 
+  else if (req.url === "/carte") {
+    res.setHeader("Content-Type", "text/html");
+    res.end(fs.readFileSync("./carte/carte.html"));
+  }
+  else if (req.url === "/matter.js") {
+    res.setHeader("Content-Type", "application/javascript");
+    res.end(fs.readFileSync("./matter.js"));
+  }
+
   else if (req.url.startsWith("/images/") ||
            req.url.startsWith("/manette/") ||
-           req.url.startsWith("/node_modules/")) {
+           req.url.startsWith("/node_modules/") ||
+          req.url.startsWith("/carte/")) {
     const chemin = "." + req.url;
     const extension = path.extname(chemin);
     
