@@ -2,13 +2,14 @@ class Perso {
     constructor(x, y, largeur, hauteur, id) {
         this.largeur = largeur;
         this.hauteur = hauteur;
-        this.vitesse = 5;
+        console.log("Config de personnage :", configJeu);
+        this.vitesse = configJeu.vitesseDeplacement;
         this.auSol = true;
         this.contactsSol = 0;
         this.estMort = false;
         this.invulnerable = false;
         this.id = id;
-        this.sautMax = 1;
+        this.sautMax = configJeu.sautMax;
         this.sautsRestants = this.sautMax;
 
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {

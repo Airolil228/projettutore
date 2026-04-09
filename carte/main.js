@@ -1,6 +1,7 @@
 // Creation du personnage
-const niveau = new Niveau(longeurNiveau, hauteurNiveau);
+let niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
+configJeu = null;
 var positionCamera = 0;
 /*___ Bordures de la carte ___*/
 // Plafond - centré en x, collé en haut
@@ -58,7 +59,23 @@ socket.on("connect", () => {
     console.log("Jeu : connecte au serveur !");
     socket.emit("jeu_connecte");
 });
-
+socket.on("config", (config) => {
+    console.log("Jeu : config reçue du serveur", config);
+    configJeu = config;
+    if (typeof config.vitesseScrolling === 'number') {
+        vitesseScrolling = config.vitesseScrolling;
+    }
+    if (typeof config.acceleration === 'number') {
+        acceleration = config.acceleration;
+    }
+    if (typeof config.hauteurNiveau === 'number' && typeof config.longeurNiveau === 'number') {
+        if (config.hauteurNiveau !== hauteurNiveau || config.longeurNiveau !== longeurNiveau) {
+            hauteurNiveau = config.hauteurNiveau;
+            longeurNiveau = config.longeurNiveau;
+            niveau = new Niveau(longeurNiveau, hauteurNiveau);
+        }
+    }
+});
 function demaragedujeu(){
     jeu = START;
 }
