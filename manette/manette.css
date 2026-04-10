@@ -82,9 +82,9 @@ button img:active
     width: 0;
     height: 0;
     
-    border-left: clamp(14px, 1vw, 28px) solid transparent;
-    border-right: clamp(14px, 1vw, 28px) solid transparent;
-    border-top: clamp(60px, 20vh, 220px) solid var(--accent_jaune);
+    border-left: clamp(12px, 1vw, 28px) solid transparent;
+    border-right: clamp(12px, 1vw, 28px) solid transparent;
+    border-top: clamp(40px, 20vw, 220px) solid var(--accent_jaune);
 }
 
 .b_deplacement:nth-child(1)::after
