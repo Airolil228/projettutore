@@ -1,6 +1,7 @@
 /*___variable globale des couleurs___*/
 :root
 {
+    color-scheme: light;
     --fond: #8BC081;
     --primaire: #2C2F74;
     --accent_vert: #2C8557;
