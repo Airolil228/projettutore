@@ -101,6 +101,7 @@ class Perso {
             y: -this.vitesse * 2
         });
         this.sautsRestants -= 1;
+        console.log("Joueur " + this.id + " saute, sauts restants :", this.sautsRestants);
     }
 
     arreterDeplacementHorizontal() {
@@ -145,7 +146,7 @@ class Perso {
         }
 
         const respawnPosition = {
-            x: largeurFenetre / 2,
+            x: positionCamera + largeurFenetre / 2,
             y: hauteurFenetre / 4
         };
 

@@ -98,6 +98,7 @@ io.on('connection', (socket) => {
   });
   socket.on('menu_connecte', () => {
     idmenu = map[socket.id];
+    socket.broadcast.emit("jeu_mouv", "joueur_deconnecte;" + idmenu);
     console.log("Serveur: Menu connecté:", idmenu);
   });
   socket.on('jeu_connecte', () => {
