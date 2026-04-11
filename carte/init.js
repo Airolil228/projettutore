@@ -12,11 +12,10 @@ const epaisseurBordure = 50;
 const hauteurSol = hauteurFenetre-epaisseurBordure;
 
 /*___Niveau___*/
-
 let START = 0;
 let LOBBY = 1;
-let END = 2;
-let ENCOUR = 3;
+let END   = 2;
+let ENCOUR      = 3;
 let LOBBY_ENCOUR = 4;
 
 let vitesseScrolling = 1;
@@ -53,7 +52,7 @@ render = Render.create({
     }
 });
 render.bounds.min = {x:0, y:0};
-render.bounds.max = {x:largeurFenetre, y:hauteurFenetre};
+render.bounds.max = {x:largeurFenetre,y:hauteurFenetre};
 runner = Runner.create();
 
 

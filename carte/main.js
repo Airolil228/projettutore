@@ -246,8 +246,10 @@ function boucleJeu() {
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
         jeu = ENCOUR;
+
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
+        niveau.ajouterPlateformes(5);
         niveau.chargerCarte();
     }
     if(jeu == ENCOUR){
