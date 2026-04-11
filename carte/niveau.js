@@ -49,8 +49,6 @@ class Niveau {
         pourcentageHauteur = ((pourcentageHauteur - pMinH) % (pMaxH - pMinH + 1)) + pMinH;
         var hMax = this.hauteur * (pourcentageHauteur / 100); // On fait la conversion du pourcentage sur la hauteur
         var hMin = Math.floor(hMax/2);
-
-        var hMin = Math.floor(hMax / 2);
         var h = Math.floor(Math.random() * hMax + 1);
         var lPlateau = 3; // pour éviter de faire des piques et faire un gradient plus harmonieux
 
@@ -86,12 +84,12 @@ class Niveau {
         }
 
         // Forcer une safe zone (sol plat, sans trou) au début et à la fin
-        for (var i = 0; i < TAILLE_SAFE_ZONE; i++)
+        for (i = 0; i < TAILLE_SAFE_ZONE; i++)
         {
             this.carte[i].fill(0);
             this.carte[i].fill(SOL, this.hauteur - HAUTEUR_SAFE, this.hauteur);
         }
-        for (var i = this.longueur - TAILLE_SAFE_ZONE; i < this.longueur; i++)
+        for (i = this.longueur - TAILLE_SAFE_ZONE; i < this.longueur; i++)
         {
             this.carte[i].fill(0);
             this.carte[i].fill(SOL, this.hauteur - HAUTEUR_SAFE, this.hauteur);
@@ -150,6 +148,27 @@ class Niveau {
             }
         }
     }
+
+    ajouterPlateformes(pourcentage) {
+        pourcentage = pourcentage / 100;
+        var borneSup = 15;
+        var borneInf =  5;
+
+        for (var i = 0; i < this.longueur-2;i++) {
+            for (var j = 0; j < this.hauteur; j++) {
+                if(this.hauteur-borneSup < j && this.hauteur-borneInf > j){
+                    if ( (this.carte[i][j] === 0) &&  (this.carte[i+1][j] === 0) && (this.carte[i+2][j] === 0)){
+                        if( Math.random() < pourcentage ){
+                            this.carte[i][j] = BASE;
+                            this.carte[i+1][j] = BASE;
+                            this.carte[i+2][j] = BASE;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
 
     chargerCarte()
     {
