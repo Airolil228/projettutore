@@ -65,6 +65,9 @@ class Perso {
             };
             // Lancement du chargement de l'image
             img.src = b64;
+
+            /*envoie du sprite de base ainsi que l'id du joueur*/
+            socket.emit("sprite-client", `${this.id}#${b64}`);
         });
 
 
