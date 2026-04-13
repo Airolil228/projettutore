@@ -82,6 +82,7 @@ class Perso {
         this.id = id;
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
+        this.direction = "droite";
 
         this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
@@ -102,6 +103,11 @@ class Perso {
     deplacerAGauche() {
         if (this.estMort) return;
 
+        if (this.direction == "droite"){
+            this.corp.render.sprite.texture = this.sprite[1];
+            this.direction = "gauche";
+        }
+
         Body.setVelocity(this.corp, {
             x: -this.vitesse,
             y: this.corp.velocity.y
@@ -110,6 +116,12 @@ class Perso {
 
     deplacerADroite() {
         if (this.estMort) return;
+
+        if (this.direction == "gauche"){
+            this.corp.render.sprite.texture = this.sprite[0];
+            this.direction = "droite";
+        }
+
 
         Body.setVelocity(this.corp, {
             x: this.vitesse,
