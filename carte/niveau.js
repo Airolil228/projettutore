@@ -135,14 +135,16 @@ class Niveau {
         }
     }
 
+    // Renvoie les coordonnées d’un trou (début, fin) ainsi que sa taille
     coordTrous() {
         let nbTrous = 0;
-        const yBas = this.hauteur - 1;
+        const yBas = this.hauteur-1;
         const coordTrou = [];
 
         let tailleTrou = 0;
         let debutTrou = -1;
 
+        // On parcourt la map pour chercher un trou
         for (let i = 0; i < this.longueur; i++) {
             const colonneTrou = (this.carte[i][yBas] !== SOL);
 
@@ -194,6 +196,7 @@ class Niveau {
         }
     }
 
+    // Place la plateforme au milieu d’un trou
     trousPlateforme() {
         var coordTrous = this.coordTrous();
         var hauteurPlateforme = 15; 
@@ -201,9 +204,9 @@ class Niveau {
         coordTrous.forEach(({ XYcorrd, tailleTrou }) => {
             if (tailleTrou > 3){
                  var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
-                //Possibilité de mettre le if/else pour edge casses
-                this.carte[milleuX][hauteurPlateforme] = BASE;
-                this.carte[milleuX+1][hauteurPlateforme] = BASE;
+                
+                 this.carte[milleuX][hauteurPlateforme] = BASE;
+                 this.carte[milleuX+1][hauteurPlateforme] = BASE;
             }
 
             });
