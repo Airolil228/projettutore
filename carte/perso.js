@@ -39,6 +39,33 @@ class Perso {
         ).then(b64 => {
             this.sprite[0] = b64;
             this.corp.render.sprite.texture = this.sprite[0];
+            
+            // Création de l'image regard à gauche
+            const img = new Image();
+            // Dès que l'image à fini de charger faire...
+            img.onload = () => {
+                // Création de la feuille de dessin
+                const canvas = document.createElement("canvas");
+                // Récupération de l'outis de dessin/le crayon en 2D
+                const ctx = canvas.getContext("2d");
+                
+                // Détermination des dimmensions de l'espace de dessin
+                canvas.width = img.width;
+                canvas.height = img.height;
+                
+                // Inversion de l'image
+                ctx.translate(canvas.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(img, 0, 0);
+                
+                // On transforme le canvas en b64
+                this.sprite[1] = canvas.toDataURL();
+            };
+            // Lancement du chargement de l'image
+            img.src = b64;
+
+            /*envoie du sprite de base ainsi que l'id du joueur*/
+            socket.emit("sprite-client", `${this.id}#${b64}`);
         });
 
 

@@ -35,3 +35,12 @@ boutonAide.addEventListener("click", function() {
         }
     });
 }); 
+
+socket.on('sprite', (data) => {
+    if(data === undefined)
+    {
+        return ;      
+    }
+
+    document.getElementById('sprite').src = data;
+});
