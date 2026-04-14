@@ -34,6 +34,7 @@ let largeurObstacle = hauteurObstacle;
 let SOL = 1;
 let BASE = 2;
 let POINTES = -1;
+let LAVE = -2; 
 
 // Perso
 let hauteurPerso = hauteurObstacle + hauteurObstacle/10;

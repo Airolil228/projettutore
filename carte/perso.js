@@ -1,7 +1,5 @@
-// optimisation des changement d'img en changeant de direction
-let direction = "droite";
-
 class Perso {
+
     genererApparence(){
 
         this.sprite = [];
@@ -10,7 +8,7 @@ class Perso {
             "humain.png",
             "golem.png",
             "kiwi.png"
-        ];
+        ]
 
         const accessoires = [
             "casque_viking.png",
@@ -39,7 +37,7 @@ class Perso {
             ], 
             {crossOrigin : 'anonymous'}
         ).then(b64 => {
-            this.sprite[0] = b64; //image regard à droite
+            this.sprite[0] = b64;
             this.corp.render.sprite.texture = this.sprite[0];
             
             // Création de l'image regard à gauche
@@ -65,6 +63,9 @@ class Perso {
             };
             // Lancement du chargement de l'image
             img.src = b64;
+
+            /*envoie du sprite de base ainsi que l'id du joueur*/
+            socket.emit("sprite-client", `${this.id}#${b64}`);
         });
 
 
@@ -81,8 +82,9 @@ class Perso {
         this.id = id;
         this.sautMax = 1;
         this.sautsRestants = this.sautMax;
-        this.genererApparence();
+        this.direction = "droite";
 
+        this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
@@ -100,11 +102,12 @@ class Perso {
 
     deplacerAGauche() {
         if (this.estMort) return;
-        // on affiche 1 fois au changement de direction
-        if (direction == "droite"){
+
+        if (this.direction == "droite"){
             this.corp.render.sprite.texture = this.sprite[1];
-            direction = "gauche";
+            this.direction = "gauche";
         }
+
         Body.setVelocity(this.corp, {
             x: -this.vitesse,
             y: this.corp.velocity.y
@@ -113,11 +116,13 @@ class Perso {
 
     deplacerADroite() {
         if (this.estMort) return;
-        // on affiche 1 fois au changement de direction
-        if (direction == "gauche"){
+
+        if (this.direction == "gauche"){
             this.corp.render.sprite.texture = this.sprite[0];
-            direction = "droite";
+            this.direction = "droite";
         }
+
+
         Body.setVelocity(this.corp, {
             x: this.vitesse,
             y: this.corp.velocity.y

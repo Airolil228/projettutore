@@ -15,9 +15,14 @@ const server = createServer((req, res) => {
       res.setHeader("Content-Type", "text/css");
       res.end(fs.readFileSync("./style.css"));
   }
-  else if (req.url == "/client.js") {
+  else if (req.url === "/client.js") {
     res.setHeader("Content-Type", "application/javascript");
     res.end(fs.readFileSync("./client.js"));
+  }
+  else if (req.url === "/sprite-personnage")
+  {
+    res.setHeader("Content-Type", "image/png");
+    res.end(fs.readFileSync("./images/sprites/personnage/humain.png"));
   }
 
   else if (req.url === "/carte") {
@@ -87,6 +92,20 @@ io.on('connection', (socket) => {
         socket.emit("jeu_mouv", "nouveau_joueur;" + map[id]);
       }
     }
+  });
+
+  socket.on('sprite-client', (data) => {
+    const [num_joueur, sprite] = data.split("#");
+   
+    Object.keys(map).forEach(element => {
+      
+      if(map[element] == num_joueur)
+      {
+        console.log("envoie " + element);
+        socket.to(element).emit('sprite', sprite);
+        return ;
+      }
+    });
   });
 
   socket.on('disconnect', () => {

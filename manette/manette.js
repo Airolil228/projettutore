@@ -63,3 +63,13 @@ deplacementLateral.addEventListener("pointerMove", function(event) {
     });
     console.log("doigt bouge en x = ", event.clientX);
 });
+
+// Charger l'image de l'avatar
+socket.on('sprite', (data) => {
+    if(data === undefined)
+    {
+        return ;      
+    }
+
+    document.getElementById('sprite').src = data;
+});
