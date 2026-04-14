@@ -39,3 +39,13 @@ boutonAide.addEventListener("click", function() {
         }
     });
 }); 
+
+// Gestion d'affichage de l'avatar
+socket.on('sprite', (data) => {
+    if(data === undefined)
+    {
+        return ;      
+    }
+
+    document.getElementById('sprite').src = data;
+});
