@@ -1,7 +1,6 @@
+//bouton de plein écran
 const boutonFullscreen = document.getElementById("plein_ecran");
 const imageFullscreen = boutonFullscreen.querySelector("img");
-const boutonAide = document.getElementById("aide");
-const textesAide = document.querySelectorAll(".texte-aide");
 
 function majIconeFullscreen() {
     if (document.fullscreenElement) {
@@ -25,6 +24,11 @@ boutonFullscreen.addEventListener("click", async() => {
 
 document.addEventListener("fullscreenchange", majIconeFullscreen);
 
+
+// Gestion du bouton d'aide
+const boutonAide = document.getElementById("aide");
+const textesAide = document.querySelectorAll(".texte-aide");
+
 boutonAide.addEventListener("click", function() {
     textesAide.forEach(function (texte) {
         if (texte.style.display === "none") {
@@ -35,3 +39,27 @@ boutonAide.addEventListener("click", function() {
         }
     });
 }); 
+
+// Gerer le glissement avec le doigt sur les boutons gauche-droite
+const commande = document.querySelector(".commande");
+const deplacementLateral = commande.querySelector(".b_deplacement");
+
+const positionDoigt = new Map();
+
+deplacementLateral.addEventListener("pointerdown", function(event) {
+    deplacementLateral.setPointerCapture(event.pointerId);
+    // met a jour la position du doigt
+    positionDoigt.set(event.pointerId, {
+        x: event.clientX,
+        y : event.clientY
+    });
+});
+
+deplacementLateral.addEventListener("pointerMove", function(event) {
+    if (!positionDoigt.has(event.pointerId)) return;
+    positionDoigt.set(event.pointerId, {
+        x: event.clientX,
+        y: event.clientY
+    });
+    console.log("doigt bouge en x = ", event.clientX);
+});
