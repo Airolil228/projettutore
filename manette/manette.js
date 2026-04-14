@@ -39,37 +39,3 @@ boutonAide.addEventListener("click", function() {
         }
     });
 }); 
-
-// Gerer le glissement avec le doigt sur les boutons gauche-droite
-const commande = document.querySelector(".commande");
-const deplacementLateral = commande.querySelector(".b_deplacement");
-
-const positionDoigt = new Map();
-
-deplacementLateral.addEventListener("pointerdown", function(event) {
-    deplacementLateral.setPointerCapture(event.pointerId);
-    // met a jour la position du doigt
-    positionDoigt.set(event.pointerId, {
-        x: event.clientX,
-        y : event.clientY
-    });
-});
-
-deplacementLateral.addEventListener("pointerMove", function(event) {
-    if (!positionDoigt.has(event.pointerId)) return;
-    positionDoigt.set(event.pointerId, {
-        x: event.clientX,
-        y: event.clientY
-    });
-    console.log("doigt bouge en x = ", event.clientX);
-});
-
-// Charger l'image de l'avatar
-socket.on('sprite', (data) => {
-    if(data === undefined)
-    {
-        return ;      
-    }
-
-    document.getElementById('sprite').src = data;
-});
