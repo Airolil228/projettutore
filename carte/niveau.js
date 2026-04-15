@@ -138,7 +138,7 @@ class Niveau {
     // Renvoie les coordonnées d’un trou (début, fin) ainsi que sa taille
     coordTrous() {
         let nbTrous = 0;
-        const yBas = this.hauteur-1;
+        const yBas = this.hauteur - 1;
         const coordTrou = [];
 
         let tailleTrou = 0;
@@ -149,7 +149,7 @@ class Niveau {
             const colonneTrou = (this.carte[i][yBas] !== SOL);
 
             if (colonneTrou && debutTrou === -1) {
-                debutTrou = i;                
+                debutTrou = i;
             } else if (!colonneTrou && debutTrou !== -1) {
                 coordTrou.push({
                     XYcorrd: [debutTrou, i - 1],
@@ -187,8 +187,7 @@ class Niveau {
                 if (this.hauteur - borneSup < j && this.hauteur - borneInf > j) {
                     if ((this.carte[i][j] === 0) && (this.carte[i + 1][j] === 0) && (this.carte[i + 2][j] === 0)) {
                         if (Math.random() < pourcentage) {
-                            this.carte[i][j] = BASE;
-                            this.carte[i + 1][j] = BASE;
+                            this.construirePlateforme(i, j, 2);
                         }
                     }
                 }
@@ -199,18 +198,27 @@ class Niveau {
     // Place la plateforme au milieu d’un trou
     trousPlateforme() {
         var coordTrous = this.coordTrous();
-        var hauteurPlateforme = 15; 
-        
+        var hauteurPlateforme = 15; // hauteur à laquelle la plateforme va être placée (en cases)
+
         coordTrous.forEach(({ XYcorrd, tailleTrou }) => {
-            if (tailleTrou > 3){
-                 var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
-                
-                 this.carte[milleuX][hauteurPlateforme] = BASE;
-                 this.carte[milleuX+1][hauteurPlateforme] = BASE;
+            if (tailleTrou > 3) {
+                var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
+                this.construirePlateforme(milleuX, this.hauteur - hauteurPlateforme, 2);
             }
 
-            });
+        });
 
+    }
+
+    construirePlateforme(i, j, tailleP) {
+        if (this.longueur > i && this.hauteur > j) {
+            for (let index = 0; index < tailleP; index++) {
+                this.carte[i + index][j] = BASE;
+            }
+        } else {
+            console.log("Debordement de l'espace");
+            return;
+        }
     }
 
     chargerCarte() {

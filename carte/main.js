@@ -250,7 +250,7 @@ function boucleJeu() {
 
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
-        niveau.ajouterPlateformes(2);
+        //niveau.ajouterPlateformes(2);
         niveau.trousPlateforme();
         niveau.chargerCarte();
     }
