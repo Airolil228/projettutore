@@ -1,5 +1,5 @@
 //Creation du personnage
-const niveau = new Niveau(longeurNiveau, hauteurNiveau);
+let niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
 configJeu = null;
 var positionCamera = 0;
