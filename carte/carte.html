@@ -8,7 +8,19 @@
     <body>
         <img id="qrcode" src = "/images/qrCode.png" alt="qrCode" draggable="false">
         <div id="game">
-            <button id="startButton" onclick="demaragedujeu()">Démarrer le jeu</button>
+            <div id="lobbyPanel">
+                <div id="graviteSelector">
+                    <p class="graviteLabel">Gravité</p>
+                    <div id="graviteBoutons">
+                        <button class="graviteBtn" data-valeur="0.3" onclick="choisirGravite(this)">🌙 Lunaire</button>
+                        <button class="graviteBtn" data-valeur="0.6" onclick="choisirGravite(this)">Légère</button>
+                        <button class="graviteBtn actif" data-valeur="1.0" onclick="choisirGravite(this)">Normale</button>
+                        <button class="graviteBtn" data-valeur="1.8" onclick="choisirGravite(this)">Forte</button>
+                        <button class="graviteBtn" data-valeur="3.0" onclick="choisirGravite(this)">⚡ Jupiter</button>
+                    </div>
+                </div>
+                <button id="startButton" onclick="demaragedujeu()">Démarrer le jeu</button>
+            </div>
         </div>
     </body>
 </html>

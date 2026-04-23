@@ -62,7 +62,15 @@ socket.on("connect", () => {
     socket.emit("jeu_connecte");
 });
 
+function choisirGravite(btn) {
+    graviteChoisie = parseFloat(btn.dataset.valeur);
+    document.querySelectorAll('.graviteBtn').forEach(b => b.classList.remove('actif'));
+    btn.classList.add('actif');
+}
+
 function demaragedujeu(){
+    document.getElementById('lobbyPanel').style.display = 'none';
+    engine.gravity.y = graviteChoisie;
     jeu = START;
 }
 
@@ -238,9 +246,11 @@ function boucleJeu() {
     niveau.afficherCarte(positionCamera);
     if(jeu == LOBBY){
         positionCamera = 0;
+        engine.gravity.y = 1;
         niveau.creerLobby();
         niveau.chargerCarte();
         jeu = LOBBY_ENCOUR;
+        document.getElementById('lobbyPanel').style.display = 'flex';
     }
     if(jeu == START){
         positionCamera = 0;

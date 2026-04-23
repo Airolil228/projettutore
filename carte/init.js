@@ -21,6 +21,8 @@ let LOBBY_ENCOUR = 4;
 let vitesseScrolling = 1;
 let acceleration = 1.0002;
 
+let graviteChoisie = 1.0;
+
 let hauteurNiveau = 20;
 let longeurNiveau = 100;
 

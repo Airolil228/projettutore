@@ -49,30 +49,89 @@ canvas
     display: block;
 }
 
-#startButton {
+/*___lobby panel___*/
+#lobbyPanel {
     position: absolute;
-    top: 5%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 10;
+    background: rgba(27, 30, 85, 0.82);
+    border-radius: 1.5rem;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+}
+
+#graviteSelector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.graviteLabel {
+    color: var(--texte);
+    font: 700 0.85rem/1.2 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+#graviteBoutons {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.graviteBtn {
+    padding: 0.45rem 0.9rem;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--texte);
+    font: 600 0.82rem/1.2 "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, transform 100ms ease;
+}
+
+.graviteBtn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.graviteBtn:active {
+    transform: scale(0.96);
+}
+
+.graviteBtn.actif {
+    background: linear-gradient(135deg, var(--accent_bleu), var(--accent_vert));
+    border-color: transparent;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+#startButton {
+    padding: 0.9rem 2.2rem;
     border: none;
     border-radius: 999px;
     background: linear-gradient(135deg, var(--accent_bleu), var(--accent_vert));
     color: var(--texte);
     font: 700 1rem/1.2 "Segoe UI", system-ui, sans-serif;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     cursor: pointer;
-    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
-    z-index: 10;
+    transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 #startButton:hover {
-    transform: translate(-50%, -50%) scale(1.03);
-    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.24);
+    transform: scale(1.04);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
 }
 
 #startButton:active {
-    transform: translate(-50%, -50%) scale(0.98);
+    transform: scale(0.97);
 }
 
 /*___qrCode___*/
