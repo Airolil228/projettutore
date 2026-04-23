@@ -247,10 +247,10 @@ function boucleJeu() {
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
         jeu = ENCOUR;
-
+        
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
-        //niveau.ajouterPlateformes(2);
+        niveau.ajouterPlateformes();
         niveau.trousPlateforme();
         niveau.chargerCarte();
     }
