@@ -89,7 +89,7 @@ class Perso {
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
-            friction: 0,
+            friction: configJeu.friction,
             frictionAir: 0,
             collisionFilter: {
                 category: 0x0002,
