@@ -11,14 +11,20 @@ body
 .commande
 {
     height : 100%;
-    margin: 2vw;
+    margin-top:15vh;
     display: grid;
     grid-template-columns: 0.5fr 3fr 1fr 2fr 0.5fr;
-    grid-template-rows: 1fr 2fr 3fr;
+    grid-template-rows: 1fr 2fr 1fr;
 }
 
 .commande > .b_deplacement:nth-child(1) { grid-column: 2; }
 .commande > .b_deplacement:nth-child(2) { grid-column: 4; }
+
+.commande > .b_deplacement
+{
+    justify-self: center;
+    align-self: center;
+}
 
 /*___parametres globaux des boutons___*/
 button, img {
@@ -93,6 +99,11 @@ button img:active
     transform: rotate(180deg);
 }
 
+.commande > .b_deplacement:nth-child(1)
+{
+    align-self: center
+}
+
 #b_droite
 {
     border-left: none;
@@ -130,7 +141,7 @@ button img:active
     top: 0;
     left: 0;
     display: grid;
-    padding-bottom: 50px;
+    padding-bottom: 20vh;
     grid-template-columns: 2fr 1fr 4fr 1fr 2fr;
     grid-template-rows: 3fr 6fr;
     align-items: start;
@@ -283,3 +294,27 @@ button img:active
 {
   z-index: 3;
 }
+
+/*___Mode portrait___*/
+@media (orientation: portrait) {
+  .commande {
+    grid-template-columns: 1fr;      /* une seule colonne */
+    grid-template-rows: 1fr 1fr;     /* haut: gauche/droite, bas: saut */
+    margin-top: 0;
+    justify-items: center;
+    align-items: center;
+  }
+
+  .commande > .b_deplacement:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    width: 90%;
+  }
+
+  .commande > .b_deplacement:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    width: 55%; 
+  }
+}
+

@@ -1,7 +1,6 @@
+//bouton de plein écran
 const boutonFullscreen = document.getElementById("plein_ecran");
 const imageFullscreen = boutonFullscreen.querySelector("img");
-const boutonAide = document.getElementById("aide");
-const textesAide = document.querySelectorAll(".texte-aide");
 
 function majIconeFullscreen() {
     if (document.fullscreenElement) {
@@ -25,6 +24,11 @@ boutonFullscreen.addEventListener("click", async() => {
 
 document.addEventListener("fullscreenchange", majIconeFullscreen);
 
+
+// Gestion du bouton d'aide
+const boutonAide = document.getElementById("aide");
+const textesAide = document.querySelectorAll(".texte-aide");
+
 boutonAide.addEventListener("click", function() {
     textesAide.forEach(function (texte) {
         if (texte.style.display === "none") {
@@ -35,3 +39,13 @@ boutonAide.addEventListener("click", function() {
         }
     });
 }); 
+
+// Gestion d'affichage de l'avatar
+socket.on('sprite', (data) => {
+    if(data === undefined)
+    {
+        return ;      
+    }
+
+    document.getElementById('sprite').src = data;
+});

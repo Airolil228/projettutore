@@ -20,7 +20,7 @@ function envoyer(direction) {
     }
     
     console.log("Client : commande envoyée :", direction, "pour", num);
-    socket.emit("mouvement", `${direction};${num}`);
+    socket.emit('mouvement', `${direction};${num}`);
 }
 
 window.envoyer = envoyer;
