@@ -74,13 +74,14 @@ class Perso {
     constructor(x, y, largeur, hauteur, id) {
         this.largeur = largeur;
         this.hauteur = hauteur;
-        this.vitesse = 5;
+        console.log("Config de personnage :", configJeu);
+        this.vitesse = configJeu.vitesseDeplacement;
         this.auSol = true;
         this.contactsSol = 0;
         this.estMort = false;
         this.invulnerable = false;
         this.id = id;
-        this.sautMax = 1;
+        this.sautMax = configJeu.sautMax;
         this.sautsRestants = this.sautMax;
         this.direction = "droite";
 
@@ -88,7 +89,7 @@ class Perso {
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
-            friction: 0,
+            friction: configJeu.friction,
             frictionAir: 0,
             collisionFilter: {
                 category: 0x0002,
@@ -139,6 +140,7 @@ class Perso {
             y: -this.vitesse * 2
         });
         this.sautsRestants -= 1;
+        console.log("Joueur " + this.id + " saute, sauts restants :", this.sautsRestants);
     }
 
     arreterDeplacementHorizontal() {
@@ -167,6 +169,8 @@ class Perso {
 
         Body.setVelocity(this.corp, { x: 0, y: 0 });
         this.supprimer();
+
+        
     }
 
     respawn() {

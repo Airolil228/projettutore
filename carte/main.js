@@ -1,6 +1,7 @@
 //Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
+configJeu = null;
 var positionCamera = 0;
 let tempsDebutJeu = 0;
 const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
@@ -61,6 +62,34 @@ socket.on("connect", () => {
     console.log("Jeu : connecte au serveur !");
     socket.emit("jeu_connecte");
 });
+socket.on("config", (config) => {
+    console.log("Jeu : config reçue du serveur", config);
+    configJeu = config;
+    if (typeof config.vitesseScrolling === 'number') {
+        vitesseScrolling = config.vitesseScrolling;
+    }
+    if (typeof config.acceleration === 'number') {
+        acceleration = config.acceleration;
+    }
+    if (typeof config.hauteurNiveau === 'number' && typeof config.longeurNiveau === 'number') {
+        if (config.hauteurNiveau !== hauteurNiveau || config.longeurNiveau !== longeurNiveau) {
+            hauteurNiveau = config.hauteurNiveau;
+            longeurNiveau = config.longeurNiveau;
+            niveau = new Niveau(longeurNiveau, hauteurNiveau);
+        }
+    }
+    // Mettre à jour la friction de tous les obstacles et personnages existants
+    const allBodies = Composite.allBodies(engine.world);
+    allBodies.forEach(body => {
+        if (body.collisionFilter.category === 0x0001) { // Obstacles
+            body.friction = config.friction;
+            body.frictionStatic = 0;
+        } else if (body.collisionFilter.category === 0x0002) { // Personnages
+            body.friction = config.friction;
+            body.frictionAir = 0;
+        }
+    });
+});
 
 function demaragedujeu(){
     jeu = START;
@@ -86,8 +115,10 @@ Events.on(engine, "collisionStart", (event) => {
             }
 
             const autreBody = toucheA ? bodyB : bodyA;
+            const collisionNormal = pair.collision && pair.collision.normal;
+            const contactBas = collisionNormal && ((toucheA && collisionNormal.y > 0) || (toucheB && collisionNormal.y < 0));
 
-            if (estCollisionAvec(autreBody, sol)) {
+            if (estCollisionAvec(autreBody, sol) && !contactBas) {
                 joueur.contactsSol += 1;
                 joueur.auSol = true;
                 joueur.ReinitialiserSaut();
@@ -104,7 +135,7 @@ Events.on(engine, "collisionStart", (event) => {
                     continue;
                 }
 
-                if (estObstacleSol(obs)) {
+                if (estObstacleSol(obs) && !contactBas) {
                     joueur.contactsSol += 1;
                     joueur.auSol = true;
                     joueur.ReinitialiserSaut();
@@ -163,7 +194,6 @@ Events.on(engine, "collisionEnd", (event) => {
 });
 
 socket.on("jeu_mouv", (message) => {
-    console.log("Message recu :", message);
 
     const [data, id] = message.split(";");
 
@@ -192,7 +222,7 @@ socket.on("jeu_mouv", (message) => {
     if (data === "g_up") gauche[id] = false;
     if (data === "d_up") droite[id] = false;
 
-    if (data === "s_down" && joueur.auSol && !joueur.estMort) {
+    if (data === "s_down" && !joueur.estMort) {
         joueur.Sauter();
         joueur.contactsSol = 0;
         joueur.auSol = false;
@@ -224,6 +254,9 @@ function boucleJeu() {
 
         // Deplacement bloque si mort
         if (joueur.estMort) {
+            if(jeu == LOBBY_ENCOUR){
+                joueur.respawn();
+            }
             continue;
         }
 
