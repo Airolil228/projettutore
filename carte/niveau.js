@@ -284,7 +284,7 @@ class Niveau {
             return dernierCase;
         }
     }
-    
+
     chargerCarte() {
         var debut = 0;
         var fin = this.longueur;
