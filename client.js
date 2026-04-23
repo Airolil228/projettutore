@@ -1,4 +1,4 @@
-const socket = io("http://192.168.1.2:3001", {});
+const socket = io("http://10.137.42.127:3001", {});
 
 let num = null;
 
@@ -19,7 +19,7 @@ function envoyer(direction) {
     }
     
     console.log("Client : commande envoyée :", direction, "pour", num);
-    socket.emit("mouvement", `${direction};${num}`);
+    socket.emit('mouvement', `${direction};${num}`);
 }
 
 window.envoyer = envoyer;

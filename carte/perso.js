@@ -8,7 +8,7 @@ class Perso {
             "humain.png",
             "golem.png",
             "kiwi.png"
-        ]
+        ];
 
         const accessoires = [
             "casque_viking.png",
@@ -39,6 +39,33 @@ class Perso {
         ).then(b64 => {
             this.sprite[0] = b64;
             this.corp.render.sprite.texture = this.sprite[0];
+            
+            // Création de l'image regard à gauche
+            const img = new Image();
+            // Dès que l'image à fini de charger faire...
+            img.onload = () => {
+                // Création de la feuille de dessin
+                const canvas = document.createElement("canvas");
+                // Récupération de l'outis de dessin/le crayon en 2D
+                const ctx = canvas.getContext("2d");
+                
+                // Détermination des dimmensions de l'espace de dessin
+                canvas.width = img.width;
+                canvas.height = img.height;
+                
+                // Inversion de l'image
+                ctx.translate(canvas.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(img, 0, 0);
+                
+                // On transforme le canvas en b64
+                this.sprite[1] = canvas.toDataURL();
+            };
+            // Lancement du chargement de l'image
+            img.src = b64;
+
+            /*envoie du sprite de base ainsi que l'id du joueur*/
+            socket.emit("sprite-client", `${this.id}#${b64}`);
         });
 
 
@@ -47,20 +74,22 @@ class Perso {
     constructor(x, y, largeur, hauteur, id) {
         this.largeur = largeur;
         this.hauteur = hauteur;
-        this.vitesse = 5;
+        console.log("Config de personnage :", configJeu);
+        this.vitesse = configJeu.vitesseDeplacement;
         this.auSol = true;
         this.contactsSol = 0;
         this.estMort = false;
         this.invulnerable = false;
         this.id = id;
-        this.sautMax = 1;
+        this.sautMax = configJeu.sautMax;
         this.sautsRestants = this.sautMax;
+        this.direction = "droite";
 
         this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
             restitution: 0,
             inertia: Infinity,
-            friction: 0,
+            friction: configJeu.friction,
             frictionAir: 0,
             collisionFilter: {
                 category: 0x0002,
@@ -75,6 +104,11 @@ class Perso {
     deplacerAGauche() {
         if (this.estMort) return;
 
+        if (this.direction == "droite"){
+            this.corp.render.sprite.texture = this.sprite[1];
+            this.direction = "gauche";
+        }
+
         Body.setVelocity(this.corp, {
             x: -this.vitesse,
             y: this.corp.velocity.y
@@ -83,6 +117,12 @@ class Perso {
 
     deplacerADroite() {
         if (this.estMort) return;
+
+        if (this.direction == "gauche"){
+            this.corp.render.sprite.texture = this.sprite[0];
+            this.direction = "droite";
+        }
+
 
         Body.setVelocity(this.corp, {
             x: this.vitesse,
@@ -100,6 +140,7 @@ class Perso {
             y: -this.vitesse * 2
         });
         this.sautsRestants -= 1;
+        console.log("Joueur " + this.id + " saute, sauts restants :", this.sautsRestants);
     }
 
     arreterDeplacementHorizontal() {
@@ -128,6 +169,8 @@ class Perso {
 
         Body.setVelocity(this.corp, { x: 0, y: 0 });
         this.supprimer();
+
+        
     }
 
     respawn() {

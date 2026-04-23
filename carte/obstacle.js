@@ -18,7 +18,7 @@ class Obstacle {
 
         if (type > 1)
         {
-            couleur = '#3fcc3f';
+            couleur = '#cecece';
         }
         else if (type < 0)
         {
@@ -44,7 +44,7 @@ class Obstacle {
                     {x: x+(largeur-a), y: y+hauteur}
                 ],
                 {
-                    friction: 0,
+                    friction: configJeu ? configJeu.friction : 0.1,
                     frictionStatic: 0,
                     collisionFilter: {
                         category: 0x0001,
@@ -58,7 +58,7 @@ class Obstacle {
                 x, y, 
                 largeur, hauteur,
                 {
-                    friction: 0, 
+                    friction: configJeu ? configJeu.friction : 0.1, 
                     frictionStatic: 0,
                     collisionFilter: {
                         category: 0x0001,
