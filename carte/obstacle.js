@@ -18,7 +18,7 @@ class Obstacle {
 
         if (type > 1)
         {
-            couleur = '#3fcc3f';
+            couleur = '#cecece';
         }
         else if (type < 0)
         {
