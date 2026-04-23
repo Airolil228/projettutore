@@ -8,7 +8,7 @@ class Perso {
             "humain.png",
             "golem.png",
             "kiwi.png"
-        ]
+        ];
 
         const accessoires = [
             "casque_viking.png",
