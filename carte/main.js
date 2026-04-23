@@ -78,7 +78,19 @@ socket.on("config", (config) => {
             niveau = new Niveau(longeurNiveau, hauteurNiveau);
         }
     }
+    // Mettre à jour la friction de tous les obstacles et personnages existants
+    const allBodies = Composite.allBodies(engine.world);
+    allBodies.forEach(body => {
+        if (body.collisionFilter.category === 0x0001) { // Obstacles
+            body.friction = config.friction;
+            body.frictionStatic = 0;
+        } else if (body.collisionFilter.category === 0x0002) { // Personnages
+            body.friction = config.friction;
+            body.frictionAir = 0;
+        }
+    });
 });
+
 function demaragedujeu(){
     jeu = START;
 }
@@ -103,8 +115,10 @@ Events.on(engine, "collisionStart", (event) => {
             }
 
             const autreBody = toucheA ? bodyB : bodyA;
+            const collisionNormal = pair.collision && pair.collision.normal;
+            const contactBas = collisionNormal && ((toucheA && collisionNormal.y > 0) || (toucheB && collisionNormal.y < 0));
 
-            if (estCollisionAvec(autreBody, sol)) {
+            if (estCollisionAvec(autreBody, sol) && !contactBas) {
                 joueur.contactsSol += 1;
                 joueur.auSol = true;
                 joueur.ReinitialiserSaut();
@@ -121,7 +135,7 @@ Events.on(engine, "collisionStart", (event) => {
                     continue;
                 }
 
-                if (estObstacleSol(obs)) {
+                if (estObstacleSol(obs) && !contactBas) {
                     joueur.contactsSol += 1;
                     joueur.auSol = true;
                     joueur.ReinitialiserSaut();
