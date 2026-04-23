@@ -273,8 +273,12 @@ function boucleJeu() {
         vitesseScrolling = 0;
         niveau.creerFin();
         niveau.chargerCarte();
-        jeu = END_ENCOUR;
+        
+        setTimeout(() => {
+            jeu = LOBBY;
+        }, 15000);
     }
+
     
     requestAnimationFrame(boucleJeu);
 }
