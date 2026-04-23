@@ -9,38 +9,56 @@
 	</head>
 	<body>
 		<div class="nav">
-			<button id="plein_ecran" type="button">
-				<img src = "/images/icones/expand-solid-full.svg" alt="fullscreen" draggable="false">
-			</button>
-		</div>
-		<div class="commande">
-			<div class="b_deplacement">
-				<button id="b_gauche" type="button" 
-				onpointerdown="envoyer('g_down')"
-				onpointerup="envoyer('g_up')"
-				onpointerleave="envoyer('g_up')"
-				>
-					<img src="/images/icones/angle-left-solid-full.svg" alt="gauche" draggable="false">
+			<div class="aide-bas">
+				<button id="aide" type="button">
+					<img src="/images/icones/question-solid-full.svg" alt="aide" draggable="false">
 				</button>
-				<button id="b_droite" type="button" 
-				onpointerdown="envoyer('d_down')"
-				onpointerup="envoyer('d_up')"
-				onpointerleave="envoyer('d_up')">
-					<img src="/images/icones/angle-right-solid-full.svg" alt="droite" draggable="false">
-				</button>
+				<p class="texte-aide" style="display: none">Aide</p>
 			</div>
-
-			<div class="b_deplacement">
-				<button id="b_saut" type="button" 
-				onpointerdown="envoyer('s_down')"
-				onpointerup="envoyer('s_up')"
-				onpointerleave="envoyer('s_up')">
-					<img src="/images/icones/arrow-up-solid-full.svg" alt="saut" draggable="false">
+			<div id="avatar">
+				<img id="sprite" src="/sprite-personnage" alt="aide" draggable="false">
+			</div>
+			<div class="aide-bas">
+				<button id="plein_ecran" type="button">
+					<img src="/images/icones/expand-solid-full.svg" alt="fullscreen" draggable="false">
 				</button>
+				<p class="texte-aide" style="display: none">Plein écran</p>
+			</div>
+		</div>
+		<div class="commande">			
+			<div class="b_deplacement">
+				<div class="aide-haut">
+					<p class="texte-aide" style="display: none">Se déplacer</p>
+					<button id="b_gauche" type="button" 
+					onpointerdown="envoyer('g_down')"
+					onpointerup="envoyer('g_up')"
+					onpointerleave="envoyer('g_up')"
+					>
+						<img src="/images/icones/angle-left-solid-full.svg" alt="gauche" draggable="false">
+					</button>
+
+					<button id="b_droite" type="button" 
+						onpointerdown="envoyer('d_down')"
+						onpointerup="envoyer('d_up')"
+						onpointerleave="envoyer('d_up')">
+						<img src="/images/icones/angle-right-solid-full.svg" alt="droite" draggable="false">
+					</button>
+				</div>
+			</div>
+			<div class="b_deplacement">
+				<div class="aide-haut">
+					<p class="texte-aide" style="display: none">Sauter</p>
+					<button id="b_saut" type="button" 
+					onpointerdown="envoyer('s_down')"
+					onpointerup="envoyer('s_up')"
+					onpointerleave="envoyer('s_up')">
+						<img src="/images/icones/arrow-up-solid-full.svg" alt="saut" draggable="false">
+					</button>
+				</div>
 			</div>
 		</div>
 		<script src="/node_modules/socket.io/client-dist/socket.io.js"></script>
-		<script src="/manette/manette.js"></script>
 		<script src="/client.js"></script>
+		<script src="/manette/manette.js"></script>
 	</body>
 </html>

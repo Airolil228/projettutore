@@ -12,11 +12,10 @@ const epaisseurBordure = 50;
 const hauteurSol = hauteurFenetre-epaisseurBordure;
 
 /*___Niveau___*/
-
 let START = 0;
 let LOBBY = 1;
-let END = 2;
-let ENCOUR = 3;
+let END   = 2;
+let ENCOUR      = 3;
 let LOBBY_ENCOUR = 4;
 
 let configJeu = {
@@ -46,6 +45,7 @@ let largeurObstacle = hauteurObstacle;
 let SOL = 1;
 let BASE = 2;
 let POINTES = -1;
+let LAVE = -2; 
 
 // Perso
 let hauteurPerso = hauteurObstacle + hauteurObstacle/10;
@@ -64,7 +64,7 @@ render = Render.create({
     }
 });
 render.bounds.min = {x:0, y:0};
-render.bounds.max = {x:largeurFenetre, y:hauteurFenetre};
+render.bounds.max = {x:largeurFenetre,y:hauteurFenetre};
 runner = Runner.create();
 
 

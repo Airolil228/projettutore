@@ -1,5 +1,5 @@
-// Creation du personnage
-let niveau = new Niveau(longeurNiveau, hauteurNiveau);
+//Creation du personnage
+const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
 configJeu = null;
 var positionCamera = 0;
@@ -17,8 +17,9 @@ murGauche.type = POINTES;
 const murDroit = new Obstacle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
                                    epaisseurBordure, hauteurFenetre, {isStatic: true});
 
-const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, 
-                            largeurFenetre, epaisseurBordure, {isStatic: true});
+const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2,largeurFenetre, epaisseurBordure, {isStatic: true});
+
+
 sol.type = POINTES;
 const joueurs = [];
 const gauche = [];
@@ -265,8 +266,11 @@ function boucleJeu() {
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
         jeu = ENCOUR;
+
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
+        niveau.ajouterPlateformes(2);
+        niveau.trousPlateforme();
         niveau.chargerCarte();
     }
     if(jeu == ENCOUR){

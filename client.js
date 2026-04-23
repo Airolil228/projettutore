@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 const socket = io("http://10.82.181.127:3001", {});
+=======
+
+const socket = io("http://172.17.36.155:3001", {});
+>>>>>>> dev
 
 let num = null;
 
@@ -17,9 +22,9 @@ function envoyer(direction) {
         console.warn("Client : ID joueur non reçu, commande ignorée :", direction);
         return;
     }
-
+    
     console.log("Client : commande envoyée :", direction, "pour", num);
-    socket.emit("mouvement", `${direction};${num}`);
+    socket.emit('mouvement', `${direction};${num}`);
 }
 
 window.envoyer = envoyer;

@@ -24,7 +24,9 @@ class Obstacle {
         {
             couleur = '#ee3434';
         }
+        
 
+        
         // Corps physique Matter.js
         if(type == POINTES)
         {
