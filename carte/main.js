@@ -295,12 +295,24 @@ function boucleJeu() {
 
             if (positionCamera >= maxCameraX) {
                 positionCamera = maxCameraX;
-                jeu = LOBBY;
+                jeu = END;
             } else {
                 vitesseScrolling *= acceleration;
             }
         }
     }
+    if (jeu == END){  
+        positionCamera = 0;
+        vitesseScrolling = 0;
+        niveau.creerFin();
+        niveau.chargerCarte();
+        
+        setTimeout(() => {
+            jeu = LOBBY;
+        }, 15000);
+    }
+
+    
     requestAnimationFrame(boucleJeu);
 }
 
