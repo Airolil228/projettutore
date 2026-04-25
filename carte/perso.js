@@ -7,7 +7,12 @@ class Perso {
         const personnage = [
             "humain.png",
             "golem.png",
-            "kiwi.png"
+            "kiwi.png",
+            "cochon.png",
+            "slime.png",
+            "orc.png",
+            "canard.png",
+            "fantome.png"
         ];
 
         const accessoires = [
