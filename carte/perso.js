@@ -89,6 +89,10 @@ class Perso {
         this.sautMax = configJeu.sautMax;
         this.sautsRestants = this.sautMax;
         this.direction = "droite";
+        
+        this.distancePacourue = 0;
+        
+        this.estClasse = false;
 
         this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {
