@@ -4,6 +4,7 @@
     color-scheme: light;
     --fond: #8BC081;
     --primaire: #2C2F74;
+    --primaire-transparent: #2C2F7480;
     --accent_vert: #2C8557;
     --accent_bleu: #434d94;
     --accent_jaune: #FDF7C1;
@@ -84,4 +85,16 @@ canvas
     width: clamp(120px, 12vw, 260px);
     height: auto;
     z-index: 1000;
+}
+
+/*__classement__*/
+#classement {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%);
+    z-index: 2000;
+    color: var(--texte);
+    background-color: var(--primaire-transparent);
+    
 }
