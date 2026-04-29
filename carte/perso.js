@@ -86,6 +86,8 @@ class Perso {
         this.direction = "droite";
         
         this.distancePacourue = 0;
+        
+        this.estClasse = false;
 
         this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {

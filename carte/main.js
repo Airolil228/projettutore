@@ -27,6 +27,50 @@ const droite = [];
 const socket = io("http://localhost:3001");
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
 
+let classementFinal = [];
+let nbJoueurs = 0;
+let rangActuel;
+
+function calculerNombreJoueurs() {
+    nbJoueurs = 0;
+    for (let i in joueurs) {
+        const joueur = joueurs[i];
+        if (!joueur){
+            continue;
+        }
+        nbJoueurs++;
+    }
+}
+
+function ajouterAuClassement(joueur) {
+    if (!joueur || joueur.estClasse){
+        return;
+    }
+    classementFinal.push({
+        rang: rangActuel,
+        id: joueur.id,
+        x: joueur.corp.position.x
+    });
+    joueur.estClasse = true;
+    rangActuel--;
+}
+
+function reinitClassement() {
+    classementFinal = [];
+    for (const i in joueurs) {
+        const joueur = joueurs[i];
+        if (!joueur){
+            continue;
+        }
+        joueur.estClasse = false;
+    }
+}
+
+function tuerJoueur(joueur) {
+    joueur.mort();
+    ajouterAuClassement(joueur);
+}
+
 function estCollisionAvec(body, obstacle) {
     return obstacle && (body === obstacle.corp || body.parent === obstacle.corp);
 }
@@ -126,7 +170,7 @@ Events.on(engine, "collisionStart", (event) => {
             }
 
             if (estCollisionAvec(autreBody, murGauche) && estObstacleMortel(murGauche) && !joueur.invulnerable) {
-                joueur.mort();
+                tuerJoueur(joueur);
                 continue;
             }
 
@@ -142,7 +186,7 @@ Events.on(engine, "collisionStart", (event) => {
                 }
 
                 if (estObstacleMortel(obs) && !joueur.invulnerable) {
-                    joueur.mort();
+                    tuerJoueur(joueur);
                 }
 
                 break;
@@ -230,7 +274,7 @@ socket.on("jeu_mouv", (message) => {
 
     // Mort recue d'un autre client
     if (data === "mort" && !joueur.estMort) {
-        joueur.mort();
+        tuerJoueur(joueur);
     }
 });
 
@@ -248,7 +292,7 @@ function boucleJeu() {
 
         // Mort par chute dans un trou
         if (!joueur.estMort && joueur.corp.position.y > SEUIL_MORT_CHUTE) {
-            joueur.mort();
+            tuerJoueur(joueur);
             continue;
         }
 
@@ -286,6 +330,11 @@ function boucleJeu() {
         niveau.ajouterPlateformes(2);
         niveau.trousPlateforme();
         niveau.chargerCarte();
+        
+        reinitClassement();
+        calculerNombreJoueurs();
+        rangActuel = nbJoueurs;
+        
     }
     if(jeu == ENCOUR){
         const maxCameraX = Math.max(0, largeurObstacle * niveau.longueur - largeurFenetre);
@@ -294,6 +343,26 @@ function boucleJeu() {
             positionCamera += vitesseScrolling;
 
             if (positionCamera >= maxCameraX) {
+                const survivants = Object.values(joueurs)
+                    .filter(joueur => joueur && !joueur.estMort)
+                    .sort((a, b) => b.corp.position.x - a.corp.position.x);
+                survivants.forEach((joueur, indice) => {
+                    classementFinal.push({
+                        rang: indice + 1,
+                        id: joueur.id,
+                        x: joueur.corp.position.x
+                    });
+                });
+
+                classementFinal.sort((a,b) => a.rang - b.rang);
+                classementFinal.forEach((joueur) => {
+                    console.log(
+                        "rang:", joueur.rang,
+                        "id:", joueur.id,
+                        "x:", joueur.x
+                    );
+                });
+
                 positionCamera = maxCameraX;
                 jeu = END;
             } else {
