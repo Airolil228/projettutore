@@ -47,7 +47,8 @@ const server = createServer((req, res) => {
   else if (req.url.startsWith("/images/") ||
            req.url.startsWith("/manette/") ||
            req.url.startsWith("/node_modules/") ||
-          req.url.startsWith("/carte/")) {
+           req.url.startsWith("/carte/") ||
+           req.url.startsWith("/son/")) {
     const chemin = "." + req.url;
     const extension = path.extname(chemin);
     
@@ -62,6 +63,9 @@ const server = createServer((req, res) => {
     }
     else if (extension === ".html") {
       res.setHeader("Content-Type", "text/html");
+    }
+    else if (extension === ".mp3") {
+      res.setHeader("Content-Type", "audio/mpeg");
     }
     res.end(fs.readFileSync(chemin));
   }

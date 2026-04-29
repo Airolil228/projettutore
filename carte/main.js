@@ -137,6 +137,9 @@ socket.on("config", (config) => {
 
 function demaragedujeu(){
     jeu = START;
+    let musique = document.getElementById("musique");
+    musique.src = "/son/musique_par_defaut.mp3";
+    musique.play();
 }
 
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
@@ -314,6 +317,7 @@ function boucleJeu() {
     }
     niveau.afficherCarte(positionCamera);
     if(jeu == LOBBY){
+        document.getElementById("musique").pause();
         positionCamera = 0;
         niveau.creerLobby();
         niveau.chargerCarte();
@@ -324,10 +328,10 @@ function boucleJeu() {
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
         jeu = ENCOUR;
-
+        
         niveau.genererSol(10, 15);
         niveau.ajouterPointes(20);
-        niveau.ajouterPlateformes(2);
+        niveau.ajouterPlateformes();
         niveau.trousPlateforme();
         niveau.chargerCarte();
         
@@ -365,6 +369,8 @@ function boucleJeu() {
 
                 positionCamera = maxCameraX;
                 jeu = END;
+                document.getElementById("musique").src = "/son/victoire.mp3";
+                document.getElementById("musique").play();
             } else {
                 vitesseScrolling *= acceleration;
             }

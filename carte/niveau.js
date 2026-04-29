@@ -166,7 +166,7 @@ class Niveau {
     // Renvoie les coordonnées d’un trou (début, fin) ainsi que sa taille
     coordTrous() {
         let nbTrous = 0;
-        const yBas = this.hauteur-1;
+        const yBas = this.hauteur - 1;
         const coordTrou = [];
 
         let tailleTrou = 0;
@@ -177,7 +177,7 @@ class Niveau {
             const colonneTrou = (this.carte[i][yBas] !== SOL);
 
             if (colonneTrou && debutTrou === -1) {
-                debutTrou = i;                
+                debutTrou = i;
             } else if (!colonneTrou && debutTrou !== -1) {
                 coordTrou.push({
                     XYcorrd: [debutTrou, i - 1],
@@ -204,22 +204,53 @@ class Niveau {
         return coordTrou;
     }
 
-    ajouterPlateformes(pourcentage) {
-        pourcentage = pourcentage / 100;
-        var borneSup = 15;
-        var borneInf = 5;
+    //Construire la chaine des plateformes en zig zag 
+    // à partir de la plateforme initiale
+    ajouterPlateformes() {
+        var taillePlateformeMin = 2;
+        var taillePlateformeMax = 4; 
+        var taillePlateforme = 5; 
 
-        // Génération aleatoire des plateformes sur la map entière
-        for (var i = 0; i < this.longueur - 2; i++) {
-            for (var j = 0; j < this.hauteur; j++) {
-                if (this.hauteur - borneSup < j && this.hauteur - borneInf > j) {
-                    if ((this.carte[i][j] === 0) && (this.carte[i + 1][j] === 0) && (this.carte[i + 2][j] === 0)) {
-                        if (Math.random() < pourcentage) {
-                            this.carte[i][j] = BASE;
-                            this.carte[i + 1][j] = BASE;
-                        }
-                    }
-                }
+        var constuireBas = false; // drapeau pour descendre  ou non 
+
+        // Distance verticale entre les plateformes
+        var borneMinVer = 3; 
+        var borneMaxVer = 5; 
+        
+        //idem mais horizentale
+        var borneMinHor = 5; 
+        var borneMaxHor = 7; 
+        
+        //Tant qu'on a pas dépassé la longeur de la map 
+        var DerniereCase = this.construirePlateforme(10, 10, taillePlateforme); 
+
+        // Tant qu'on ne déborde 
+        // DerniereCase.x !== -1 => il n'y a pas de débordemment de la carte et 
+        // DerniereCase.x < this.longueur fin de la carte
+        while (DerniereCase.x !== -1 && DerniereCase.x < this.longueur) {
+            var espaceMinHor = Math.floor(Math.random() * (borneMaxHor - borneMinHor + 1)) + borneMinHor;
+            var espaceMinVer = Math.floor(Math.random() * (borneMaxVer - borneMinVer + 1)) + borneMinVer;
+            
+            var nouvellePositionX = DerniereCase.x + espaceMinHor;
+            var nouvellePositionY = DerniereCase.y + espaceMinVer;
+
+            if(constuireBas) {
+                nouvellePositionY = DerniereCase.y + espaceMinVer;
+            } else {
+                nouvellePositionY = DerniereCase.y - espaceMinVer;
+            }
+
+            constuireBas = !constuireBas;
+
+            // Protection pour ne pas sortir de la carte (on peut ajouster les valeurs si besoin)
+            if (nouvellePositionY < 3) nouvellePositionY = 3;
+            if (nouvellePositionY > this.hauteur - 5) nouvellePositionY = this.hauteur - 5;
+
+            if (nouvellePositionX + taillePlateforme <= this.longueur) {
+                taillePlateforme = Math.floor(Math.random() * (taillePlateformeMax - taillePlateformeMin + 1)) + taillePlateformeMin;
+                DerniereCase = this.construirePlateforme(nouvellePositionX, nouvellePositionY, taillePlateforme);
+            } else {
+                break;
             }
         }
     }
@@ -227,18 +258,31 @@ class Niveau {
     // Place la plateforme au milieu d’un trou
     trousPlateforme() {
         var coordTrous = this.coordTrous();
-        var hauteurPlateforme = 15; 
-        
+        var hauteurPlateforme = 7; // hauteur à laquelle la plateforme va être placée (en cases)
+
         coordTrous.forEach(({ XYcorrd, tailleTrou }) => {
-            if (tailleTrou > 3){
-                 var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
-                
-                 this.carte[milleuX][hauteurPlateforme] = BASE;
-                 this.carte[milleuX+1][hauteurPlateforme] = BASE;
+            if (tailleTrou > 3) {
+                var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
+                this.construirePlateforme(milleuX, this.hauteur - hauteurPlateforme, 2);
             }
 
-            });
+        });
+    }
 
+    // Construit la plateforme sur la coordonnée (i, j) avec la tailleP en horizontale
+    // renvoie les coordonnées de la dernière case placée 
+    construirePlateforme(i, j, tailleP) {
+        var dernierCase = { x: -1, y: -1 };
+        if (i >= 0 && j >= 0 && this.longueur >= i + tailleP && this.hauteur > j) {
+            for (let index = 0; index < tailleP; index++) {
+                this.carte[i + index][j] = BASE;
+            }
+            dernierCase = { x: i + tailleP, y: j }
+            return dernierCase;
+        } else {
+            console.log("Debordement de l'espace");
+            return dernierCase;
+        }
     }
 
     chargerCarte() {
