@@ -73,6 +73,21 @@ function afficherClassementFinal() {
     const classement = document.getElementById("classement");
     classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
     let i = 0;
+    
+    /*on trie avat d'affciher*/
+    classementFinal.sort((a,b) => a.rang - b.rang);
+    /*affichage console*/
+    /*
+    classementFinal.forEach((joueur) => {
+        console.log(
+            "rang:", joueur.rang,
+            "id:", joueur.id,
+            "x:", joueur.x,
+            "avatar:", joueur.avatar
+        );
+    });
+    */
+    
     classementFinal.forEach((joueur) => {
         if (i < 10){
             const ligne = document.createElement("div");
@@ -406,18 +421,7 @@ function boucleJeu() {
                         x: joueur.corp.position.x,
                         avatar: joueur.sprite[0]
                     });
-                });
-
-                classementFinal.sort((a,b) => a.rang - b.rang);
-                classementFinal.forEach((joueur) => {
-                    console.log(
-                        "rang:", joueur.rang,
-                        "id:", joueur.id,
-                        "x:", joueur.x,
-                        "avatar:", joueur.avatar
-                    );
-                });
-                
+                });                
                 positionCamera = maxCameraX;
                 jeu = END;
                 document.getElementById("musique").src = "/son/victoire.mp3";
@@ -428,6 +432,7 @@ function boucleJeu() {
         }
     }
     if (jeu == END){  
+        jeu = END_ENCOUR;
         positionCamera = 0;
         vitesseScrolling = 0;
         niveau.creerFin();
