@@ -15,17 +15,28 @@ const hauteurSol = hauteurFenetre-epaisseurBordure;
 let START = 0;
 let LOBBY = 1;
 let END   = 2;
-let ENCOUR      = 3;
+let ENCOUR = 3;
 let LOBBY_ENCOUR = 4;
 let END_ENCOUR = 6;
 
-let vitesseScrolling = 1;
-let acceleration = 1.0002;
+let configJeu = {
+    vitesseDeplacement: 5,
+    vitesseSaut: 10,
+    sautMax: 1,
+    vitesseScrolling: 1,
+    acceleration: 1.0012,
+    hauteurNiveau: 20,
+    longeurNiveau: 100,
+    friction: 0.1
+};
 
 let graviteChoisie = 1.0;
 
-let hauteurNiveau = 20;
-let longeurNiveau = 100;
+let vitesseScrolling = configJeu.vitesseScrolling;
+let acceleration = configJeu.acceleration;
+
+let hauteurNiveau = configJeu.hauteurNiveau;
+let longeurNiveau = configJeu.longeurNiveau;
 
 // Obstacle
 

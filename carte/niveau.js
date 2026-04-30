@@ -116,9 +116,6 @@ class Niveau {
         for (let i = 0; i < 39; i++) {
             this.carte[i][19] = SOL;
         }
-
-
-
     }
 
     creerFin() {
@@ -170,7 +167,7 @@ class Niveau {
     // Renvoie les coordonnées d’un trou (début, fin) ainsi que sa taille
     coordTrous() {
         let nbTrous = 0;
-        const yBas = this.hauteur-1;
+        const yBas = this.hauteur - 1;
         const coordTrou = [];
 
         let tailleTrou = 0;
@@ -181,7 +178,7 @@ class Niveau {
             const colonneTrou = (this.carte[i][yBas] !== SOL);
 
             if (colonneTrou && debutTrou === -1) {
-                debutTrou = i;                
+                debutTrou = i;
             } else if (!colonneTrou && debutTrou !== -1) {
                 coordTrou.push({
                     XYcorrd: [debutTrou, i - 1],
@@ -208,22 +205,53 @@ class Niveau {
         return coordTrou;
     }
 
-    ajouterPlateformes(pourcentage) {
-        pourcentage = pourcentage / 100;
-        var borneSup = 15;
-        var borneInf = 5;
+    //Construire la chaine des plateformes en zig zag 
+    // à partir de la plateforme initiale
+    ajouterPlateformes() {
+        var taillePlateformeMin = 2;
+        var taillePlateformeMax = 4; 
+        var taillePlateforme = 5; 
 
-        // Génération aleatoire des plateformes sur la map entière
-        for (var i = 0; i < this.longueur - 2; i++) {
-            for (var j = 0; j < this.hauteur; j++) {
-                if (this.hauteur - borneSup < j && this.hauteur - borneInf > j) {
-                    if ((this.carte[i][j] === 0) && (this.carte[i + 1][j] === 0) && (this.carte[i + 2][j] === 0)) {
-                        if (Math.random() < pourcentage) {
-                            this.carte[i][j] = BASE;
-                            this.carte[i + 1][j] = BASE;
-                        }
-                    }
-                }
+        var constuireBas = false; // drapeau pour descendre  ou non 
+
+        // Distance verticale entre les plateformes
+        var borneMinVer = 3; 
+        var borneMaxVer = 5; 
+        
+        //idem mais horizentale
+        var borneMinHor = 5; 
+        var borneMaxHor = 7; 
+        
+        //Tant qu'on a pas dépassé la longeur de la map 
+        var DerniereCase = this.construirePlateforme(10, 10, taillePlateforme); 
+
+        // Tant qu'on ne déborde 
+        // DerniereCase.x !== -1 => il n'y a pas de débordemment de la carte et 
+        // DerniereCase.x < this.longueur fin de la carte
+        while (DerniereCase.x !== -1 && DerniereCase.x < this.longueur) {
+            var espaceMinHor = Math.floor(Math.random() * (borneMaxHor - borneMinHor + 1)) + borneMinHor;
+            var espaceMinVer = Math.floor(Math.random() * (borneMaxVer - borneMinVer + 1)) + borneMinVer;
+            
+            var nouvellePositionX = DerniereCase.x + espaceMinHor;
+            var nouvellePositionY = DerniereCase.y + espaceMinVer;
+
+            if(constuireBas) {
+                nouvellePositionY = DerniereCase.y + espaceMinVer;
+            } else {
+                nouvellePositionY = DerniereCase.y - espaceMinVer;
+            }
+
+            constuireBas = !constuireBas;
+
+            // Protection pour ne pas sortir de la carte (on peut ajouster les valeurs si besoin)
+            if (nouvellePositionY < 3) nouvellePositionY = 3;
+            if (nouvellePositionY > this.hauteur - 5) nouvellePositionY = this.hauteur - 5;
+
+            if (nouvellePositionX + taillePlateforme <= this.longueur) {
+                taillePlateforme = Math.floor(Math.random() * (taillePlateformeMax - taillePlateformeMin + 1)) + taillePlateformeMin;
+                DerniereCase = this.construirePlateforme(nouvellePositionX, nouvellePositionY, taillePlateforme);
+            } else {
+                break;
             }
         }
     }
@@ -231,64 +259,124 @@ class Niveau {
     // Place la plateforme au milieu d’un trou
     trousPlateforme() {
         var coordTrous = this.coordTrous();
-        var hauteurPlateforme = 15; 
-        
+        var hauteurPlateforme = 7; // hauteur à laquelle la plateforme va être placée (en cases)
+
         coordTrous.forEach(({ XYcorrd, tailleTrou }) => {
-            if (tailleTrou > 3){
-                 var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
-                
-                 this.carte[milleuX][hauteurPlateforme] = BASE;
-                 this.carte[milleuX+1][hauteurPlateforme] = BASE;
+            if (tailleTrou > 3) {
+                var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
+                this.construirePlateforme(milleuX, this.hauteur - hauteurPlateforme, 2);
             }
 
-            });
-
+        });
     }
 
-    chargerCarte() {
-        var debut = 0;
-        var fin = this.longueur;
-        var decalage = 0;
-        var nb_obstacles = 0;
+    // Construit la plateforme sur la coordonnée (i, j) avec la tailleP en horizontale
+    // renvoie les coordonnées de la dernière case placée 
+    construirePlateforme(i, j, tailleP) {
+        var dernierCase = { x: -1, y: -1 };
+        if (i >= 0 && j >= 0 && this.longueur >= i + tailleP && this.hauteur > j) {
+            for (let index = 0; index < tailleP; index++) {
+                this.carte[i + index][j] = BASE;
+            }
+            dernierCase = { x: i + tailleP, y: j }
+            return dernierCase;
+        } else {
+            console.log("Debordement de l'espace");
+            return dernierCase;
+        }
+    }
 
-        if (this.vue && this.vue.length) {
-            for (const obs of this.vue) {
-                if (obs && obs.corp) {
-                    Composite.remove(engine.world, obs.corp);
+    chargerCarte(nomCarte) {
+        if (typeof nomCarte === "undefined" || nomCarte === null) {
+            var debut = 0;
+            var fin = this.longueur;
+            var decalage = 0;
+            var nb_obstacles = 0;
+
+            if (this.vue && this.vue.length) {
+                for (const obs of this.vue) {
+                    if (obs && obs.corp) {
+                        Composite.remove(engine.world, obs.corp);
+                    }
                 }
             }
-        }
 
-        this.vue = []; /*on reset la vue (à améliorer)*/
+            this.vue = []; /*on reset la vue (à améliorer)*/
 
-        for (var i = debut; i < fin; i++) /*on parcours en longueur*/ {
-            for (var j = 0; j < this.hauteur; j++) {
-                if (this.carte[i][j] == 0) {
-                    continue;
+            for (var i = debut; i < fin; i++) /*on parcours en longueur*/ {
+                for (var j = 0; j < this.hauteur; j++) {
+                    if (this.carte[i][j] == 0) {
+                        continue;
+                    }
+
+                    this.vue[nb_obstacles] = new Obstacle(
+                        (i * largeurObstacle) + decalage,
+                        j * hauteurObstacle + epaisseurBordure / 2,
+                        largeurObstacle,
+                        hauteurObstacle,
+                        this.carte[i][j]
+                    );
+
+                    const obs = this.vue[nb_obstacles];
+                    if (this.carte[i][j] === SOL) {
+                        obs.corp.label = "sol";
+                        obs.corp.isGround = true;
+                    }
+
+                    if (this.carte[i][j] === BASE) {
+                        obs.corp.label = "sol";
+                        obs.corp.isGround = true;
+                    }
+
+                    nb_obstacles++;
                 }
-
-                this.vue[nb_obstacles] = new Obstacle(
-                    (i * largeurObstacle) + decalage,
-                    j * hauteurObstacle + epaisseurBordure / 2,
-                    largeurObstacle,
-                    hauteurObstacle,
-                    this.carte[i][j]
-                );
-
-                const obs = this.vue[nb_obstacles];
-                if (this.carte[i][j] === SOL) {
-                    obs.corp.label = "sol";
-                    obs.corp.isGround = true;
-                }
-
-                if (this.carte[i][j] === BASE) {
-                    obs.corp.label = "sol";
-                    obs.corp.isGround = true;
-                }
-
-                nb_obstacles++;
             }
+
+            return Promise.resolve();
         }
+
+        const url = `/save/${encodeURIComponent(nomCarte)}.json`;
+        return fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Erreur de chargement: ${response.status} ${response.statusText}`);
+                }
+                const contentType = response.headers.get("content-type") || "";
+                return response.text().then(text => {
+                    if (!contentType.includes("application/json")) {
+                        throw new Error(`Contenu non JSON pour ${url} : ${text}`);
+                    }
+                    try {
+                        return JSON.parse(text);
+                    } catch (e) {
+                        throw new Error(`JSON invalide pour ${url} : ${text}`);
+                    }
+                });
+            })
+            .then(data => {
+                this.carte = data;
+                this.chargerCarte();
+            })
+            .catch(error => {
+                console.error("Impossible de charger la carte", nomCarte, error);
+                // Fallback to default generation
+                this.genererSol(10, 15);
+                this.ajouterPointes(20);
+                this.ajouterPlateformes();
+                this.trousPlateforme();
+                this.chargerCarte();
+            });
+    }
+
+
+    sauvegarderCarte(nomCarte) {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.carte));
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", nomCarte+".json");
+        document.body.appendChild(downloadAnchorNode); // required for firefox
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
     }
 
     afficherCarte(x) {
