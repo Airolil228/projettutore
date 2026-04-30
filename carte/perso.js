@@ -44,7 +44,9 @@ class Perso {
         ).then(b64 => {
             this.sprite[0] = b64;
             this.corp.render.sprite.texture = this.sprite[0];
-            
+            this.corp.render.sprite.xScale = this.largeur/40;
+            this.corp.render.sprite.yScale = this.hauteur/44;
+
             // Création de l'image regard à gauche
             const img = new Image();
             // Dès que l'image à fini de charger faire...
