@@ -80,9 +80,9 @@ canvas
 #qrcode 
 {
     position: fixed;
-    top: clamp(16px, 2vw, 40px);
-    left: clamp(16px, 2vw, 40px);
-    width: clamp(120px, 12vw, 260px);
+    top: 1vw;
+    left: 1vw;
+    width: 20vw;
     height: auto;
     z-index: 1000;
 }
