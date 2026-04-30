@@ -22,6 +22,7 @@ const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2,l
 
 sol.type = POINTES;
 const joueurs = [];
+let nbJoueursVivants;
 const gauche = [];
 const droite = [];
 const socket = io("http://localhost:3001");
@@ -169,6 +170,7 @@ function demaragedujeu(){
     let musique = document.getElementById("musique");
     musique.src = "/son/musique_par_defaut.mp3";
     musique.play();
+    nbJoueursVivants = 0;
 }
 
 //se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
@@ -316,6 +318,7 @@ socket.on("disconnect", () => {
 
 // Seuil en dessous duquel le joueur est considere tombe dans un trou
 function boucleJeu() {
+    nbJoueursVivants = 0;
     for (const i in joueurs) {
         const joueur = joueurs[i];
         if (!joueur) {
@@ -325,6 +328,10 @@ function boucleJeu() {
         // Mort par chute dans un trou
         if (!joueur.estMort && joueur.corp.position.y > SEUIL_MORT_CHUTE) {
             tuerJoueur(joueur);
+            if(jeu == ENCOUR)
+            {
+                nbJoueursVivants -= 1;
+            }
             continue;
         }
 
@@ -334,6 +341,9 @@ function boucleJeu() {
                 joueur.respawn();
             }
             continue;
+        }
+        else{
+            nbJoueursVivants += 1;
         }
 
         if (gauche[i]) {
@@ -421,7 +431,11 @@ function boucleJeu() {
         }, 15000);
     }
 
-    
+    if(jeu == ENCOUR && nbJoueursVivants <=0)
+    {
+        jeu = END;
+    }
+
     requestAnimationFrame(boucleJeu);
 }
 
