@@ -121,6 +121,14 @@ class Niveau {
 
     }
 
+    ajouterLigneArrivee() {
+        const col = this.longueur - 3;
+        for (let j = 0; j <= 14; j++) {
+            this.carte[col][j] = ARRIVEE;
+            this.carte[col + 1][j] = ARRIVEE;
+        }
+    }
+
     ajouterPointes(pourcentage) {
         const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
         pourcentage = pourcentage / 100;

@@ -35,8 +35,9 @@ let largeurObstacle = hauteurObstacle;
 //Types de obstacle
 let SOL = 1;
 let BASE = 2;
+let ARRIVEE = 5;
 let POINTES = -1;
-let LAVE = -2; 
+let LAVE = -2;
 
 // Perso
 let hauteurPerso = hauteurObstacle + hauteurObstacle/10;

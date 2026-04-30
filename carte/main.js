@@ -1,6 +1,10 @@
 //Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
+let partieTerminee = false;
+let numeroJoueur = {};
+let prochainNumero = 1;
+const SEUIL_ARRIVEE = (longeurNiveau - 3) * largeurObstacle;
 var positionCamera = 0;
 let tempsDebutJeu = 0;
 const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
@@ -43,6 +47,10 @@ function creerJoueurSiAbsent(id) {
         return joueurs[id];
     }
 
+    if (!numeroJoueur[id]) {
+        numeroJoueur[id] = prochainNumero++;
+    }
+
     joueurs[id] = new Perso(
         largeurFenetre / 2,
         hauteurFenetre / 4,
@@ -55,6 +63,20 @@ function creerJoueurSiAbsent(id) {
     droite[id] = false;
 
     return joueurs[id];
+}
+
+function declencherVictoire(id) {
+    partieTerminee = true;
+    const num = numeroJoueur[id] || '?';
+    document.getElementById('overlayFin__message').textContent = `Joueur ${num} gagne ! 🏆`;
+    document.getElementById('overlayFin').style.display = 'flex';
+    jeu = END;
+}
+
+function retourLobby() {
+    document.getElementById('overlayFin').style.display = 'none';
+    partieTerminee = false;
+    jeu = LOBBY;
 }
 
 socket.on("connect", () => {
@@ -235,6 +257,12 @@ function boucleJeu() {
             continue;
         }
 
+        // Detection ligne d'arrivee
+        if (jeu === ENCOUR && !partieTerminee && joueur.corp.position.x >= SEUIL_ARRIVEE) {
+            declencherVictoire(i);
+            continue;
+        }
+
         if (gauche[i]) {
             joueur.deplacerAGauche();
         } else if (droite[i]) {
@@ -259,6 +287,7 @@ function boucleJeu() {
         jeu = ENCOUR;
 
         niveau.genererSol(10, 15);
+        niveau.ajouterLigneArrivee();
         niveau.ajouterPointes(20);
         niveau.ajouterPlateformes(2);
         niveau.trousPlateforme();
@@ -272,7 +301,12 @@ function boucleJeu() {
 
             if (positionCamera >= maxCameraX) {
                 positionCamera = maxCameraX;
-                jeu = LOBBY;
+                if (!partieTerminee) {
+                    partieTerminee = true;
+                    document.getElementById('overlayFin__message').textContent = 'Aucun survivant...';
+                    document.getElementById('overlayFin').style.display = 'flex';
+                    jeu = END;
+                }
             } else {
                 vitesseScrolling *= acceleration;
             }
