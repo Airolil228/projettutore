@@ -142,7 +142,7 @@ io.on('connection', (socket) => {
     classement.forEach((joueur) => {
       Object.keys(map).forEach((socketId) => {
         if (map[socketId] == joueur.id) {
-          io.to(socketId).emit("rang-final", joueur.rang);
+          io.to(socketId).emit("rang-final", joueur.rang, joueur.nbJoueurs);
         }
       });
     });

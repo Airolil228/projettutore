@@ -441,7 +441,8 @@ function boucleJeu() {
         
         socket.emit("classement-final", classementFinal.map(joueur => ({
             id: joueur.id,
-            rang: joueur.rang
+            rang: joueur.rang,
+            nbJoueurs: nbJoueurs
         })));
         
         setTimeout(() => {

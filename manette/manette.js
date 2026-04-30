@@ -51,11 +51,11 @@ socket.on('sprite', (data) => {
 });
 
 // Gestion du rang
-socket.on("rang-final", (rang) => {
+socket.on("rang-final", (rang, nbJoueurs) => {
     const popup = document.getElementById("popup-rang");
     const rangFinal = document.getElementById("rang-final");
     
-    rangFinal.textContent =  '#'+rang;
+    rangFinal.textContent =  '#'+rang+'/'+nbJoueurs;
     popup.classList.remove("cacher");
     
     setTimeout(() => {
