@@ -430,6 +430,11 @@ function boucleJeu() {
         niveau.chargerCarte();
         afficherClassementFinal();
         
+        socket.emit("classement-final", classementFinal.map(joueur => ({
+            id: joueur.id,
+            rang: joueur.rang
+        })));
+        
         setTimeout(() => {
             jeu = LOBBY;
             supprimerClassementFinal();

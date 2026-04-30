@@ -49,3 +49,9 @@ socket.on('sprite', (data) => {
 
     document.getElementById('sprite').src = data;
 });
+
+// Gestion du rang
+
+socket.on("rang-final", (rang) => {
+   document.getElementById("rang-final").textContent =  '#'+rang;
+});

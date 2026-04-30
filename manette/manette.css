@@ -318,3 +318,8 @@ button img:active
   }
 }
 
+/*___Affichage du Classement___*/
+
+#rang-final {
+    position: absolute;
+}
