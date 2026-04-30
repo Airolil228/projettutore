@@ -214,15 +214,17 @@ class Niveau {
         var constuireBas = false; // drapeau pour descendre  ou non 
 
         // Distance verticale entre les plateformes
-        var borneMinVer = 3; 
-        var borneMaxVer = 5; 
+        var borneMinVer = 2; 
+        var borneMaxVer = 3; 
         
         //idem mais horizentale
-        var borneMinHor = 5; 
-        var borneMaxHor = 7; 
+        var borneMinHor = 3; 
+        var borneMaxHor = 4; 
         
         //Tant qu'on a pas dépassé la longeur de la map 
+        this.construirePlateforme(5,13, taillePlateforme);
         var DerniereCase = this.construirePlateforme(10, 10, taillePlateforme); 
+
 
         // Tant qu'on ne déborde 
         // DerniereCase.x !== -1 => il n'y a pas de débordemment de la carte et 
@@ -265,7 +267,6 @@ class Niveau {
                 var milleuX = parseInt((XYcorrd[1] + XYcorrd[0]) / 2);
                 this.construirePlateforme(milleuX, this.hauteur - hauteurPlateforme, 2);
             }
-
         });
     }
 
