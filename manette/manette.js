@@ -44,14 +44,21 @@ boutonAide.addEventListener("click", function() {
 socket.on('sprite', (data) => {
     if(data === undefined)
     {
-        return ;      
+        return ;   
     }
 
     document.getElementById('sprite').src = data;
 });
 
 // Gestion du rang
-
 socket.on("rang-final", (rang) => {
-   document.getElementById("rang-final").textContent =  '#'+rang;
+    const popup = document.getElementById("popup-rang");
+    const rangFinal = document.getElementById("rang-final");
+    
+    rangFinal.textContent =  '#'+rang;
+    popup.classList.remove("cacher");
+    
+    setTimeout(() => {
+        popup.classList.add("cacher");
+    }, 15000);
 });
