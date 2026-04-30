@@ -50,7 +50,8 @@ function ajouterAuClassement(joueur) {
     classementFinal.push({
         rang: rangActuel,
         id: joueur.id,
-        x: joueur.corp.position.x
+        x: joueur.corp.position.x,
+        avatar: joueur.sprite[0]
     });
     joueur.estClasse = true;
     rangActuel--;
@@ -65,6 +66,34 @@ function reinitClassement() {
         }
         joueur.estClasse = false;
     }
+}
+
+function afficherClassementFinal() {
+    const classement = document.getElementById("classement");
+    classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
+    let i = 0;
+    classementFinal.forEach((joueur) => {
+        if (i < 10){
+            const ligne = document.createElement("div");
+
+            const rang = document.createElement("span");
+            rang.textContent = joueur.rang + ". ";
+
+            const avatar = document.createElement("img");
+            avatar.src = joueur.avatar;
+
+            ligne.appendChild(rang);
+            ligne.appendChild(avatar);
+
+            classement.appendChild(ligne);
+            i++;
+        }
+    });
+}
+
+function supprimerClassementFinal() {
+    const classement = document.getElementById("classement");
+    classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
 }
 
 function tuerJoueur(joueur) {
@@ -346,6 +375,7 @@ function boucleJeu() {
         niveau.chargerCarte();
         
         reinitClassement();
+        supprimerClassementFinal();
         calculerNombreJoueurs();
         rangActuel = nbJoueurs;
         
@@ -364,7 +394,8 @@ function boucleJeu() {
                     classementFinal.push({
                         rang: indice + 1,
                         id: joueur.id,
-                        x: joueur.corp.position.x
+                        x: joueur.corp.position.x,
+                        avatar: joueur.sprite[0]
                     });
                 });
 
@@ -373,10 +404,11 @@ function boucleJeu() {
                     console.log(
                         "rang:", joueur.rang,
                         "id:", joueur.id,
-                        "x:", joueur.x
+                        "x:", joueur.x,
+                        "avatar:", joueur.avatar
                     );
                 });
-
+                
                 positionCamera = maxCameraX;
                 jeu = END;
                 document.getElementById("musique").src = "/son/victoire.mp3";
@@ -391,9 +423,11 @@ function boucleJeu() {
         vitesseScrolling = 0;
         niveau.creerFin();
         niveau.chargerCarte();
+        afficherClassementFinal();
         
         setTimeout(() => {
             jeu = LOBBY;
+            supprimerClassementFinal();
         }, 15000);
     }
 
