@@ -25,7 +25,8 @@ const joueurs = [];
 let nbJoueursVivants;
 const gauche = [];
 const droite = [];
-const socket = io("http://localhost:3001");
+const socketServerUrl = window.location.protocol === "file:" ? "http://10.14.108.127:3001" : window.location.origin;
+const socket = io(socketServerUrl);
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
 
 let classementFinal = [];
@@ -338,12 +339,20 @@ function boucleJeu() {
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
         jeu = ENCOUR;
-        
-        niveau.genererSol(10, 15);
-        niveau.ajouterPointes(20);
-        niveau.ajouterPlateformes();
-        niveau.trousPlateforme();
-        niveau.chargerCarte();
+        if(configJeu.chargerNiveau){
+            niveau.chargerCarte(configJeu.nomNiveauCharger);
+        } else {
+            niveau.genererSol(10, 15);
+            niveau.ajouterPointes(20);
+            niveau.ajouterPlateformes();
+            niveau.trousPlateforme();
+            niveau.chargerCarte();
+
+        }
+
+        if(configJeu.sauvegarderNiveau){
+            niveau.sauvegarderCarte(configJeu.nomNiveau);
+        }
         
         reinitClassement();
         calculerNombreJoueurs();
