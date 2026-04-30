@@ -400,6 +400,8 @@ function boucleJeu() {
     if(jeu == ENCOUR && nbJoueursVivants <=0)
     {
         jeu = END;
+        document.getElementById("musique").src = "/son/victoire.mp3";
+        document.getElementById("musique").play();
     }
 
     requestAnimationFrame(boucleJeu);
