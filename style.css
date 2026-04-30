@@ -89,12 +89,38 @@ canvas
 
 /*__classement__*/
 #classement {
-    position: absolute;
-    top: 20%;
-    left: 50%;
-    transform: translate(-50%);
-    z-index: 2000;
-    color: var(--texte);
-    background-color: var(--primaire-transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     
+    position: absolute;
+    top: 10vw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    
+    width: 50vw;
+    
+    color: var(--texte);
+    background-color: var(--primaire-transparent);   
+}
+
+#classement > div {
+    position: relative;
+    width: 100%;
+    border: 2px solid var(--primaire);
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+
+#classement > div span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#classement > div img {
+    display: block;
 }
