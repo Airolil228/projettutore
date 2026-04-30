@@ -1,3 +1,7 @@
+html, body {
+    color-scheme: only light;
+}
+
 body 
 {
     display: grid;
