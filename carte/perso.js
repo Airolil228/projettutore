@@ -7,7 +7,12 @@ class Perso {
         const personnage = [
             "humain.png",
             "golem.png",
-            "kiwi.png"
+            "kiwi.png",
+            "cochon.png",
+            "slime.png",
+            "orc.png",
+            "canard.png",
+            "fantome.png"
         ];
 
         const accessoires = [
@@ -39,7 +44,9 @@ class Perso {
         ).then(b64 => {
             this.sprite[0] = b64;
             this.corp.render.sprite.texture = this.sprite[0];
-            
+            this.corp.render.sprite.xScale = this.largeur/40;
+            this.corp.render.sprite.yScale = this.hauteur/44;
+
             // Création de l'image regard à gauche
             const img = new Image();
             // Dès que l'image à fini de charger faire...
@@ -84,6 +91,10 @@ class Perso {
         this.sautMax = configJeu.sautMax;
         this.sautsRestants = this.sautMax;
         this.direction = "droite";
+        
+        this.distancePacourue = 0;
+        
+        this.estClasse = false;
 
         this.genererApparence();
         this.corp = Bodies.rectangle(x, y, largeur, hauteur, {

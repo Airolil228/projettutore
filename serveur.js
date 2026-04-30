@@ -39,6 +39,11 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync("./carte/carte.html"));
   }
+  else if (req.url.startsWith("/save/")) {
+    const chemin = "./carte" + req.url;
+    res.setHeader("Content-Type", "application/json");
+    res.end(fs.readFileSync(chemin));
+  }
   else if (req.url === "/matter.js") {
     res.setHeader("Content-Type", "application/javascript");
     res.end(fs.readFileSync("./matter.js"));
@@ -47,7 +52,8 @@ const server = createServer((req, res) => {
   else if (req.url.startsWith("/images/") ||
            req.url.startsWith("/manette/") ||
            req.url.startsWith("/node_modules/") ||
-          req.url.startsWith("/carte/")) {
+           req.url.startsWith("/carte/") ||
+           req.url.startsWith("/son/")) {
     const chemin = "." + req.url;
     const extension = path.extname(chemin);
     
@@ -62,6 +68,9 @@ const server = createServer((req, res) => {
     }
     else if (extension === ".html") {
       res.setHeader("Content-Type", "text/html");
+    }
+    else if (extension === ".mp3") {
+      res.setHeader("Content-Type", "audio/mpeg");
     }
     res.end(fs.readFileSync(chemin));
   }

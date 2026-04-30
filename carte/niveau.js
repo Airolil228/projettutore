@@ -286,50 +286,97 @@ class Niveau {
         }
     }
 
-    chargerCarte() {
-        var debut = 0;
-        var fin = this.longueur;
-        var decalage = 0;
-        var nb_obstacles = 0;
+    chargerCarte(nomCarte) {
+        if (typeof nomCarte === "undefined" || nomCarte === null) {
+            var debut = 0;
+            var fin = this.longueur;
+            var decalage = 0;
+            var nb_obstacles = 0;
 
-        if (this.vue && this.vue.length) {
-            for (const obs of this.vue) {
-                if (obs && obs.corp) {
-                    Composite.remove(engine.world, obs.corp);
+            if (this.vue && this.vue.length) {
+                for (const obs of this.vue) {
+                    if (obs && obs.corp) {
+                        Composite.remove(engine.world, obs.corp);
+                    }
                 }
             }
-        }
 
-        this.vue = []; /*on reset la vue (à améliorer)*/
+            this.vue = []; /*on reset la vue (à améliorer)*/
 
-        for (var i = debut; i < fin; i++) /*on parcours en longueur*/ {
-            for (var j = 0; j < this.hauteur; j++) {
-                if (this.carte[i][j] == 0) {
-                    continue;
+            for (var i = debut; i < fin; i++) /*on parcours en longueur*/ {
+                for (var j = 0; j < this.hauteur; j++) {
+                    if (this.carte[i][j] == 0) {
+                        continue;
+                    }
+
+                    this.vue[nb_obstacles] = new Obstacle(
+                        (i * largeurObstacle) + decalage,
+                        j * hauteurObstacle + epaisseurBordure / 2,
+                        largeurObstacle,
+                        hauteurObstacle,
+                        this.carte[i][j]
+                    );
+
+                    const obs = this.vue[nb_obstacles];
+                    if (this.carte[i][j] === SOL) {
+                        obs.corp.label = "sol";
+                        obs.corp.isGround = true;
+                    }
+
+                    if (this.carte[i][j] === BASE) {
+                        obs.corp.label = "sol";
+                        obs.corp.isGround = true;
+                    }
+
+                    nb_obstacles++;
                 }
-
-                this.vue[nb_obstacles] = new Obstacle(
-                    (i * largeurObstacle) + decalage,
-                    j * hauteurObstacle + epaisseurBordure / 2,
-                    largeurObstacle,
-                    hauteurObstacle,
-                    this.carte[i][j]
-                );
-
-                const obs = this.vue[nb_obstacles];
-                if (this.carte[i][j] === SOL) {
-                    obs.corp.label = "sol";
-                    obs.corp.isGround = true;
-                }
-
-                if (this.carte[i][j] === BASE) {
-                    obs.corp.label = "sol";
-                    obs.corp.isGround = true;
-                }
-
-                nb_obstacles++;
             }
+
+            return Promise.resolve();
         }
+
+        const url = `/save/${encodeURIComponent(nomCarte)}.json`;
+        return fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Erreur de chargement: ${response.status} ${response.statusText}`);
+                }
+                const contentType = response.headers.get("content-type") || "";
+                return response.text().then(text => {
+                    if (!contentType.includes("application/json")) {
+                        throw new Error(`Contenu non JSON pour ${url} : ${text}`);
+                    }
+                    try {
+                        return JSON.parse(text);
+                    } catch (e) {
+                        throw new Error(`JSON invalide pour ${url} : ${text}`);
+                    }
+                });
+            })
+            .then(data => {
+                this.carte = data;
+                this.chargerCarte();
+            })
+            .catch(error => {
+                console.error("Impossible de charger la carte", nomCarte, error);
+                // Fallback to default generation
+                this.genererSol(10, 15);
+                this.ajouterPointes(20);
+                this.ajouterPlateformes();
+                this.trousPlateforme();
+                this.chargerCarte();
+            });
+    }
+
+
+    sauvegarderCarte(nomCarte) {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.carte));
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", nomCarte+".json");
+        document.body.appendChild(downloadAnchorNode); // required for firefox
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
     }
 
     afficherCarte(x) {
