@@ -71,6 +71,7 @@ function reinitClassement() {
 
 function afficherClassementFinal() {
     const classement = document.getElementById("classement");
+    classement.classList.remove("cacher");
     classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
     let i = 0;
     
@@ -110,6 +111,7 @@ function afficherClassementFinal() {
 function supprimerClassementFinal() {
     const classement = document.getElementById("classement");
     classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
+    classement.classList.add("cacher");
 }
 
 function tuerJoueur(joueur) {
