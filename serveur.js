@@ -39,6 +39,11 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync("./carte/carte.html"));
   }
+  else if (req.url.startsWith("/save/")) {
+    const chemin = "./carte" + req.url;
+    res.setHeader("Content-Type", "application/json");
+    res.end(fs.readFileSync(chemin));
+  }
   else if (req.url === "/matter.js") {
     res.setHeader("Content-Type", "application/javascript");
     res.end(fs.readFileSync("./matter.js"));
