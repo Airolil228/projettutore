@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Paramètres du jeu</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body id="menuPage">
+    <h2>Configuration du jeu</h2>
+    <div id="menuContainer">
+        <form onsubmit="event.preventDefault(); valider();">
+
+            <label>Gravité :</label>
+            <select id="gravite">
+                <option value="0.3">🌙 Lunaire</option>
+                <option value="0.6">Légère</option>
+                <option value="1.0" selected>Normale</option>
+                <option value="1.8">Forte</option>
+                <option value="3.0">⚡ Jupiter</option>
+            </select><br><br>
+
+            <label>Vitesse de déplacement :</label>
+            <input type="number" id="vitesseDeplacement" value="5"><br><br>
+
+            <label>Vitesse de saut :</label>
+            <input type="number" id="vitesseSaut" value="10"><br><br>
+
+            <label>Saut max :</label>
+            <input type="number" id="sautMax" value="1"><br><br>
+
+            <label>Vitesse scrolling :</label>
+            <input type="number" id="vitesseScrolling" value="1"><br><br>
+
+            <label>Accélération :</label>
+            <input type="number" step="0.0001" id="acceleration" value="1.0002"><br><br>
+
+            <label>Friction :</label>
+            <input type="number" step="0.01" id="friction" value="0.1"><br><br>
+
+            <button type="submit">Valider</button>
+        </form>
+    </div>
+    <script src="../node_modules/socket.io/client-dist/socket.io.js"></script>
+    <script src="/carte/menu.js"></script>
+</body>
+</html>

@@ -29,6 +29,10 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync("./carte/carte.html"));
   }
+  else if (req.url === "/menu") {
+    res.setHeader("Content-Type", "text/html");
+    res.end(fs.readFileSync("./carte/menu.html"));
+  }
   else if (req.url === "/matter.js") {
     res.setHeader("Content-Type", "application/javascript");
     res.end(fs.readFileSync("./matter.js"));
@@ -84,6 +88,10 @@ io.on('connection', (socket) => {
 
   socket.on('mouvement', (data) => {
     socket.broadcast.emit('jeu_mouv', data);
+  });
+
+  socket.on('config', (data) => {
+    io.emit("config_recu", data);
   });
 
   socket.on('jeu_connecte', () => {

@@ -16,13 +16,9 @@ class Obstacle {
         this.hauteur = hauteur;
         this.type = type;
 
-        if (type === ARRIVEE)
+        if (type > 1)
         {
-            couleur = '#f5c518';
-        }
-        else if (type > 1)
-        {
-            couleur = '#3fcc3f';
+            couleur = '#cecece';
         }
         else if (type < 0)
         {

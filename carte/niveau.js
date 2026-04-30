@@ -121,6 +121,30 @@ class Niveau {
 
     }
 
+    creerFin() {
+        this.reinitialiserCarte();
+        const centre = Math.floor(largeurFenetre / (2 * largeurObstacle));
+
+        for (let x = centre - 4; x <= centre + 4; x++) {
+            for (let y = 12; y <= 18; y++) {
+                this.carte[x][y] = BASE;
+            }
+        }
+        for (let x = centre - 9; x <= centre - 5; x++) {
+            for (let y = 15; y <= 18; y++) {
+                this.carte[x][y] = BASE;
+            }
+        }
+        for (let x = centre + 5; x <= centre + 9; x++) {
+            for (let y = 16; y <= 18; y++) {
+                this.carte[x][y] = BASE;
+            }
+        }
+        for (let i = 0; i < 39; i++) {
+            this.carte[i][19] = SOL;
+        }
+    }
+
     ajouterLigneArrivee() {
         const col = this.longueur - 3;
         for (let j = 0; j <= 14; j++) {

@@ -1,34 +1,92 @@
 //Creation du personnage
 const niveau = new Niveau(longeurNiveau, hauteurNiveau);
 let jeu = LOBBY;
-let partieTerminee = false;
-let numeroJoueur = {};
-let prochainNumero = 1;
-const SEUIL_ARRIVEE = (longeurNiveau - 3) * largeurObstacle;
+let nbJoueursVivants;
 var positionCamera = 0;
 let tempsDebutJeu = 0;
 const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
+const SEUIL_ARRIVEE = (longeurNiveau - 3) * largeurObstacle;
+
+let classementFinal = [];
+let nbJoueurs = 0;
+let rangActuel;
+
 /*___ Bordures de la carte ___*/
-// Plafond - centré en x, collé en haut
-const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2, 
+const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2,
                             largeurFenetre, epaisseurBordure, {isStatic: true});
-//Mur gauche - centré en y, collé à gauche
 const murGauche = new Obstacle(-epaisseurBordure/2, hauteurFenetre/2,
                                    epaisseurBordure, hauteurFenetre, {isStatic: true});
 murGauche.type = POINTES;
-//Mur droit - centré en y, collé à gauche
 const murDroit = new Obstacle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
                                    epaisseurBordure, hauteurFenetre, {isStatic: true});
 
-const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2,largeurFenetre, epaisseurBordure, {isStatic: true});
-
-
+const sol = new Obstacle(largeurFenetre/2, hauteurFenetre + epaisseurBordure/2, largeurFenetre, epaisseurBordure, {isStatic: true});
 sol.type = POINTES;
+
 const joueurs = [];
 const gauche = [];
 const droite = [];
 const socket = io("http://localhost:3001");
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
+
+function calculerNombreJoueurs() {
+    nbJoueurs = 0;
+    for (let i in joueurs) {
+        if (joueurs[i]) nbJoueurs++;
+    }
+}
+
+function ajouterAuClassement(joueur) {
+    if (!joueur || joueur.estClasse) return;
+    classementFinal.push({
+        rang: rangActuel,
+        id: joueur.id,
+        x: joueur.corp.position.x,
+        avatar: joueur.sprite[0]
+    });
+    joueur.estClasse = true;
+    rangActuel++;
+}
+
+function reinitClassement() {
+    classementFinal = [];
+    for (const i in joueurs) {
+        const joueur = joueurs[i];
+        if (joueur) joueur.estClasse = false;
+    }
+}
+
+function afficherClassementFinal() {
+    const classement = document.getElementById("classement");
+    classement.innerHTML = "";
+    classement.style.display = 'block';
+    let i = 0;
+    classementFinal.sort((a, b) => a.rang - b.rang);
+    classementFinal.forEach((joueur) => {
+        if (i < 10) {
+            const ligne = document.createElement("div");
+            const rang = document.createElement("span");
+            rang.textContent = joueur.rang + ". ";
+            const avatar = document.createElement("img");
+            avatar.src = joueur.avatar;
+            ligne.appendChild(rang);
+            ligne.appendChild(avatar);
+            classement.appendChild(ligne);
+            i++;
+        }
+    });
+}
+
+function supprimerClassementFinal() {
+    const classement = document.getElementById("classement");
+    classement.innerHTML = "";
+    classement.style.display = 'none';
+}
+
+function tuerJoueur(joueur) {
+    joueur.mort();
+    ajouterAuClassement(joueur);
+}
 
 function estCollisionAvec(body, obstacle) {
     return obstacle && (body === obstacle.corp || body.parent === obstacle.corp);
@@ -43,13 +101,7 @@ function estObstacleMortel(obstacle) {
 }
 
 function creerJoueurSiAbsent(id) {
-    if (joueurs[id]) {
-        return joueurs[id];
-    }
-
-    if (!numeroJoueur[id]) {
-        numeroJoueur[id] = prochainNumero++;
-    }
+    if (joueurs[id]) return joueurs[id];
 
     joueurs[id] = new Perso(
         largeurFenetre / 2,
@@ -58,25 +110,11 @@ function creerJoueurSiAbsent(id) {
         hauteurPerso,
         id
     );
-
+    joueurs[id].estClasse = false;
     gauche[id] = false;
     droite[id] = false;
 
     return joueurs[id];
-}
-
-function declencherVictoire(id) {
-    partieTerminee = true;
-    const num = numeroJoueur[id] || '?';
-    document.getElementById('overlayFin__message').textContent = `Joueur ${num} gagne ! 🏆`;
-    document.getElementById('overlayFin').style.display = 'flex';
-    jeu = END;
-}
-
-function retourLobby() {
-    document.getElementById('overlayFin').style.display = 'none';
-    partieTerminee = false;
-    jeu = LOBBY;
 }
 
 socket.on("connect", () => {
@@ -84,36 +122,28 @@ socket.on("connect", () => {
     socket.emit("jeu_connecte");
 });
 
-function choisirGravite(btn) {
-    graviteChoisie = parseFloat(btn.dataset.valeur);
-    document.querySelectorAll('.graviteBtn').forEach(b => b.classList.remove('actif'));
-    btn.classList.add('actif');
-}
+socket.on("config_recu", (config) => {
+    if (config.gravite !== undefined) graviteChoisie = config.gravite;
+});
 
-function demaragedujeu(){
+function demaragedujeu() {
     document.getElementById('lobbyPanel').style.display = 'none';
     engine.gravity.y = graviteChoisie;
     jeu = START;
 }
 
-//se déclanche quand la collision commence entre les deux corps : ici le joueur et le sol
 Events.on(engine, "collisionStart", (event) => {
-    for (const pair of event.pairs) { // On récupère une collision individuel : pair = une collission qui vient de se terminer
-        const bodyA = pair.bodyA; // le corps du joueur OU le corps du sol 
-        const bodyB = pair.bodyB; // idem
+    for (const pair of event.pairs) {
+        const bodyA = pair.bodyA;
+        const bodyB = pair.bodyB;
 
-        for (const i in joueurs) { // on parcourt tous les joueurs pour vérifier s'il y a une collision entre le joueur et le sol 
+        for (const i in joueurs) {
             const joueur = joueurs[i];
-            if (!joueur || joueur.estMort) {
-                continue;
-            }
+            if (!joueur || joueur.estMort) continue;
 
             const toucheA = bodyA === joueur.corp;
             const toucheB = bodyB === joueur.corp;
-
-            if (!toucheA && !toucheB) {
-                continue;
-            }
+            if (!toucheA && !toucheB) continue;
 
             const autreBody = toucheA ? bodyB : bodyA;
 
@@ -125,14 +155,12 @@ Events.on(engine, "collisionStart", (event) => {
             }
 
             if (estCollisionAvec(autreBody, murGauche) && estObstacleMortel(murGauche) && !joueur.invulnerable) {
-                joueur.mort();
+                tuerJoueur(joueur);
                 continue;
             }
 
             for (const obs of niveau.vue) {
-                if (!obs || !estCollisionAvec(autreBody, obs)) {
-                    continue;
-                }
+                if (!obs || !estCollisionAvec(autreBody, obs)) continue;
 
                 if (estObstacleSol(obs)) {
                     joueur.contactsSol += 1;
@@ -141,7 +169,7 @@ Events.on(engine, "collisionStart", (event) => {
                 }
 
                 if (estObstacleMortel(obs) && !joueur.invulnerable) {
-                    joueur.mort();
+                    tuerJoueur(joueur);
                 }
 
                 break;
@@ -157,16 +185,11 @@ Events.on(engine, "collisionEnd", (event) => {
 
         for (const i in joueurs) {
             const joueur = joueurs[i];
-            if (!joueur) {
-                continue;
-            }
+            if (!joueur) continue;
 
             const toucheA = bodyA === joueur.corp;
             const toucheB = bodyB === joueur.corp;
-
-            if (!toucheA && !toucheB) {
-                continue;
-            }
+            if (!toucheA && !toucheB) continue;
 
             const autreBody = toucheA ? bodyB : bodyA;
             let quitteLeSol = estCollisionAvec(autreBody, sol);
@@ -180,7 +203,7 @@ Events.on(engine, "collisionEnd", (event) => {
                 }
             }
 
-            if (quitteLeSol) { // Le joueur quitte le sol
+            if (quitteLeSol) {
                 joueur.contactsSol = Math.max(0, joueur.contactsSol - 1);
                 joueur.auSol = joueur.contactsSol > 0;
 
@@ -203,10 +226,7 @@ socket.on("jeu_mouv", (message) => {
     }
 
     if (data === "joueur_deconnecte") {
-        if (!joueurs[id]) {
-            return;
-        }
-
+        if (!joueurs[id]) return;
         joueurs[id].supprimer();
         delete joueurs[id];
         delete gauche[id];
@@ -228,9 +248,8 @@ socket.on("jeu_mouv", (message) => {
         joueur.auSol = false;
     }
 
-    // Mort recue d'un autre client
     if (data === "mort" && !joueur.estMort) {
-        joueur.mort();
+        tuerJoueur(joueur);
     }
 });
 
@@ -238,41 +257,38 @@ socket.on("disconnect", () => {
     console.log("Jeu : deconnecte du serveur");
 });
 
-// Seuil en dessous duquel le joueur est considere tombe dans un trou
 function boucleJeu() {
+    nbJoueursVivants = 0;
     for (const i in joueurs) {
         const joueur = joueurs[i];
-        if (!joueur) {
-            continue;
-        }
+        if (!joueur) continue;
 
-        // Mort par chute dans un trou
         if (!joueur.estMort && joueur.corp.position.y > SEUIL_MORT_CHUTE) {
-            joueur.mort();
+            tuerJoueur(joueur);
             continue;
         }
 
-        // Deplacement bloque si mort
         if (joueur.estMort) {
+            if (jeu === LOBBY_ENCOUR) joueur.respawn();
             continue;
         }
 
-        // Detection ligne d'arrivee
-        if (jeu === ENCOUR && !partieTerminee && joueur.corp.position.x >= SEUIL_ARRIVEE) {
-            declencherVictoire(i);
-            continue;
+        // Joueur vivant non encore classé
+        if (!joueur.estClasse) nbJoueursVivants++;
+
+        // Ligne d'arrivée
+        if (jeu === ENCOUR && joueur.corp.position.x >= SEUIL_ARRIVEE) {
+            ajouterAuClassement(joueur);
         }
 
-        if (gauche[i]) {
-            joueur.deplacerAGauche();
-        } else if (droite[i]) {
-            joueur.deplacerADroite();
-        } else {
-            joueur.arreterDeplacementHorizontal();
-        }
+        if (gauche[i]) joueur.deplacerAGauche();
+        else if (droite[i]) joueur.deplacerADroite();
+        else joueur.arreterDeplacementHorizontal();
     }
+
     niveau.afficherCarte(positionCamera);
-    if(jeu == LOBBY){
+
+    if (jeu === LOBBY) {
         positionCamera = 0;
         engine.gravity.y = 1;
         niveau.creerLobby();
@@ -280,7 +296,8 @@ function boucleJeu() {
         jeu = LOBBY_ENCOUR;
         document.getElementById('lobbyPanel').style.display = 'flex';
     }
-    if(jeu == START){
+
+    if (jeu === START) {
         positionCamera = 0;
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
@@ -292,26 +309,52 @@ function boucleJeu() {
         niveau.ajouterPlateformes(2);
         niveau.trousPlateforme();
         niveau.chargerCarte();
+
+        reinitClassement();
+        supprimerClassementFinal();
+        calculerNombreJoueurs();
+        rangActuel = 1;
     }
-    if(jeu == ENCOUR){
+
+    if (jeu === ENCOUR) {
         const maxCameraX = Math.max(0, largeurObstacle * niveau.longueur - largeurFenetre);
 
         if (Date.now() - tempsDebutJeu >= COOLDOWN_SCROLLING) {
             positionCamera += vitesseScrolling;
 
             if (positionCamera >= maxCameraX) {
+                // Classer les survivants restants par position x
+                const survivants = Object.values(joueurs)
+                    .filter(j => j && !j.estMort && !j.estClasse)
+                    .sort((a, b) => b.corp.position.x - a.corp.position.x);
+                survivants.forEach(joueur => ajouterAuClassement(joueur));
+
                 positionCamera = maxCameraX;
-                if (!partieTerminee) {
-                    partieTerminee = true;
-                    document.getElementById('overlayFin__message').textContent = 'Aucun survivant...';
-                    document.getElementById('overlayFin').style.display = 'flex';
-                    jeu = END;
-                }
+                jeu = END;
             } else {
                 vitesseScrolling *= acceleration;
             }
         }
     }
+
+    if (jeu === ENCOUR && nbJoueursVivants <= 0) {
+        jeu = END;
+    }
+
+    if (jeu === END) {
+        jeu = END_ENCOUR;
+        positionCamera = 0;
+        vitesseScrolling = 0;
+        niveau.creerFin();
+        niveau.chargerCarte();
+        afficherClassementFinal();
+
+        setTimeout(() => {
+            jeu = LOBBY;
+            supprimerClassementFinal();
+        }, 15000);
+    }
+
     requestAnimationFrame(boucleJeu);
 }
 
