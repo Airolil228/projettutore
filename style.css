@@ -80,9 +80,9 @@ canvas
 #qrcode 
 {
     position: fixed;
-    top: clamp(16px, 2vw, 40px);
-    left: clamp(16px, 2vw, 40px);
-    width: clamp(120px, 12vw, 260px);
+    top: 1vw;
+    left: 1vw;
+    width: 20vw;
     height: auto;
     z-index: 1000;
 }
@@ -94,12 +94,13 @@ canvas
     align-items: center;
     
     position: absolute;
-    top: 10vw;
+    top: 5vw;
     left: 50%;
     transform: translateX(-50%);
     z-index: 2000;
     
     width: 50vw;
+    height: 80vh;
     
     color: var(--texte);
     background-color: var(--primaire-transparent);   
@@ -108,6 +109,7 @@ canvas
 #classement > div {
     position: relative;
     width: 100%;
+    height: 10%;
     border: 2px solid var(--primaire);
     display: flex;
     justify-content: center; 
@@ -123,4 +125,8 @@ canvas
 
 #classement > div img {
     display: block;
+}
+
+.cacher {
+    display: none !important;
 }

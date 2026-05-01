@@ -75,6 +75,7 @@ function reinitClassement() {
 
 function afficherClassementFinal() {
     const classement = document.getElementById("classement");
+    classement.classList.remove("cacher");
     classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
     let i = 0;
     
@@ -114,6 +115,7 @@ function afficherClassementFinal() {
 function supprimerClassementFinal() {
     const classement = document.getElementById("classement");
     classement.innerHTML = ""; //On supprime ce qu'il y'a dans #classement
+    classement.classList.add("cacher");
 }
 
 function tuerJoueur(joueur) {
@@ -378,12 +380,14 @@ function boucleJeu() {
     if(jeu == LOBBY){
         murGauche.largeur = largeurMonstre;
         document.getElementById("musique").pause();
+        document.getElementById("qrcode").classList.remove("cacher");
         positionCamera = 0;
         niveau.creerLobby();
         niveau.chargerCarte();
         jeu = LOBBY_ENCOUR;
     }
     if(jeu == START){
+        document.getElementById("qrcode").classList.add("cacher");
         positionCamera = 0;
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
@@ -445,6 +449,12 @@ function boucleJeu() {
         niveau.creerFin();
         niveau.chargerCarte();
         afficherClassementFinal();
+        
+        socket.emit("classement-final", classementFinal.map(joueur => ({
+            id: joueur.id,
+            rang: joueur.rang,
+            nbJoueurs: nbJoueurs
+        })));
         
         setTimeout(() => {
             jeu = LOBBY;
