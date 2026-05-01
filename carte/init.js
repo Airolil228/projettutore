@@ -54,6 +54,9 @@ let largeurPerso = largeurObstacle;
 
 // Monstre
 let largeurMonstre = 100*hauteurFenetre / 250;
+let tempoAccelarationMonstre = 1/largeurMonstre/2;
+let minPlaceMonstre = -largeurMonstre/4;
+let maxPlaceMonstre = largeurMonstre/2;
 
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();

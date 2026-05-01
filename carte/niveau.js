@@ -402,9 +402,10 @@ class Niveau {
             render.bounds.min.x = x;
             render.bounds.max.x = x + largeurFenetre;
             Matter.Body.setPosition(murDroit.corp, { x: x + largeurFenetre + epaisseurBordure / 2, y: hauteurFenetre / 2 });
-            Matter.Body.setPosition(murGauche.corp, { x: x - epaisseurBordure / 2, y: hauteurFenetre / 2 });
+            Matter.Body.setPosition(murGauche.corp, { x: minPlaceMonstre + x + (maxPlaceMonstre *Math.abs(Math.sin(x*tempoAccelarationMonstre))), y: hauteurFenetre / 2 });
             Matter.Body.setPosition(sol.corp, { x: x + largeurFenetre / 2, y: hauteurFenetre + epaisseurBordure / 2 });
             Matter.Body.setPosition(plafond.corp, { x: x + largeurFenetre / 2, y: -epaisseurBordure / 2 });
+
         }
     }
 }
