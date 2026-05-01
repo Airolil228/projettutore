@@ -127,6 +127,6 @@ canvas
     display: block;
 }
 
-#classement.cacher {
-    display: none;
+.cacher {
+    display: none !important;
 }
