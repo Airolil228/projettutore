@@ -375,12 +375,14 @@ function boucleJeu() {
     niveau.afficherCarte(positionCamera);
     if(jeu == LOBBY){
         document.getElementById("musique").pause();
+        document.getElementById("qrcode").classList.remove("cacher");
         positionCamera = 0;
         niveau.creerLobby();
         niveau.chargerCarte();
         jeu = LOBBY_ENCOUR;
     }
     if(jeu == START){
+        document.getElementById("qrcode").classList.add("cacher");
         positionCamera = 0;
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
