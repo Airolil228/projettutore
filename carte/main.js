@@ -10,9 +10,13 @@ const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
 const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2, 
                             largeurFenetre, epaisseurBordure, {isStatic: true});
 //Mur gauche - centré en y, collé à gauche
-const murGauche = new Obstacle(-epaisseurBordure/2, hauteurFenetre/2,
-                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
+const murGauche = new Obstacle(largeurMonstre/2, hauteurFenetre/2,
+                                   largeurMonstre, hauteurFenetre, {isStatic: true});
+murGauche.corp.render.sprite.texture = "images/sprites/monstre.png";
+murGauche.corp.render.sprite.xScale = murGauche.largeur/100;
+murGauche.corp.render.sprite.yScale = murGauche.hauteur/250;
 murGauche.type = POINTES;
+
 //Mur droit - centré en y, collé à gauche
 const murDroit = new Obstacle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
                                    epaisseurBordure, hauteurFenetre, {isStatic: true});
@@ -372,6 +376,7 @@ function boucleJeu() {
     }
     niveau.afficherCarte(positionCamera);
     if(jeu == LOBBY){
+        murGauche.largeur = largeurMonstre;
         document.getElementById("musique").pause();
         positionCamera = 0;
         niveau.creerLobby();
@@ -424,6 +429,7 @@ function boucleJeu() {
                 });                
                 positionCamera = maxCameraX;
                 jeu = END;
+                Matter.Body.setPosition(murGauche.corp, { x: largeurMonstre / 2, y: hauteurFenetre / 2 });
                 document.getElementById("musique").src = "/son/victoire.mp3";
                 document.getElementById("musique").play();
             } else {
@@ -435,6 +441,7 @@ function boucleJeu() {
         jeu = END_ENCOUR;
         positionCamera = 0;
         vitesseScrolling = 0;
+
         niveau.creerFin();
         niveau.chargerCarte();
         afficherClassementFinal();
@@ -448,6 +455,7 @@ function boucleJeu() {
     if(jeu == ENCOUR && nbJoueursVivants <=0)
     {
         jeu = END;
+        Matter.Body.setPosition(murGauche.corp, { x: - largeurMonstre / 2, y: hauteurFenetre / 2 });
         document.getElementById("musique").src = "/son/victoire.mp3";
         document.getElementById("musique").play();
     }

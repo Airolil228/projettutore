@@ -52,6 +52,9 @@ let LAVE = -2;
 let hauteurPerso = hauteurObstacle + hauteurObstacle/10;
 let largeurPerso = largeurObstacle;
 
+// Monstre
+let largeurMonstre = 100*hauteurFenetre / 250;
+
 /*___ Initialisation de l'environnement matter.js __*/
 engine = Engine.create();
 render = Render.create({
