@@ -6,6 +6,26 @@ var positionCamera = 0;
 let tempsDebutJeu = 0;
 const COOLDOWN_SCROLLING = 10000; // 10 secondes avant le début du scrolling
 /*___ Bordures de la carte ___*/
+
+//Fond
+const largeurFond = largeurObstacle*longeurNiveau;
+const fond = Matter.Bodies.rectangle(
+    largeurFond/2, hauteurFenetre/2, largeurFond, hauteurFenetre,
+    {
+        isStatic: true,
+        render: {
+            sprite: {
+                texture: "images/sprites/fond.png",
+                xScale: largeurFond/4000,
+                yScale: hauteurFenetre/1035
+            },
+            
+        },
+        isSensor: true
+    }
+);
+Composite.add(engine.world, fond);
+
 // Plafond - centré en x, collé en haut
 const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2, 
                             largeurFenetre, epaisseurBordure, {isStatic: true});
