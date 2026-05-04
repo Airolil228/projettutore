@@ -62,3 +62,11 @@ socket.on("rang-final", (rang, nbJoueurs) => {
         popup.classList.add("cacher");
     }, 15000);
 });
+
+socket.on("retour-lobby", () => {
+    const popup = document.getElementById("popup-rang");
+    const rangFinal = document.getElementById("rang-final");
+    
+    popup.classList.add("cacher");
+    rangFinal.textContent = "";
+});

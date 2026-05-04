@@ -147,7 +147,11 @@ io.on('connection', (socket) => {
       });
     });
   });
-
+  
+  socket.on("retour-lobby", () => {
+    socket.broadcast.emit("retour-lobby");
+  });
+  
   socket.on('disconnect', () => {
     let id = map[socket.id];
 

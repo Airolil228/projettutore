@@ -246,7 +246,8 @@ function demaragedujeu(){
     
     supprimerClassementFinal();
     
-    if (jeu == END_ENCOUR) {
+    if (jeu == END || jeu == END_ENCOUR) {
+        socket.emit("retour-lobby");
         jeu = LOBBY;
         return;
     }
