@@ -35,10 +35,21 @@ const server = createServer((req, res) => {
     res.end(fs.readFileSync("./images/sprites/personnage/humain.png"));
   }
 
-  else if (req.url === "/carte") {
-    res.setHeader("Content-Type", "text/html");
-    res.end(fs.readFileSync("./carte/carte.html"));
+    else if (req.url === "/carte") {
+    const userAgent = req.headers['user-agent'] || '';
+    const isMobile = /Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Opera Mini/i.test(userAgent);
+
+    if (isMobile) {
+      // Si c'est un smartphone, on le redirige de force vers la manette
+      res.writeHead(302, { 'Location': '/manette' });
+      res.end();
+    } else {
+      // Sinon on lui permet d'afficher la carte (navigateur PC)
+      res.setHeader("Content-Type", "text/html");
+      res.end(fs.readFileSync("./carte/carte.html"));
+    }
   }
+  
   else if (req.url.startsWith("/save/")) {
     const chemin = "./carte" + req.url;
     res.setHeader("Content-Type", "application/json");
