@@ -187,7 +187,10 @@ socket.on("connect", () => {
 socket.on("config", (config) => {
     console.log("Jeu : config reçue du serveur", config);
     configJeu = config;
-    if (config.gravite !== undefined) graviteChoisie = config.gravite;
+    if (config.gravite !== undefined) {
+        graviteChoisie = config.gravite;
+        engine.gravity.y = graviteChoisie;
+    }
     if (typeof config.vitesseScrolling === 'number') vitesseScrolling = config.vitesseScrolling;
     if (typeof config.acceleration === 'number') acceleration = config.acceleration;
     if (typeof config.hauteurNiveau === 'number' && typeof config.longeurNiveau === 'number') {
@@ -392,7 +395,7 @@ function boucleJeu() {
         document.getElementById("musique").pause();
         document.getElementById("qrcode").classList.remove("cacher");
         positionCamera = 0;
-        engine.gravity.y = 1;
+        engine.gravity.y = graviteChoisie;
         niveau.creerLobby();
         niveau.chargerCarte();
         jeu = LOBBY_ENCOUR;
