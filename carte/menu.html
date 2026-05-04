@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="menu.css">
 </head>
-<body id="menuPage">
+<body>
 
 <h1>Configuration du jeu</h1>
 <hr>
@@ -47,19 +47,18 @@
   <input type="number" step="0.01" id="friction" value="0.1"><br><br>
 
   <label>Sauvegarde du niveau :</label>
-  <label><input type="radio" name="sauvegarderNiveau" value="true"> Vrai</label>
-  <label><input type="radio" name="sauvegarderNiveau" value="false" checked> Faux</label><br><br>
+  <label><input type="radio" name="sauvegarderNiveau" value="true" checked> Vrai</label>
+  <label><input type="radio" name="sauvegarderNiveau" value="false"> Faux</label><br><br>
 
   <label>Nom du niveau sauvegardé :</label>
-  <input type="text" id="nomNiveauSauvegarder" value="Carte par défaut"><br><br>
+  <input type="text" id="nomNiveauSauvegarder" value="Niveau 1"><br><br>
 
   <label>Charger un niveau :</label>
-  <label><input type="radio" name="chargerNiveau" value="true"> Vrai</label>
-  <label><input type="radio" name="chargerNiveau" value="false" checked> Faux</label><br><br>
+  <label><input type="radio" name="chargerNiveau" value="true" checked> Vrai</label>
+  <label><input type="radio" name="chargerNiveau" value="false"> Faux</label><br><br>
 
-  <label>Nom du niveau à charger :</label>
-  <input type="text" id="nomNiveauCharger" value=""><br><br>
-
+  <label>Nom du niveau charger :</label>
+  <input type="text" id="nomNiveauCharger" value="Niveau 1"><br><br>
   <button type="submit">Valider</button>
 </form>
   <button id="button" onclick="demarrerPartie()">Démarrer le jeu</button>
