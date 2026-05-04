@@ -387,7 +387,7 @@ function boucleJeu() {
             niveau.chargerCarte(configJeu.nomNiveauCharger);
         } else {
             niveau.genererSol(10, 15);
-            niveau.ajouterPointes(20);
+            niveau.ajouterPointes();
             niveau.ajouterPlateformes();
             niveau.trousPlateforme();
             niveau.chargerCarte();
