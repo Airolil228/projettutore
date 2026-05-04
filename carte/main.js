@@ -227,7 +227,6 @@ function demaragedujeu() {
         return;
     }
 
-    document.getElementById('lobbyPanel').style.display = 'none';
     engine.gravity.y = graviteChoisie;
     jeu = START;
     let musique = document.getElementById("musique");
@@ -397,7 +396,6 @@ function boucleJeu() {
         niveau.creerLobby();
         niveau.chargerCarte();
         jeu = LOBBY_ENCOUR;
-        document.getElementById('lobbyPanel').style.display = 'flex';
     }
 
     if (jeu === START) {

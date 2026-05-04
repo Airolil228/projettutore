@@ -33,11 +33,11 @@ function appliquerValeursParDefaut() {
     document.getElementById("longeurNiveau").value = configJeu.longeurNiveau;
     document.getElementById("friction").value = configJeu.friction;
     document.getElementById("nomNiveauSauvegarder").value = configJeu.nomNiveauSauvegarder;
-    document.getElementById("nomNiveauCharger").value = configJeu.nomNiveauCharger;
     const sauvegarderRadio = document.querySelector(`input[name="sauvegarderNiveau"][value="${configJeu.sauvegarderNiveau}"]`);
     if (sauvegarderRadio) sauvegarderRadio.checked = true;
     const chargerRadio = document.querySelector(`input[name="chargerNiveau"][value="${configJeu.chargerNiveau}"]`);
     if (chargerRadio) chargerRadio.checked = true;
+    document.getElementById("nomNiveauCharger").value = configJeu.nomNiveauCharger;
 }
 
 window.addEventListener("load", appliquerValeursParDefaut);
