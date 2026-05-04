@@ -26,6 +26,7 @@ html, body
     width: 100%;
     height: 100%;
     overflow: hidden;
+    color: var(--texte);
 }
 body
 {
@@ -50,39 +51,14 @@ canvas
     display: block;
 }
 
-#startButton {
-    position: absolute;
-    top: 5%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 1rem 2rem;
-    border: none;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent_bleu), var(--accent_vert));
-    color: var(--texte);
-    font: 700 1rem/1.2 "Segoe UI", system-ui, sans-serif;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-    cursor: pointer;
-    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
-    z-index: 10;
-}
-
-#startButton:hover {
-    transform: translate(-50%, -50%) scale(1.03);
-    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.24);
-}
-
-#startButton:active {
-    transform: translate(-50%, -50%) scale(0.98);
-}
 
 /*___qrCode___*/
 #qrcode 
 {
     position: fixed;
-    top: clamp(16px, 2vw, 40px);
-    left: clamp(16px, 2vw, 40px);
-    width: clamp(120px, 12vw, 260px);
+    top: 1vw;
+    left: 1vw;
+    width: 20vw;
     height: auto;
     z-index: 1000;
 }
@@ -94,12 +70,13 @@ canvas
     align-items: center;
     
     position: absolute;
-    top: 10vw;
+    top: 5vw;
     left: 50%;
     transform: translateX(-50%);
     z-index: 2000;
     
     width: 50vw;
+    height: 80vh;
     
     color: var(--texte);
     background-color: var(--primaire-transparent);   
@@ -108,6 +85,7 @@ canvas
 #classement > div {
     position: relative;
     width: 100%;
+    height: 10%;
     border: 2px solid var(--primaire);
     display: flex;
     justify-content: center; 
@@ -123,4 +101,30 @@ canvas
 
 #classement > div img {
     display: block;
+}
+
+.cacher {
+    display: none !important;
+}
+
+#compteARebours {    
+    position: absolute;
+    top: 5vw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    
+    width: 50vw;
+    height: 80vh;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    color: var(--texte);
+    font-size: 20vw;
+    font-weight: 900;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    
 }

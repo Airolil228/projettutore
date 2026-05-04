@@ -18,7 +18,7 @@ class Obstacle {
 
         if (type > 1)
         {
-            couleur = '#cecece';
+            couleur = '#611e6a';
         }
         else if (type < 0)
         {
@@ -28,12 +28,14 @@ class Obstacle {
 
         
         // Corps physique Matter.js
+        const masque = (type === ARRIVEE) ? 0x0001 : (0x0001 | 0x0002);
+
         if(type == POINTES)
         {
             let a = 2;
             this.corp = Bodies.fromVertices(
-                
-                x, y+8, 
+
+                x, y+8,
                 [
                     {x: x, y: y+hauteur},
                     {x: x + (largeur-a)/6, y: y},
@@ -48,21 +50,21 @@ class Obstacle {
                     frictionStatic: 0,
                     collisionFilter: {
                         category: 0x0001,
-                        mask: 0x0001 | 0x0002
+                        mask: masque
                     }
                 }
             );
         }
         else{
             this.corp = Bodies.rectangle(
-                x, y, 
+                x, y,
                 largeur, hauteur,
                 {
-                    friction: configJeu ? configJeu.friction : 0.1, 
+                    friction: configJeu ? configJeu.friction : 0.1,
                     frictionStatic: 0,
                     collisionFilter: {
                         category: 0x0001,
-                        mask: 0x0001 | 0x0002
+                        mask: masque
                     }
                 }
             );
