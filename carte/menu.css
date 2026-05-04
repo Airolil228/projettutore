@@ -1,8 +1,8 @@
 h1 {
     color: var(--primaire);
     margin-top: 30px;
-    margin-left: 30px; 
-    text-align: left; 
+    margin-left: 30px;
+    text-align: left;
 }
 
 #menuContainer {
@@ -12,11 +12,12 @@ h1 {
     transform: translateX(-50%);
     z-index: 2000;
 
-    width: 70vw;
-    max-height: 85vh;
-    overflow-y: auto;
+    width: 50vw;
+    height: 80vh;
 
-    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     color: var(--primaire);
     font-size: 1.5vw;
