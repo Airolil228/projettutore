@@ -1,4 +1,5 @@
 let configJeu = {
+    gravite: 1.0,
     vitesseDeplacement:1*parseInt(window.innerHeight/120),
     vitesseSaut:1*parseInt(window.innerHeight/75),
     sautMax:1,
@@ -21,6 +22,7 @@ socket.on("connect", () => {
 });
 
 function appliquerValeursParDefaut() {
+  document.getElementById("gravite").value = configJeu.gravite;
   document.getElementById("vitesseDeplacement").value = configJeu.vitesseDeplacement;
   document.getElementById("vitesseSaut").value = configJeu.vitesseSaut;
   document.getElementById("sautMax").value = configJeu.sautMax;
@@ -40,6 +42,7 @@ function appliquerValeursParDefaut() {
 window.addEventListener("load", appliquerValeursParDefaut);
 
 function valider() {
+  configJeu.gravite = parseFloat(document.getElementById("gravite").value);
   configJeu.vitesseDeplacement = parseInt(document.getElementById("vitesseDeplacement").value);
   configJeu.vitesseSaut = parseInt(document.getElementById("vitesseSaut").value);
   configJeu.sautMax = parseInt(document.getElementById("sautMax").value);

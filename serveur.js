@@ -16,7 +16,7 @@ let configJeu = {
     friction:0.1
 };
 
-const server = createServer((req, res) => {  
+const server = createServer((req, res) => {
   if (req.url === "/manette") {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync("./manette/manette.html"));
@@ -34,10 +34,13 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", "image/png");
     res.end(fs.readFileSync("./images/sprites/personnage/humain.png"));
   }
-
   else if (req.url === "/carte") {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync("./carte/carte.html"));
+  }
+  else if (req.url === "/menu") {
+    res.setHeader("Content-Type", "text/html");
+    res.end(fs.readFileSync("./carte/menu.html"));
   }
   else if (req.url.startsWith("/save/")) {
     const chemin = "./carte" + req.url;
@@ -48,7 +51,6 @@ const server = createServer((req, res) => {
     res.setHeader("Content-Type", "application/javascript");
     res.end(fs.readFileSync("./matter.js"));
   }
-
   else if (req.url.startsWith("/images/") ||
            req.url.startsWith("/manette/") ||
            req.url.startsWith("/node_modules/") ||
@@ -56,7 +58,7 @@ const server = createServer((req, res) => {
            req.url.startsWith("/son/")) {
     const chemin = "." + req.url;
     const extension = path.extname(chemin);
-    
+
     if (extension === ".css") {
       res.setHeader("Content-Type", "text/css");
     }
@@ -89,7 +91,7 @@ const io = new Server(server, {
 });
 
 let nb_connection = 0;
-let map = {}; 
+let map = {};
 let idmenu;
 
 io.on('connection', (socket) => {
@@ -105,16 +107,19 @@ io.on('connection', (socket) => {
   socket.on("config", (config) => {
     console.log("Serveur : config reçue", config);
     configJeu = config;
-
+    io.emit("config", configJeu);
   });
+
   socket.on('mouvement', (data) => {
     socket.broadcast.emit('jeu_mouv', data);
   });
+
   socket.on('menu_connecte', () => {
     idmenu = map[socket.id];
     socket.broadcast.emit("jeu_mouv", "joueur_deconnecte;" + idmenu);
     console.log("Serveur: Menu connecté:", idmenu);
   });
+
   socket.on('jeu_connecte', () => {
     socket.emit("config", configJeu);
     for (let id in map) {
@@ -130,14 +135,12 @@ io.on('connection', (socket) => {
 
   socket.on('sprite-client', (data) => {
     const [num_joueur, sprite] = data.split("#");
-   
+
     Object.keys(map).forEach(element => {
-      
-      if(map[element] == num_joueur)
-      {
+      if(map[element] == num_joueur) {
         console.log("envoie " + element);
         socket.to(element).emit('sprite', sprite);
-        return ;
+        return;
       }
     });
   });
@@ -158,14 +161,8 @@ io.on('connection', (socket) => {
   
   socket.on('disconnect', () => {
     let id = map[socket.id];
-
     console.log("Serveur: Déconnexion joueur", id);
-
-    socket.broadcast.emit(
-      "jeu_mouv",
-      "joueur_deconnecte;" + id
-    );
-
+    socket.broadcast.emit("jeu_mouv", "joueur_deconnecte;" + id);
     delete map[socket.id];
   });
 });

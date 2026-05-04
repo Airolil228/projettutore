@@ -17,7 +17,7 @@ let LOBBY = 1;
 let END   = 2;
 let ENCOUR = 3;
 let LOBBY_ENCOUR = 4;
-let END_ENCOUR = 5;
+let END_ENCOUR = 6;
 
 let configJeu = {
     vitesseDeplacement: 5,
@@ -29,6 +29,8 @@ let configJeu = {
     longeurNiveau: 100,
     friction: 0.1
 };
+
+let graviteChoisie = 1.0;
 
 let vitesseScrolling = configJeu.vitesseScrolling;
 let acceleration = configJeu.acceleration;
@@ -45,8 +47,9 @@ let largeurObstacle = hauteurObstacle;
 //Types de obstacle
 let SOL = 1;
 let BASE = 2;
+let ARRIVEE = 5;
 let POINTES = -1;
-let LAVE = -2; 
+let LAVE = -2;
 
 // Perso
 let hauteurPerso = hauteurObstacle + hauteurObstacle/10;
