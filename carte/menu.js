@@ -60,3 +60,8 @@ function valider() {
     console.log("CONFIG ENVOYÉE :", configJeu);
     socket.emit("config", configJeu);
 }
+
+function demarrerPartie() {
+    valider();
+    socket.emit("demarrer-partie");
+}

@@ -26,6 +26,7 @@ html, body
     width: 100%;
     height: 100%;
     overflow: hidden;
+    color: var(--texte);
 }
 body
 {
@@ -50,32 +51,6 @@ canvas
     display: block;
 }
 
-/*___classement___*/
-#classement {
-    display: none;
-    position: absolute;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2000;
-    color: var(--texte);
-    background-color: var(--primaire-transparent);
-    padding: 1rem 2rem;
-    border-radius: 1rem;
-}
-
-#classement div {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font: 700 1.2rem/1.5 "Segoe UI", system-ui, sans-serif;
-}
-
-#classement img {
-    width: 48px;
-    height: 48px;
-}
-
 /*___lobby panel___*/
 #lobbyPanel {
     position: absolute;
@@ -93,7 +68,6 @@ canvas
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(10px);
 }
-
 
 #startButton {
     padding: 0.9rem 2.2rem;
@@ -115,14 +89,13 @@ canvas
 #startButton:active {
     transform: scale(0.97);
 }
-
 /*___qrCode___*/
 #qrcode 
 {
     position: fixed;
-    top: clamp(16px, 2vw, 40px);
-    left: clamp(16px, 2vw, 40px);
-    width: clamp(120px, 12vw, 260px);
+    top: 1vw;
+    left: 1vw;
+    width: 20vw;
     height: auto;
     z-index: 1000;
 }
@@ -134,12 +107,13 @@ canvas
     align-items: center;
     
     position: absolute;
-    top: 10vw;
+    top: 5vw;
     left: 50%;
     transform: translateX(-50%);
     z-index: 2000;
     
     width: 50vw;
+    height: 80vh;
     
     color: var(--texte);
     background-color: var(--primaire-transparent);   
@@ -148,6 +122,7 @@ canvas
 #classement > div {
     position: relative;
     width: 100%;
+    height: 10%;
     border: 2px solid var(--primaire);
     display: flex;
     justify-content: center; 
@@ -163,4 +138,30 @@ canvas
 
 #classement > div img {
     display: block;
+}
+
+.cacher {
+    display: none !important;
+}
+
+#compteARebours {    
+    position: absolute;
+    top: 5vw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    
+    width: 50vw;
+    height: 80vh;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    color: var(--texte);
+    font-size: 20vw;
+    font-weight: 900;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    
 }

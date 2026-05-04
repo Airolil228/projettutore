@@ -128,6 +128,10 @@ io.on('connection', (socket) => {
       }
     }
   });
+  
+  socket.on("demarrer-partie", () => {
+    socket.broadcast.emit("demarrer-partie");
+  });
 
   socket.on('sprite-client', (data) => {
     const [num_joueur, sprite] = data.split("#");
@@ -140,7 +144,21 @@ io.on('connection', (socket) => {
       }
     });
   });
-
+  
+  socket.on("classement-final", (classement) => {
+    classement.forEach((joueur) => {
+      Object.keys(map).forEach((socketId) => {
+        if (map[socketId] == joueur.id) {
+          io.to(socketId).emit("rang-final", joueur.rang, joueur.nbJoueurs);
+        }
+      });
+    });
+  });
+  
+  socket.on("retour-lobby", () => {
+    socket.broadcast.emit("retour-lobby");
+  });
+  
   socket.on('disconnect', () => {
     let id = map[socket.id];
     console.log("Serveur: Déconnexion joueur", id);

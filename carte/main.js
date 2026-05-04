@@ -12,11 +12,37 @@ let nbJoueurs = 0;
 let rangActuel;
 
 /*___ Bordures de la carte ___*/
+
+//Fond
+const largeurFond = largeurObstacle*longeurNiveau;
+const fond = Matter.Bodies.rectangle(
+    largeurFond/2, hauteurFenetre/2, largeurFond, hauteurFenetre,
+    {
+        isStatic: true,
+        render: {
+            sprite: {
+                texture: "images/sprites/fond.png",
+                xScale: largeurFond/4000,
+                yScale: hauteurFenetre/1035
+            },
+        },
+        isSensor: true
+    }
+);
+Composite.add(engine.world, fond);
+
+// Plafond - centré en x, collé en haut
 const plafond = new Obstacle(largeurFenetre/2, -epaisseurBordure/2,
                             largeurFenetre, epaisseurBordure, {isStatic: true});
-const murGauche = new Obstacle(-epaisseurBordure/2, hauteurFenetre/2,
-                                   epaisseurBordure, hauteurFenetre, {isStatic: true});
+//Mur gauche - centré en y, collé à gauche
+const murGauche = new Obstacle(largeurMonstre/2, hauteurFenetre/2,
+                                   largeurMonstre, hauteurFenetre, {isStatic: true});
+murGauche.corp.render.sprite.texture = "images/sprites/monstre.png";
+murGauche.corp.render.sprite.xScale = murGauche.largeur/100;
+murGauche.corp.render.sprite.yScale = murGauche.hauteur/250;
 murGauche.type = POINTES;
+
+//Mur droit - centré en y, collé à droite
 const murDroit = new Obstacle(largeurFenetre + epaisseurBordure/2, hauteurFenetre/2,
                                    epaisseurBordure, hauteurFenetre, {isStatic: true});
 
@@ -30,6 +56,8 @@ const droite = [];
 const socketServerUrl = window.location.protocol === "file:" ? "http://10.14.108.127:3001" : window.location.origin;
 const socket = io(socketServerUrl);
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
+
+let timeoutRetourLobby = null;
 
 function calculerNombreJoueurs() {
     nbJoueurs = 0;
@@ -63,8 +91,8 @@ function reinitClassement() {
 
 function afficherClassementFinal() {
     const classement = document.getElementById("classement");
+    classement.classList.remove("cacher");
     classement.innerHTML = "";
-    classement.style.display = 'block';
     let i = 0;
     classementFinal.sort((a, b) => a.rang - b.rang);
     classementFinal.forEach((joueur) => {
@@ -85,12 +113,41 @@ function afficherClassementFinal() {
 function supprimerClassementFinal() {
     const classement = document.getElementById("classement");
     classement.innerHTML = "";
-    classement.style.display = 'none';
+    classement.classList.add("cacher");
 }
 
 function tuerJoueur(joueur) {
     joueur.mort();
     ajouterAuClassement(joueur);
+}
+
+//affichage compte a rebours
+let intervalCompteARebours = null;
+
+function lancerCompteARebours(dureeMs) {
+    const compteARebours = document.getElementById("compteARebours");
+    let secondesRestantes = Math.ceil(dureeMs/1000);
+
+    if (intervalCompteARebours !== null) {
+        clearInterval(intervalCompteARebours);
+    }
+
+    compteARebours.textContent = secondesRestantes;
+    compteARebours.classList.remove("cacher");
+
+    intervalCompteARebours = setInterval(() => {
+        secondesRestantes--;
+
+        if (secondesRestantes <= 0) {
+            clearInterval(intervalCompteARebours);
+            intervalCompteARebours = null;
+            compteARebours.classList.add("cacher");
+            compteARebours.textContent = "";
+            return;
+        }
+
+        compteARebours.textContent = secondesRestantes;
+    }, 1000);
 }
 
 function estCollisionAvec(body, obstacle) {
@@ -152,7 +209,24 @@ socket.on("config", (config) => {
     });
 });
 
+socket.on("demarrer-partie", () => {
+    demaragedujeu();
+});
+
 function demaragedujeu() {
+    if (timeoutRetourLobby !== null) {
+        clearTimeout(timeoutRetourLobby);
+        timeoutRetourLobby = null;
+    }
+
+    supprimerClassementFinal();
+
+    if (jeu == END || jeu == END_ENCOUR) {
+        socket.emit("retour-lobby");
+        jeu = LOBBY;
+        return;
+    }
+
     document.getElementById('lobbyPanel').style.display = 'none';
     engine.gravity.y = graviteChoisie;
     jeu = START;
@@ -315,7 +389,9 @@ function boucleJeu() {
     niveau.afficherCarte(positionCamera);
 
     if (jeu == LOBBY) {
+        murGauche.largeur = largeurMonstre;
         document.getElementById("musique").pause();
+        document.getElementById("qrcode").classList.remove("cacher");
         positionCamera = 0;
         engine.gravity.y = 1;
         niveau.creerLobby();
@@ -325,9 +401,11 @@ function boucleJeu() {
     }
 
     if (jeu === START) {
+        document.getElementById("qrcode").classList.add("cacher");
         positionCamera = 0;
         vitesseScrolling = configJeu ? configJeu.vitesseScrolling : 1;
         tempsDebutJeu = Date.now();
+        lancerCompteARebours(COOLDOWN_SCROLLING);
         jeu = ENCOUR;
 
         if (configJeu && configJeu.chargerNiveau) {
@@ -365,6 +443,7 @@ function boucleJeu() {
 
                 positionCamera = maxCameraX;
                 jeu = END;
+                Matter.Body.setPosition(murGauche.corp, { x: largeurMonstre / 2, y: hauteurFenetre / 2 });
                 document.getElementById("musique").src = "/son/victoire.mp3";
                 document.getElementById("musique").play();
             } else {
@@ -373,24 +452,33 @@ function boucleJeu() {
         }
     }
 
-    if (jeu == ENCOUR && nbJoueursVivants <= 0) {
-        jeu = END;
-        document.getElementById("musique").src = "/son/victoire.mp3";
-        document.getElementById("musique").play();
-    }
-
     if (jeu == END) {
         jeu = END_ENCOUR;
         positionCamera = 0;
         vitesseScrolling = 0;
+
         niveau.creerFin();
         niveau.chargerCarte();
         afficherClassementFinal();
 
-        setTimeout(() => {
+        socket.emit("classement-final", classementFinal.map(joueur => ({
+            id: joueur.id,
+            rang: joueur.rang,
+            nbJoueurs: nbJoueurs
+        })));
+
+        timeoutRetourLobby = setTimeout(() => {
             jeu = LOBBY;
             supprimerClassementFinal();
+            timeoutRetourLobby = null;
         }, 15000);
+    }
+
+    if (jeu == ENCOUR && nbJoueursVivants <= 0) {
+        jeu = END;
+        Matter.Body.setPosition(murGauche.corp, { x: -largeurMonstre / 2, y: hauteurFenetre / 2 });
+        document.getElementById("musique").src = "/son/victoire.mp3";
+        document.getElementById("musique").play();
     }
 
     requestAnimationFrame(boucleJeu);
