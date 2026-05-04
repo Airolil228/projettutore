@@ -48,7 +48,6 @@ class Niveau {
         var decalageMax = 3; //hauteur max du décalage
         var decalage = 0;
 
-
         /*calcul trous*/
         pourcentageTrou = pourcentageTrou / 100;
         var lMinTrou = 5;
@@ -119,7 +118,7 @@ class Niveau {
         }
     }
 
-    creerFin() {
+ creerFin() {
         //carte de 20 de haut et de 100 de largeur
         this.reinitialiserCarte();
         const centre = Math.floor(largeurFenetre / (2 * largeurObstacle));
@@ -150,6 +149,19 @@ class Niveau {
         }
     }
 
+    ajouterPointes(pourcentage) {
+        const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
+        pourcentage = pourcentage / 100;
+        for (var i = TAILLE_SAFE_ZONE; i < this.longueur - TAILLE_SAFE_ZONE; i++) {
+            for (var j = 1; j < this.hauteur; j++) {
+                if (((this.carte[i][j] === SOL) || (this.carte[i][j] === BASE)) && (this.carte[i][j - 1] === 0)) {
+                    if (Math.random() < pourcentage) {
+                        this.carte[i][j - 1] = POINTES;
+                    }
+                }
+            }
+        }
+    }
 
     // Renvoie les coordonnées d’un trou (début, fin) ainsi que sa taille
     coordTrous() {
@@ -192,43 +204,25 @@ class Niveau {
         return coordTrou;
     }
 
-
-    ajouterPointes() {
-        const TAILLE_SAFE_ZONE = Math.ceil(largeurFenetre / (2 * largeurObstacle)) + 3;
-        const cdTrous = this.coordTrous();
-        console.log(cdTrous);
-
-        for (let t = 0; t < cdTrous.length; t++) {
-            let debut = cdTrous[t].XYcorrd[0];
-            let fin = cdTrous[t].XYcorrd[1];
-
-            for (let i = debut; i <= fin; i++) {
-                if (i >= TAILLE_SAFE_ZONE && i < this.longueur - TAILLE_SAFE_ZONE) {
-                    this.carte[i][this.hauteur - 1] = POINTES;
-                }
-            }
-        }
-    }
-
     //Construire la chaine des plateformes en zig zag 
     // à partir de la plateforme initiale
     ajouterPlateformes() {
         var taillePlateformeMin = 2;
-        var taillePlateformeMax = 4;
-        var taillePlateforme = 5;
+        var taillePlateformeMax = 4; 
+        var taillePlateforme = 5; 
 
         var constuireBas = false; // drapeau pour descendre  ou non 
 
         // Distance verticale entre les plateformes
-        var borneMinVer = 3;
-        var borneMaxVer = 5;
-
+        var borneMinVer = 3; 
+        var borneMaxVer = 5; 
+        
         //idem mais horizentale
-        var borneMinHor = 5;
-        var borneMaxHor = 7;
-
+        var borneMinHor = 5; 
+        var borneMaxHor = 7; 
+        
         //Tant qu'on a pas dépassé la longeur de la map 
-        var DerniereCase = this.construirePlateforme(10, 10, taillePlateforme);
+        var DerniereCase = this.construirePlateforme(10, 10, taillePlateforme); 
 
         // Tant qu'on ne déborde 
         // DerniereCase.x !== -1 => il n'y a pas de débordemment de la carte et 
@@ -236,11 +230,11 @@ class Niveau {
         while (DerniereCase.x !== -1 && DerniereCase.x < this.longueur) {
             var espaceMinHor = Math.floor(Math.random() * (borneMaxHor - borneMinHor + 1)) + borneMinHor;
             var espaceMinVer = Math.floor(Math.random() * (borneMaxVer - borneMinVer + 1)) + borneMinVer;
-
+            
             var nouvellePositionX = DerniereCase.x + espaceMinHor;
             var nouvellePositionY = DerniereCase.y + espaceMinVer;
 
-            if (constuireBas) {
+            if(constuireBas) {
                 nouvellePositionY = DerniereCase.y + espaceMinVer;
             } else {
                 nouvellePositionY = DerniereCase.y - espaceMinVer;
@@ -378,7 +372,7 @@ class Niveau {
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.carte));
         const downloadAnchorNode = document.createElement('a');
         downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", nomCarte + ".json");
+        downloadAnchorNode.setAttribute("download", nomCarte+".json");
         document.body.appendChild(downloadAnchorNode); // required for firefox
         downloadAnchorNode.click();
         downloadAnchorNode.remove();
