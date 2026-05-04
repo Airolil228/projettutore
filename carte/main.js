@@ -238,7 +238,11 @@ socket.on("config", (config) => {
     });
 });
 
-function demaragedujeu(){
+socket.on("demarrer-partie", () => {
+    demaragedujeu();
+});
+
+function demaragedujeu(){    
     if (timeoutRetourLobby !== null) {
         clearTimeout(timeoutRetourLobby);
         timeoutRetourLobby = null;
@@ -246,7 +250,7 @@ function demaragedujeu(){
     
     supprimerClassementFinal();
     
-    if (jeu == END || jeu == END_ENCOUR) {
+    if (jeu == END || jeu == END_ENCOUR || timeoutRetourLobby !== null) {
         socket.emit("retour-lobby");
         jeu = LOBBY;
         return;

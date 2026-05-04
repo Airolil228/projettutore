@@ -123,6 +123,10 @@ io.on('connection', (socket) => {
       }
     }
   });
+  
+  socket.on("demarrer-partie", () => {
+    socket.broadcast.emit("demarrer-partie");
+  });
 
   socket.on('sprite-client', (data) => {
     const [num_joueur, sprite] = data.split("#");

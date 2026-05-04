@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>Paramètres du jeu</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/carte/menu.css">
 </head>
 <body>
 
-<h2>Configuration du jeu</h2>
+<h1>Configuration du jeu</h1>
+<hr>
 <div id="menuContainer">
 <form onsubmit="event.preventDefault(); valider();">
 
@@ -48,8 +51,8 @@
   <label>Nom du niveau charger :</label>
   <input type="text" id="nomNiveauCharger" value="Niveau 1"><br><br>
   <button type="submit">Valider</button>
-
 </form>
+  <button id="button" onclick="demarrerPartie()">Démarrer le jeu</button>
 </div>
 <script src="../node_modules/socket.io/client-dist/socket.io.js"></script>
 <script src="menu.js"></script>
