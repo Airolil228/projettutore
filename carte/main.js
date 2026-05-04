@@ -143,6 +143,35 @@ function tuerJoueur(joueur) {
     ajouterAuClassement(joueur);
 }
 
+//affichage compte a rebours
+let intervalCompteARebours = null;
+
+function lancerCompteARebours(dureeMs) {
+    const compteARebours = document.getElementById("compteARebours");
+    let secondesRestantes = Math.ceil(dureeMs/1000);
+    
+    if (intervalCompteARebours !== null) {
+        clearInterval(intervalCompteARebours);
+    }
+    
+    compteARebours.textContent = secondesRestantes;
+    compteARebours.classList.remove("cacher");
+    
+    intervalCompteARebours = setInterval(() => {
+        secondesRestantes--;
+        
+        if (secondesRestantes <= 0) {
+            clearInterval(intervalCompteARebours);
+            intervalCompteARebours = null;
+            compteARebours.classList.add("cacher");
+            compteARebours.textContent = "";
+            return;
+        }
+        
+        compteARebours.textContent = secondesRestantes;
+    }, 1000);
+}
+
 function estCollisionAvec(body, obstacle) {
     return obstacle && (body === obstacle.corp || body.parent === obstacle.corp);
 }
@@ -411,6 +440,7 @@ function boucleJeu() {
         positionCamera = 0;
         vitesseScrolling = 1;
         tempsDebutJeu = Date.now();
+        lancerCompteARebours(COOLDOWN_SCROLLING);
         jeu = ENCOUR;
         if(configJeu.chargerNiveau){
             niveau.chargerCarte(configJeu.nomNiveauCharger);
