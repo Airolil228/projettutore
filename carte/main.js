@@ -217,6 +217,8 @@ socket.on("demarrer-partie", () => {
 });
 
 function demaragedujeu() {
+    const estEnAttenteFin = timeoutRetourLobby !== null;
+
     if (timeoutRetourLobby !== null) {
         clearTimeout(timeoutRetourLobby);
         timeoutRetourLobby = null;
@@ -224,7 +226,7 @@ function demaragedujeu() {
 
     supprimerClassementFinal();
 
-    if (jeu == END || jeu == END_ENCOUR) {
+    if (jeu == END || jeu == END_ENCOUR || estEnAttenteFin) {
         socket.emit("retour-lobby");
         jeu = LOBBY;
         return;
@@ -428,6 +430,7 @@ function boucleJeu() {
         supprimerClassementFinal();
         calculerNombreJoueurs();
         rangActuel = nbJoueurs;
+        nbJoueursVivants = nbJoueurs;
     }
 
     if (jeu === ENCOUR) {
