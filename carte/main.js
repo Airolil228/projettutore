@@ -53,6 +53,8 @@ const socketServerUrl = window.location.protocol === "file:" ? "http://10.14.108
 const socket = io(socketServerUrl);
 const SEUIL_MORT_CHUTE = hauteurFenetre + hauteurPerso;
 
+let timeoutRetourLobby = null;
+
 let classementFinal = [];
 let nbJoueurs = 0;
 let rangActuel;
@@ -237,6 +239,18 @@ socket.on("config", (config) => {
 });
 
 function demaragedujeu(){
+    if (timeoutRetourLobby !== null) {
+        clearTimeout(timeoutRetourLobby);
+        timeoutRetourLobby = null;
+    }
+    
+    supprimerClassementFinal();
+    
+    if (jeu == END_ENCOUR) {
+        jeu = LOBBY;
+        return;
+    }
+    
     jeu = START;
     let musique = document.getElementById("musique");
     musique.src = "/son/musique_par_defaut.mp3";
@@ -506,9 +520,10 @@ function boucleJeu() {
             nbJoueurs: nbJoueurs
         })));
         
-        setTimeout(() => {
+        timeoutRetourLobby = setTimeout(() => {
             jeu = LOBBY;
             supprimerClassementFinal();
+            timeoutRetourLobby = null;
         }, 15000);
     }
 
